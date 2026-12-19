@@ -1,0 +1,195 @@
+{
+  "id": "6740a1b2c3d4e5f601234567",
+  "name": "Spring launch",
+  "desc": "",
+  "closed": false,
+  "url": "https://trello.com/b/AbCdEf12/spring-launch",
+  "shortUrl": "https://trello.com/b/AbCdEf12",
+  "prefs": { "permissionLevel": "private", "background": "blue" },
+  "labelNames": { "green": "", "red": "Urgent" },
+  "members": [
+    { "id": "5a1b2c3d4e5f60718293a4b5", "fullName": "Ana Ruiz", "username": "anaruiz", "initials": "AR", "avatarHash": null },
+    { "id": "5a1b2c3d4e5f60718293a4b6", "fullName": "Ben Okafor", "username": "benokafor", "initials": "BO", "avatarHash": null }
+  ],
+  "labels": [
+    { "id": "6740a1b2c3d4e5f601230001", "idBoard": "6740a1b2c3d4e5f601234567", "name": "", "color": "green", "uses": 1 },
+    { "id": "6740a1b2c3d4e5f601230002", "idBoard": "6740a1b2c3d4e5f601234567", "name": "Urgent", "color": "red", "uses": 1 }
+  ],
+  "lists": [
+    { "id": "6740a1b2c3d4e5f601231001", "name": "To Do", "closed": false, "idBoard": "6740a1b2c3d4e5f601234567", "pos": 16384, "subscribed": false, "softLimit": null },
+    { "id": "6740a1b2c3d4e5f601231002", "name": "Doing", "closed": false, "idBoard": "6740a1b2c3d4e5f601234567", "pos": 32768, "subscribed": false, "softLimit": null },
+    { "id": "6740a1b2c3d4e5f601231003", "name": "Done", "closed": false, "idBoard": "6740a1b2c3d4e5f601234567", "pos": 49152, "subscribed": false, "softLimit": null },
+    { "id": "6740a1b2c3d4e5f601231004", "name": "Old ideas", "closed": true, "idBoard": "6740a1b2c3d4e5f601234567", "pos": 65536, "subscribed": false, "softLimit": null }
+  ],
+  "cards": [
+    {
+      "id": "6740a1b2c3d4e5f601232001",
+      "idShort": 1,
+      "name": "Write the launch brief",
+      "desc": "The **plan** for spring. See [the deck](https://example.com/deck) and [this](javascript:alert(1)).",
+      "closed": false,
+      "idBoard": "6740a1b2c3d4e5f601234567",
+      "idList": "6740a1b2c3d4e5f601231002",
+      "idMembers": ["5a1b2c3d4e5f60718293a4b5", "5a1b2c3d4e5f60718293a4b6"],
+      "idLabels": ["6740a1b2c3d4e5f601230001", "6740a1b2c3d4e5f601230002"],
+      "labels": [
+        { "id": "6740a1b2c3d4e5f601230001", "idBoard": "6740a1b2c3d4e5f601234567", "name": "", "color": "green" },
+        { "id": "6740a1b2c3d4e5f601230002", "idBoard": "6740a1b2c3d4e5f601234567", "name": "Urgent", "color": "red" }
+      ],
+      "idChecklists": ["6740a1b2c3d4e5f601233001"],
+      "pos": 16384,
+      "start": "2026-03-02T09:00:00.000Z",
+      "due": "2026-03-06T17:00:00.000Z",
+      "dueComplete": false,
+      "dateLastActivity": "2026-03-03T10:00:00.000Z",
+      "shortLink": "Wb1Aa1Bb",
+      "shortUrl": "https://trello.com/c/Wb1Aa1Bb",
+      "url": "https://trello.com/c/Wb1Aa1Bb/1-write-the-launch-brief",
+      "badges": { "attachments": 2, "comments": 2, "checkItems": 2, "checkItemsChecked": 1 },
+      "attachments": [
+        { "id": "6740a1b2c3d4e5f601234001", "bytes": 48213, "date": "2026-03-02T11:00:00.000Z", "idMember": "5a1b2c3d4e5f60718293a4b5", "isUpload": true, "mimeType": "application/pdf", "name": "brief.pdf", "fileName": "brief.pdf", "url": "https://trello.com/1/cards/6740a1b2c3d4e5f601232001/attachments/6740a1b2c3d4e5f601234001/download/brief.pdf", "pos": 16384, "previews": [] },
+        { "id": "6740a1b2c3d4e5f601234002", "bytes": null, "date": "2026-03-02T11:05:00.000Z", "idMember": "5a1b2c3d4e5f60718293a4b6", "isUpload": false, "mimeType": "", "name": "Mood board", "url": "https://www.figma.com/file/abc/mood", "pos": 32768, "previews": [] }
+      ],
+      "cover": { "idAttachment": null, "color": null },
+      "customFieldItems": []
+    },
+    {
+      "id": "6740a1b2c3d4e5f601232002",
+      "idShort": 2,
+      "name": "Book the venue",
+      "desc": "",
+      "closed": false,
+      "idBoard": "6740a1b2c3d4e5f601234567",
+      "idList": "6740a1b2c3d4e5f601231001",
+      "idMembers": ["5a1b2c3d4e5f60718293a4b6"],
+      "idLabels": [],
+      "labels": [],
+      "idChecklists": [],
+      "pos": 16384,
+      "start": null,
+      "due": null,
+      "dueComplete": false,
+      "dateLastActivity": "2026-03-01T10:00:00.000Z",
+      "shortLink": "Wb1Aa1Bc",
+      "shortUrl": "https://trello.com/c/Wb1Aa1Bc",
+      "url": "https://trello.com/c/Wb1Aa1Bc/2-book-the-venue",
+      "attachments": []
+    },
+    {
+      "id": "6740a1b2c3d4e5f601232003",
+      "idShort": 3,
+      "name": "Pick a date",
+      "desc": "Settled on the first Friday.",
+      "closed": false,
+      "idBoard": "6740a1b2c3d4e5f601234567",
+      "idList": "6740a1b2c3d4e5f601231003",
+      "idMembers": [],
+      "idLabels": [],
+      "labels": [],
+      "idChecklists": [],
+      "pos": 16384,
+      "start": null,
+      "due": null,
+      "dueComplete": false,
+      "dateLastActivity": "2026-02-20T10:00:00.000Z",
+      "shortLink": "Wb1Aa1Bd",
+      "shortUrl": "https://trello.com/c/Wb1Aa1Bd",
+      "url": "https://trello.com/c/Wb1Aa1Bd/3-pick-a-date",
+      "attachments": []
+    },
+    {
+      "id": "6740a1b2c3d4e5f601232004",
+      "idShort": 4,
+      "name": "Put away in Trello",
+      "desc": "",
+      "closed": true,
+      "idBoard": "6740a1b2c3d4e5f601234567",
+      "idList": "6740a1b2c3d4e5f601231001",
+      "idMembers": [],
+      "idLabels": [],
+      "labels": [],
+      "idChecklists": [],
+      "pos": 32768,
+      "due": null,
+      "dateLastActivity": "2026-01-20T10:00:00.000Z",
+      "shortUrl": "https://trello.com/c/Wb1Aa1Be",
+      "url": "https://trello.com/c/Wb1Aa1Be/4-put-away-in-trello",
+      "attachments": []
+    },
+    {
+      "id": "6740a1b2c3d4e5f601232005",
+      "idShort": 5,
+      "name": "An old idea",
+      "desc": "",
+      "closed": false,
+      "idBoard": "6740a1b2c3d4e5f601234567",
+      "idList": "6740a1b2c3d4e5f601231004",
+      "idMembers": [],
+      "idLabels": [],
+      "labels": [],
+      "idChecklists": [],
+      "pos": 16384,
+      "due": null,
+      "dateLastActivity": "2026-01-10T10:00:00.000Z",
+      "shortUrl": "https://trello.com/c/Wb1Aa1Bf",
+      "url": "https://trello.com/c/Wb1Aa1Bf/5-an-old-idea",
+      "attachments": []
+    }
+  ],
+  "checklists": [
+    {
+      "id": "6740a1b2c3d4e5f601233001",
+      "name": "Checklist",
+      "idBoard": "6740a1b2c3d4e5f601234567",
+      "idCard": "6740a1b2c3d4e5f601232001",
+      "pos": 16384,
+      "checkItems": [
+        { "id": "6740a1b2c3d4e5f601235001", "name": "Draft the outline", "nameData": null, "pos": 16384, "state": "complete", "due": null, "idMember": null, "idChecklist": "6740a1b2c3d4e5f601233001" },
+        { "id": "6740a1b2c3d4e5f601235002", "name": "Send it to legal", "nameData": null, "pos": 32768, "state": "incomplete", "due": "2026-03-05T12:00:00.000Z", "idMember": "5a1b2c3d4e5f60718293a4b5", "idChecklist": "6740a1b2c3d4e5f601233001" }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "6740a1b2c3d4e5f601236003",
+      "idMemberCreator": "5a1b2c3d4e5f60718293a4b6",
+      "type": "commentCard",
+      "date": "2026-03-03T10:00:00.000Z",
+      "data": {
+        "text": "Legal wants it by Thursday.",
+        "card": { "id": "6740a1b2c3d4e5f601232001", "name": "Write the launch brief", "idShort": 1, "shortLink": "Wb1Aa1Bb" },
+        "list": { "id": "6740a1b2c3d4e5f601231002", "name": "Doing" },
+        "board": { "id": "6740a1b2c3d4e5f601234567", "name": "Spring launch", "shortLink": "AbCdEf12" }
+      },
+      "memberCreator": { "id": "5a1b2c3d4e5f60718293a4b6", "fullName": "Ben Okafor", "username": "benokafor", "initials": "BO", "avatarHash": null }
+    },
+    {
+      "id": "6740a1b2c3d4e5f601236002",
+      "idMemberCreator": "5a1b2c3d4e5f60718293a4b5",
+      "type": "commentCard",
+      "date": "2026-03-02T15:00:00.000Z",
+      "data": {
+        "text": "First draft is in the doc.",
+        "card": { "id": "6740a1b2c3d4e5f601232001", "name": "Write the launch brief", "idShort": 1, "shortLink": "Wb1Aa1Bb" },
+        "list": { "id": "6740a1b2c3d4e5f601231002", "name": "Doing" },
+        "board": { "id": "6740a1b2c3d4e5f601234567", "name": "Spring launch", "shortLink": "AbCdEf12" }
+      },
+      "memberCreator": { "id": "5a1b2c3d4e5f60718293a4b5", "fullName": "Ana Ruiz", "username": "anaruiz", "initials": "AR", "avatarHash": null }
+    },
+    {
+      "id": "6740a1b2c3d4e5f601236001",
+      "idMemberCreator": "5a1b2c3d4e5f60718293a4b5",
+      "type": "createCard",
+      "date": "2026-03-01T09:00:00.000Z",
+      "data": {
+        "card": { "id": "6740a1b2c3d4e5f601232001", "name": "Write the launch brief", "idShort": 1, "shortLink": "Wb1Aa1Bb" },
+        "list": { "id": "6740a1b2c3d4e5f601231001", "name": "To Do" },
+        "board": { "id": "6740a1b2c3d4e5f601234567", "name": "Spring launch", "shortLink": "AbCdEf12" }
+      },
+      "memberCreator": { "id": "5a1b2c3d4e5f60718293a4b5", "fullName": "Ana Ruiz", "username": "anaruiz", "initials": "AR", "avatarHash": null }
+    }
+  ],
+  "customFields": [],
+  "pluginData": [],
+  "memberships": []
+}

@@ -1,0 +1,78 @@
+# An issue opened here becomes a task in the maintainers' own Tuff, in its
+# Triage list, through an incoming webhook that creates tasks. One way:
+# nothing from Tuff comes back here, and the reply is written on the issue.
+#
+# It runs only in usetuff/tuff and only when TUFF_HOOK_URL is set, so a
+# fork or a copy does nothing. TUFF_HOOK_SECRET, when set, signs the body
+# (X-Tuff-Signature, HMAC-SHA256), for a hook that has a signing secret.
+#
+# The issue's title and body are a stranger's words. They are handed to jq
+# through the environment and never written into the script, so nothing
+# in them runs here.
+name: Issues to Tuff
+
+on:
+  issues:
+    types: [opened, reopened]
+  # By hand, for an issue opened before this was here.
+  workflow_dispatch:
+    inputs:
+      number:
+        description: The issue's number
+        required: true
+
+permissions:
+  issues: read
+
+jobs:
+  send:
+    if: github.repository == 'usetuff/tuff'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send the issue to Tuff's Triage
+        env:
+          HOOK_URL: ${{ secrets.TUFF_HOOK_URL }}
+          HOOK_SECRET: ${{ secrets.TUFF_HOOK_SECRET }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          ASKED: ${{ inputs.number }}
+          NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          URL: ${{ github.event.issue.html_url }}
+          ACTION: ${{ github.event.action }}
+          RUN: ${{ github.run_id }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "TUFF_HOOK_URL is not set; nothing is sent."
+            exit 0
+          fi
+          if [ -n "$ASKED" ]; then
+            case "$ASKED" in *[!0-9]*) echo "Not an issue number: $ASKED"; exit 1 ;; esac
+            gh api "repos/$GH_REPO/issues/$ASKED" > issue.json
+            NUMBER=$(jq -r .number issue.json)
+            TITLE=$(jq -r .title issue.json)
+            BODY=$(jq -r '.body // ""' issue.json)
+            AUTHOR=$(jq -r .user.login issue.json)
+            URL=$(jq -r .html_url issue.json)
+            ACTION=opened
+          fi
+          said=$([ "$ACTION" = reopened ] && echo "Reopened" || echo "Opened")
+          jq -n \
+            --arg title "#$NUMBER: $TITLE" \
+            --arg text "$BODY"$'\n\n'"$said by $AUTHOR on GitHub: $URL" \
+            --arg url "$URL" \
+            --arg fingerprint "usetuff/tuff#$NUMBER" \
+            --arg id "usetuff/tuff#$NUMBER/$RUN" \
+            '{title: $title, text: $text, url: $url, fingerprint: $fingerprint, id: $id}' > body.json
+          headers=(-H 'content-type: application/json')
+          if [ -n "$HOOK_SECRET" ]; then
+            sig=$(openssl dgst -sha256 -hmac "$HOOK_SECRET" -hex < body.json | sed 's/^.*= //')
+            headers+=(-H "x-tuff-signature: sha256=$sig")
+          fi
+          curl --silent --show-error --fail-with-body --retry 3 --retry-all-errors \
+            --max-time 20 "${headers[@]}" --data-binary @body.json "$HOOK_URL" > answer.txt \
+            || { echo "Tuff refused it:"; cat answer.txt; exit 1; }
+          echo "Sent #$NUMBER to Tuff."

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tuff": {
+      "type": "http",
+      "url": "https://usetuff.com/mcp",
+      "bearer_token_env_var": "TUFF_AGENT_TOKEN"
+    }
+  }
+}

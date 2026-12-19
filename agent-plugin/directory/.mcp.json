@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tuff": {
+      "type": "http",
+      "url": "https://usetuff.com/mcp"
+    }
+  }
+}

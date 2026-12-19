@@ -1,0 +1,20 @@
+{
+  "name": "tuff",
+  "interface": {
+    "displayName": "Tuff"
+  },
+  "plugins": [
+    {
+      "name": "tuff",
+      "source": {
+        "source": "local",
+        "path": "./codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

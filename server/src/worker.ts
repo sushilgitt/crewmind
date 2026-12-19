@@ -1,0 +1,587 @@
+import { asWorker, closeDb, sql, withoutActor } from './db.js'
+import { guardRls } from './rlsGuard.js'
+import { purgeAfterDays } from './env.js'
+import { PRESET, remove } from './storage.js'
+import { deliverDue } from './webhooks.js'
+import { pushDue, recountDue, webPushConfigured } from './push.js'
+import { compareWithApp, freshPushKey, pushKeyLine, vapidPair } from './pushKey.js'
+import { apnsConfigured } from './apns.js'
+import { edition } from './edition.js'
+import { mailFrom } from './mail.js'
+import { newestMigration } from './db/migrate.js'
+import { remindChosenDue, remindDue, sendDigests } from './digest.js'
+import { EVENT_REMIND_EVERY_MS, remindEventsDue } from './eventReminders.js'
+import { githubWork } from './githubWork.js'
+import { forgeWork } from './forgeWork.js'
+import { githubOut } from './githubIssues.js'
+import { importWork } from './importWork.js'
+import { exportWork } from './workspaceExport.js'
+import { slackOut, slackUnfurl } from './slackWork.js'
+import { begin, startWatchdog } from './watchdog.js'
+import { sendScheduledDue } from './http/scheduled.js'
+import { publish } from './realtime.js'
+import { schedulePass } from './schedule.js'
+import { openOnDates } from './repeat.js'
+import { releaseSettled } from './settle.js'
+import { sweepCalendarLinks } from './calendarNotice.js'
+
+/**
+ * The part of the product that runs when nobody is looking.
+ *
+ * Until this existed, `deliverDue` was reachable only from an endpoint
+ * somebody had to POST to — which means **webhooks never fired**. The queue
+ * filled, the retries were written, the signing was correct, and nothing ever
+ * drained it. Nothing threw; the deliveries simply sat there, which is the
+ * same failure shape as every other thing in this codebase that looked
+ * finished and was not.
+ *
+ * One process, two jobs, both idempotent: run it twice and the second run
+ * finds nothing to do rather than doing it again.
+ */
+
+/** Often enough that a webhook feels immediate; not so often that it spins. */
+const DELIVER_EVERY_MS = 2_000
+
+/** Once an hour is plenty for a retention window measured in days. */
+const PURGE_EVERY_MS = 60 * 60 * 1000
+const PURGE_AFTER_DAYS = purgeAfterDays()
+/* Spent sessions a call, and calls an hour: `refresh_session_sweep` takes
+   no more than five thousand however many are asked. */
+const SWEEP_BATCH = 5_000
+const SWEEP_BATCHES = 20
+
+/* Every error line to where somebody is told — the edition's to say where. */
+edition.watchErrors('worker')
+/* As the server's, with the job in progress for a route. */
+startWatchdog('worker')
+/* Who the digests and reminders are from — refused here, as the server refuses it (`main.ts`). */
+mailFrom()
+
+let stopping = false
+/* When a delivery pass last came round, whatever it found. */
+let turned = Date.now()
+/* When the clear-out last finished a pass, whatever each part of it found —
+   for a server of one's own to tell its owners. Null until the first. */
+let clearedAt: number | null = null
+
+async function deliver(): Promise<void> {
+  try {
+    const sent = await deliverDue(50)
+    if (sent > 0) console.log(`worker: delivered ${sent}`)
+  } catch (e) {
+    console.error('worker: delivery failed', e)
+  }
+  turned = Date.now()
+}
+
+/*
+ * And the other queue, which has been filling since the day it was made.
+ * `notification.deliver_after` and `delivered_at` were written for a sender
+ * that did not exist — the same shape as the webhooks before this process.
+ *
+ * In a loop of its own: behind the webhooks, one endpoint that never
+ * answered held every notification of every workspace for ten seconds a
+ * delivery.
+ */
+async function pushes(): Promise<void> {
+  try {
+    const pushed = await pushDue(50)
+    if (pushed > 0) console.log(`worker: pushed ${pushed}`)
+    /* On your own server, once a minute: the same key as the app's — `pushKey.ts`. */
+    await compareWithApp()
+    /* After the notifications: a phone one of them has just told its
+       number is not told it again. */
+    const counted = await recountDue(50)
+    if (counted > 0) console.log(`worker: told ${counted} phones their number`)
+  } catch (e) {
+    // A failure here must not end the loop: the next tick is two seconds
+    // away, and a worker that dies on one bad row stops delivering for
+    // everybody.
+    console.error('worker: delivery failed', e)
+  }
+}
+
+async function purge(): Promise<void> {
+  /* Each job with its own failure: the clear-out stopping used to take
+     the orphaned files' removal down with it. */
+  try {
+    const removed = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select purge_deleted(${PURGE_AFTER_DAYS}) as n`
+      return r?.n ?? 0
+    })
+    if (removed > 0) console.log(`worker: cleared ${removed} rows past ${PURGE_AFTER_DAYS} days`)
+  } catch (e) {
+    console.error('worker: purge failed', e)
+  }
+  /* Workspaces their owners deleted, for good once their thirty days
+     are up. */
+  try {
+    const gone = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select purge_deleted_workspaces(${PURGE_AFTER_DAYS}) as n`
+      return r?.n ?? 0
+    })
+    if (gone > 0) console.log(`worker: cleared ${gone} deleted workspaces`)
+  } catch (e) {
+    console.error('worker: clearing deleted workspaces failed', e)
+  }
+  /* Feedback requests nobody confirmed, a day after their link ran out. */
+  try {
+    const gone = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select feedback_pending_sweep() as n`
+      return r?.n ?? 0
+    })
+    if (gone > 0) console.log(`worker: cleared ${gone} unconfirmed feedback requests`)
+  } catch (e) {
+    console.error('worker: clearing feedback requests failed', e)
+  }
+  /* Calendar links no calendar has read for ninety days, each person told
+     once. */
+  try {
+    const gone = await sweepCalendarLinks()
+    if (gone > 0) console.log(`worker: turned off ${gone} calendar links nothing read for ninety days`)
+  } catch (e) {
+    console.error('worker: turning off unread calendar links failed', e)
+  }
+  /* And the two queues, which only ever grew: old notifications, old
+     deliveries, spent codes — `124_the_queues_are_cleared_and_claimed.sql`. */
+  try {
+    const cleared = await asWorker(async (tx) => {
+      const [r] = await tx<
+        { n: number }[]
+      >`select purge_queues() + github_events_clear() + forge_events_clear() + linear_imports_clear() + slack_clear() + workspace_exports_expire() as n`
+      return r?.n ?? 0
+    })
+    if (cleared > 0) console.log(`worker: cleared ${cleared} old notifications and deliveries`)
+  } catch (e) {
+    console.error('worker: clearing the queues failed', e)
+  }
+  /* Incoming webhooks' deliveries past their three days, and a removed
+     hook's. */
+  try {
+    const gone = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select hook_deliveries_clear() as n`
+      return r?.n ?? 0
+    })
+    if (gone > 0) console.log(`worker: cleared ${gone} incoming webhooks’ deliveries`)
+  } catch (e) {
+    console.error('worker: clearing incoming webhooks’ deliveries failed', e)
+  }
+  /* A run's steps after thirty days; the run stays, with its outcome,
+     times and spend. */
+  try {
+    const gone = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select agent_run_steps_clear() as n`
+      return r?.n ?? 0
+    })
+    if (gone > 0) console.log(`worker: cleared ${gone} steps of agents' runs`)
+  } catch (e) {
+    console.error('worker: clearing runs’ steps failed', e)
+  }
+  /* OAuth clients registered a week ago that nothing names — no code, no
+     token, no agent's grant. Rows nobody owns, so nobody is asked
+     (migration 295). */
+  try {
+    const gone = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select oauth_clients_clear() as n`
+      return r?.n ?? 0
+    })
+    if (gone > 0) console.log(`worker: cleared ${gone} unused OAuth clients`)
+  } catch (e) {
+    console.error('worker: clearing OAuth clients failed', e)
+  }
+  /* Devices signed in nowhere any more — sessions that ran out or were
+     revoked without being ended (migrations 186, 187). On its own, so a
+     fault here clears nothing less and a fault there leaves this running. */
+  try {
+    const off = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select push_sweep() as n`
+      return r?.n ?? 0
+    })
+    if (off > 0) console.log(`worker: took ${off} devices signed in nowhere off push`)
+  } catch (e) {
+    console.error('worker: taking signed-out devices off push failed', e)
+  }
+  /* The devices a new sign-in's note was to be pushed to, copied when it
+     was written: they go when it is pushed, and any left a day on here —
+     `docs/specs/new-sign-in.md`. */
+  try {
+    const left = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select sign_in_push_sweep() as n`
+      return r?.n ?? 0
+    })
+    if (left > 0) console.log(`worker: cleared ${left} copied sign-in push targets`)
+  } catch (e) {
+    console.error('worker: clearing copied sign-in push targets failed', e)
+  }
+  /* Sessions nothing reads any more, a week on: every refresh spends a row
+     and writes the next, a hundred a day per open browser, and nothing took
+     the spent ones (migration 314). In
+     batches, again while a batch comes back full, and no more than
+     `SWEEP_BATCHES` of them an hour, so a backlog is taken over hours
+     rather than in one long run. */
+  try {
+    let swept = 0
+    for (let i = 0; i < SWEEP_BATCHES; i++) {
+      const n = await asWorker(async (tx) => {
+        const [r] = await tx<{ n: number }[]>`select refresh_session_sweep(${SWEEP_BATCH}) as n`
+        return r?.n ?? 0
+      })
+      swept += n
+      if (n < SWEEP_BATCH) break
+    }
+    if (swept > 0) console.log(`worker: cleared ${swept} spent sessions`)
+  } catch (e) {
+    console.error('worker: clearing spent sessions failed', e)
+  }
+  /* And the apps' sign-in challenges past their hour (`handoff.md`) — on
+     their own, so a database without 185 yet still clears the rest. */
+  try {
+    const challenges = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select auth_app_start_clear() as n`
+      return r?.n ?? 0
+    })
+    if (challenges > 0) console.log(`worker: cleared ${challenges} sign-in challenges`)
+  } catch (e) {
+    console.error('worker: clearing sign-in challenges failed', e)
+  }
+  try {
+    /* And the bytes of files whose rows are gone — `storage_orphan`. Each
+       removed and then taken off the queue; one that fails stays for the
+       next pass. `docs/specs/projects-index.md`. */
+    const keys = await asWorker((tx) => tx<{ key: string }[]>`select storage_orphans(2000) as key`)
+    const gone: string[] = []
+    for (const { key } of keys) {
+      try {
+        /* A premade face is no bytes. */
+        if (!key.startsWith(PRESET)) await remove(key)
+        gone.push(key)
+      } catch (e) {
+        console.error('worker: could not remove', key, e)
+      }
+    }
+    if (gone.length) {
+      await asWorker((tx) => tx`select storage_orphans_gone(${gone})`)
+      console.log(`worker: removed ${gone.length} files' bytes`)
+    }
+  } catch (e) {
+    console.error('worker: removing files failed', e)
+  }
+  clearedAt = Date.now()
+}
+
+/*
+ * What GitHub said, in the order it said it. In a
+ * loop of its own, so a slow push to a phone does not hold a pull request
+ * back from its task.
+ */
+async function github(): Promise<void> {
+  try {
+    const applied = await githubWork(20)
+    if (applied > 0) console.log(`worker: applied ${applied} GitHub events`)
+    /* And what was changed here and is owed to GitHub — its issues. */
+    const sent = await githubOut(10)
+    if (sent > 0) console.log(`worker: sent ${sent} changes to GitHub`)
+  } catch (e) {
+    console.error('worker: GitHub events failed', e)
+  }
+  /* And GitLab's and Gitea's, in the same loop. */
+  try {
+    const applied = await forgeWork(20)
+    if (applied > 0) console.log(`worker: applied ${applied} GitLab and Gitea events`)
+  } catch (e) {
+    console.error('worker: GitLab and Gitea events failed', e)
+  }
+}
+
+/*
+ * What is owed to Slack. At most one message a
+ * channel a pass, and a pass every second and a half, which keeps under
+ * Slack's one a second in a channel.
+ */
+async function slackLoop(): Promise<void> {
+  try {
+    const sent = await slackOut(20)
+    if (sent > 0) console.log(`worker: posted ${sent} to Slack`)
+  } catch (e) {
+    console.error('worker: Slack failed', e)
+  }
+  /* And the previews of links pasted in a project's channel. */
+  try {
+    await slackUnfurl(20)
+  } catch (e) {
+    console.error('worker: Slack previews failed', e)
+  }
+}
+
+/*
+ * A team or a project coming across from Linear, Jira or Asana.
+ * A few
+ * pages a turn, so one large project does not hold the rest of the worker.
+ */
+async function linear(): Promise<void> {
+  try {
+    const pages = await importWork()
+    if (pages > 0) console.log(`worker: brought ${pages} pages of an import`)
+  } catch (e) {
+    console.error('worker: an import failed', e)
+  }
+}
+
+/*
+ * A whole workspace into one archive.
+ * One at a time, on a loop of its own: a large one is minutes of reading
+ * and writing, and nothing else waits behind it.
+ */
+async function exports(): Promise<void> {
+  try {
+    const built = await exportWork()
+    if (built > 0) console.log('worker: built a workspace export')
+  } catch (e) {
+    console.error('worker: an export failed', e)
+  }
+}
+
+/*
+ * Reminders of a date, and the day's email of what was not read —
+ * `docs/specs/notifications.md`. Every five minutes is close enough to nine
+ * o'clock and to "four hours unread" for either to be on time.
+ */
+async function clock(): Promise<void> {
+  try {
+    const reminded = await remindDue()
+    if (reminded > 0) console.log(`worker: reminded ${reminded}`)
+    const mailed = await sendDigests()
+    if (mailed > 0) console.log(`worker: mailed ${mailed} digests`)
+  } catch (e) {
+    console.error('worker: the clock failed', e)
+  }
+}
+
+/*
+ * Reminders people set for themselves. Their
+ * moment is a minute somebody picked, so every twenty seconds rather than
+ * on the five-minute clock; the push follows on the next delivery pass.
+ */
+async function chosen(): Promise<void> {
+  try {
+    const reminded = await remindChosenDue()
+    if (reminded > 0) console.log(`worker: sent ${reminded} chosen reminders`)
+  } catch (e) {
+    console.error('worker: chosen reminders failed', e)
+  }
+}
+
+/*
+ * An event about to start, reminded to its people.
+ * Every twenty seconds: its moment is the
+ * meeting's, and the push follows on the next delivery pass.
+ */
+async function eventsSoon(): Promise<void> {
+  try {
+    const reminded = await remindEventsDue()
+    if (reminded > 0) console.log(`worker: reminded ${reminded} people of events`)
+  } catch (e) {
+    console.error('worker: event reminders failed', e)
+  }
+}
+
+/*
+ * Messages people wrote to go out later.
+ * Every five seconds: the moment is a minute somebody picked, and the
+ * message is the thing they are waiting on, not a note about it.
+ */
+async function scheduledLoop(): Promise<void> {
+  try {
+    const sent = await sendScheduledDue()
+    if (sent > 0) console.log(`worker: sent ${sent} scheduled messages`)
+  } catch (e) {
+    console.error('worker: scheduled messages failed', e)
+  }
+}
+
+/*
+ * A run taken and never heard of again — no hello from its agent's runner
+ * for five minutes — closed as failed, `runner_lost`, and said on its
+ * task's socket. Once a minute.
+ */
+async function lostRuns(): Promise<void> {
+  try {
+    const lost = await asWorker(async (tx) => {
+      const rows = await tx<{ id: string; agent_id: string; project_id: string | null; object_type: string; object_id: string }[]>`
+        select * from agent_runs_lost()`
+      for (const r of rows) {
+        if (r.object_type === 'task' && r.project_id)
+          await publish(`project:${r.project_id}`, 'agent.run', { run_id: r.id, task_id: r.object_id, agent_id: r.agent_id }, tx)
+      }
+      return rows.length
+    })
+    if (lost > 0) console.log(`worker: closed ${lost} runs whose runner went quiet`)
+  } catch (e) {
+    console.error('worker: closing lost runs failed', e)
+  }
+}
+
+/*
+ * A hooked run with neither a step, a call of its hook nor a status for
+ * three minutes — the status's own three — closed as done, and said on its
+ * task's socket; and the steps of sessions that named no task within five
+ * minutes dropped, with sessions quiet for a week.
+ * Once a minute.
+ */
+async function hookedRuns(): Promise<void> {
+  try {
+    const quiet = await asWorker(async (tx) => {
+      const rows = await tx<{ id: string; agent_id: string; project_id: string | null; object_type: string; object_id: string }[]>`
+        select * from agent_hook_runs_stale()`
+      for (const r of rows) {
+        if (r.object_type === 'task' && r.project_id)
+          await publish(`project:${r.project_id}`, 'agent.run', { run_id: r.id, task_id: r.object_id, agent_id: r.agent_id }, tx)
+      }
+      return rows.length
+    })
+    if (quiet > 0) console.log(`worker: closed ${quiet} runs whose terminal went quiet`)
+    const gone = await asWorker(async (tx) => {
+      const [r] = await tx<{ n: number }[]>`select agent_hook_clear() as n`
+      return r?.n ?? 0
+    })
+    if (gone > 0) console.log(`worker: cleared ${gone} steps and sessions no run took`)
+  } catch (e) {
+    console.error('worker: closing quiet hooked runs failed', e)
+  }
+}
+
+/*
+ * Tasks with a time on their repeat, whose time has come: the agents on
+ * them woken as whoever set it. Every
+ * thirty seconds, so 09:00 is 09:00 to within half a minute; the
+ * scheduled runs nobody's runner took in time, ended as missed; and the
+ * next ones of repeating tasks that open on their dates.
+ */
+async function schedules(): Promise<void> {
+  try {
+    /* The runs past their wait first, then the times — `schedulePass`. */
+    const { woke, missed } = await schedulePass()
+    if (missed > 0) console.log(`worker: ${missed} scheduled runs were missed`)
+    if (woke > 0) console.log(`worker: woke ${woke} agents on their schedules`)
+  } catch (e) {
+    console.error('worker: schedules failed', e)
+  }
+  /* And the repeating tasks whose next one opens on its date, when the
+     date has come. */
+  try {
+    const opened = await openOnDates()
+    if (opened > 0) console.log(`worker: opened ${opened} repeating tasks on their dates`)
+  } catch (e) {
+    console.error('worker: opening repeating tasks on their dates failed', e)
+  }
+}
+
+/*
+ * Agents given a task while it was still being written, woken once it has
+ * been quiet.
+ * Every five seconds: the wait is a minute, and five seconds
+ * either side of it is nobody's business.
+ */
+async function settled(): Promise<void> {
+  try {
+    const woke = await releaseSettled()
+    if (woke > 0) console.log(`worker: woke ${woke} agents on tasks that were done being written`)
+  } catch (e) {
+    console.error('worker: held wakes failed', e)
+  }
+}
+
+/**
+ * A loop that waits *between* runs rather than on a fixed schedule.
+ *
+ * With an interval, a run that takes longer than the gap overlaps the next
+ * one, and two workers deliver the same queue at once.
+ */
+async function every(ms: number, fn: () => Promise<void>): Promise<void> {
+  while (!stopping) {
+    const done = begin(`job ${fn.name || 'unnamed'}`)
+    await fn().finally(done)
+    await new Promise((r) => setTimeout(r, ms))
+  }
+}
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.on(signal, () => {
+    stopping = true
+  })
+}
+
+/*
+ * As the server asks it at every start (`main.ts`): a worker asking as the
+ * database's owner is under no policy. It did, for months, with nothing
+ * said. Refused where the server refuses
+ * (`edition.rlsFailClosed`), in production; said loudly everywhere else.
+ */
+await guardRls(sql, 'worker', process.env.NODE_ENV === 'production' && edition.rlsFailClosed)
+
+/*
+ * Not before the schema this build was made for. The server migrates when
+ * it starts, and the two start together: the worker came up first and
+ * called a function the migration half a minute later would make. Up to
+ * five minutes, then on regardless — a worker that never starts is worse
+ * than one error line.
+ *
+ * On your own server, for as long as it takes: there the server backs the
+ * database up before it migrates, which takes as long as the database is
+ * large, and compose starts the worker beside the app rather than after
+ * it is healthy. A worker that
+ * went on after five minutes would run this build against the schema
+ * before it. Said once a minute while it waits.
+ */
+const wanted = newestMigration()
+const cap = edition.backups ? Number.POSITIVE_INFINITY : 300_000
+for (let waited = 0; wanted && waited < cap && !stopping; waited += 5_000) {
+  const [row] = await withoutActor((tx) => tx<{ name: string | null }[]>`select max(name) as name from schema_migration`).catch(() => [
+    { name: null },
+  ])
+  if (row?.name && row.name >= wanted) break
+  if (waited > 0 && waited % 60_000 === 0) console.log(`[worker] Waiting for the database to be migrated to ${wanted}…`)
+  await new Promise((r) => setTimeout(r, 5_000))
+}
+
+/* After the schema: on your own server, the push key it keeps — made here
+   if the app has not made it yet, the same one if it has (`pushKey.ts`) —
+   so the line below says what is true. Asked again on every pass. */
+await freshPushKey()
+console.log(
+  `worker: delivering every ${DELIVER_EVERY_MS}ms, clearing out every hour` +
+    (webPushConfigured()
+      ? ''
+      : vapidPair()
+        ? ' — no VAPID_SUBJECT, no https APP_URL and no mail sender to give the push services, so nothing is pushed to a browser: set VAPID_SUBJECT'
+        : ' — no VAPID keys, so nothing is pushed to a browser') +
+    (apnsConfigured() ? '' : ' — no APNs key, so nothing is pushed to the apps'),
+)
+/* Which key it signs with, by a short name the app's log says too; and
+   whether that is the app's — `pushKey.ts`. */
+{
+  const line = pushKeyLine('worker')
+  if (line) console.log(line)
+}
+await compareWithApp()
+
+await Promise.all([
+  every(DELIVER_EVERY_MS, deliver),
+  every(DELIVER_EVERY_MS, pushes),
+  every(DELIVER_EVERY_MS, github),
+  every(5_000, linear),
+  every(10_000, exports),
+  every(1_500, slackLoop),
+  every(PURGE_EVERY_MS, purge),
+  every(5 * 60_000, clock),
+  every(20_000, chosen),
+  every(EVENT_REMIND_EVERY_MS, eventsSoon),
+  every(5_000, scheduledLoop),
+  every(60_000, lostRuns),
+  every(60_000, hookedRuns),
+  every(30_000, schedules),
+  every(5_000, settled),
+  /* And the edition's own loops, if it has any. `edition.ts`. */
+  ...edition.jobs({ turned: () => turned, cleared: () => clearedAt }).map((j) => every(j.every, j.run)),
+])
+await closeDb()

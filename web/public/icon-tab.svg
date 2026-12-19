@@ -1,0 +1,12 @@
+<svg width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The tab's mark: the tile and the disc, without the well between them, the disc as large as the tile allows and the tick drawn heavier — what survives sixteen pixels. icon.svg is the full mark. -->
+<rect width="62" height="62" rx="14" fill="#393939"/>
+<circle cx="31" cy="31" r="23" fill="url(#g)"/>
+<path d="M21 31.5 L28.2 38.2 L41.5 25.2" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="g" x1="31" y1="8" x2="31" y2="54" gradientUnits="userSpaceOnUse">
+<stop stop-color="#146CFF"/>
+<stop offset="1" stop-color="#3380FF"/>
+</linearGradient>
+</defs>
+</svg>

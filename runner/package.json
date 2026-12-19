@@ -1,0 +1,24 @@
+{
+  "name": "@usetuff/runner",
+  "version": "0.9.0",
+  "description": "Waits for work given to your Tuff agent and starts a fresh Claude Code, Codex, Grok Build, Cursor or Antigravity process on your machine for each piece.",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://usetuff.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usetuff/tuff.git",
+    "directory": "runner"
+  },
+  "keywords": ["tuff", "claude-code", "codex", "grok", "cursor", "antigravity", "acp", "agent", "runner"],
+  "type": "module",
+  "bin": {
+    "tuff-runner": "bin/runner.js"
+  },
+  "files": ["bin/", "src/", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "tuff",
+  "displayName": "Tuff",
+  "version": "0.1.5",
+  "description": "Tuff for an agent you start yourself: Tuff's MCP server as the agent, the steps it takes shown on its task, and a Stop that holds.",
+  "author": {
+    "name": "Tuff",
+    "url": "https://usetuff.com"
+  },
+  "homepage": "https://usetuff.com",
+  "repository": "https://github.com/usetuff/tuff-plugin",
+  "license": "AGPL-3.0-only",
+  "privacyPolicyUrl": "https://usetuff.com/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "tuff",
+    "project-management",
+    "agent",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "usetuff.com"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+import { one, say } from '../data/words.js'
+
+/** Webhooks, the security log and import — `ui/Admin.tsx`, `ui/AuditLog.tsx`. */
+export const ADMIN = say('admin', 'ADMIN', {
+  webhooksHint: 'Sends every change in the workspace to a URL. Each delivery is signed, so the receiver can check it came from Tuff.',
+  lastResponse: (status: number) => `Last response ${status}`,
+  noDeliveries: 'No deliveries yet',
+  off: 'Off',
+  /* Turned off when the account that made it changed hands. */
+  offFromBefore: 'Off · Made before its account changed hands',
+  reviveAsk: 'Turn on this webhook?',
+  reviveSays: (host: string) =>
+    `It was made before the account that made it changed hands. Once it’s on, changes in this workspace are sent to ${host}. It gets a new secret, shown once.`,
+  turnOff: 'Turn off',
+  /* Off and on again, its events, a test and deleting it. */
+  turnOn: 'Turn on',
+  events: 'Events',
+  allEvents: 'All events',
+  nEvents: (n: number) => (one(n) ? '1 event' : `${n} events`),
+  sendTest: 'Send test',
+  /* The receiver's own key. */
+  key: 'Authorization',
+  withKey: 'Authorization set',
+  testSent: 'Test sent. Its response shows here in a moment.',
+  couldntTest: 'Couldn’t send a test. Try again.',
+  tooManyTests: 'Too many tests. Try again later.',
+  couldntChange: 'Couldn’t change the webhook. Try again.',
+  deleteWebhook: 'Delete',
+  deleteWebhookAsk: 'Delete this webhook?',
+  deleteWebhookSays: (url: string) => `Nothing more will be sent to ${url}, and its secret is gone. To pause it instead, turn it off.`,
+  /* The events, as the list of them names them. */
+  event: {
+    'task.create': 'Task created',
+    'task.update': 'Task changed',
+    'task.delete': 'Task deleted',
+    'task.comment': 'Comment on a task',
+    'post.create': 'Announcement posted',
+    'post.update': 'Announcement edited',
+    'post.delete': 'Announcement deleted',
+    'post.comment': 'Reply to an announcement',
+    'file.create': 'Document created',
+    'file.upload': 'File uploaded',
+    'file.update': 'Document or file changed',
+    'file.delete': 'Document or file deleted',
+    'file.purge': 'Document or file deleted forever',
+    'file.comment': 'Comment on a document',
+    'file.publish': 'Document published',
+    'file.access': 'Who can see a document changed',
+    'project.create': 'Project created',
+    'project.archive': 'Project archived',
+    'project.member.add': 'Someone added to a project',
+    'time.log': 'Time logged',
+  },
+
+  /* The security log's lines in sentences — what each means, not its code.
+     The audit log reads them, beside its own in `audit.ts`. */
+  logToday: 'Today',
+  logYesterday: 'Yesterday',
+  logSomebody: 'Someone',
+  logLogin: (who: string) => `${who} signed in`,
+  logRegister: (who: string) => `${who} created an account`,
+  logWorkspace: (who: string) => `${who} created the workspace`,
+  logTokenIssued: (who: string, what: string) => `${who} connected ${what}`,
+  logATool: 'a tool',
+  logTokenRevoked: (who: string) => `${who} disconnected a tool`,
+  logInvited: (who: string, role: string) => `${who} invited someone as ${role}`,
+  logJoined: (who: string, role: string) => `${who} joined as ${role}`,
+  logHandedOver: (who: string, to: string) => `${who} made ${to} the owner`,
+  logEmail: (who: string) => `${who} changed their email`,
+  logPassword: (who: string) => `${who} changed their password`,
+  logReset: (who: string) => `${who} reset their password`,
+  logPurged: (who: string, what: string) => `${who} deleted ${what} for good`,
+  logAProject: 'a project',
+  logRole: { owner: 'owner', admin: 'admin', member: 'member', guest: 'guest', client: 'client' } as Record<string, string>,
+  logOn: (browser: string, system: string) => `${browser} on ${system}`,
+})
