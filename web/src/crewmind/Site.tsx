@@ -52,9 +52,18 @@ export function Site({ title, signedIn, children }: { title: string; signedIn: b
         </nav>
       </header>
       <main className="mx-auto w-full max-w-[1120px] flex-1 px-6 pb-20 pt-8">{children}</main>
-      <footer className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-8 text-sm text-ink-3">
-        <span>
-          © {new Date().getFullYear()} {DETAILS.company}
+      <footer className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-x-6 gap-y-4 px-6 py-8 text-sm text-ink-3">
+        <span className="flex flex-col gap-1" data-testid="site-company">
+          <span>
+            © {new Date().getFullYear()} {DETAILS.product}, property of {DETAILS.company}
+          </span>
+          <span>{DETAILS.address}</span>
+          <span>
+            Customer Care:{' '}
+            <a href={`tel:${DETAILS.dial}`} className="hover:text-ink-2">
+              {DETAILS.phone}
+            </a>
+          </span>
         </span>
         <span className="ml-auto flex flex-wrap gap-x-6 gap-y-2">
           <a href="/pricing" className="hover:text-ink-2">

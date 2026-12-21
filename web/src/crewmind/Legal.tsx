@@ -140,7 +140,7 @@ const TERMS: Part[] = [
     head: 'Law and contact',
     body: [
       `These terms are governed by the laws of ${D.law}, and its courts hear any dispute about them, unless the law where you live says otherwise.`,
-      `Questions about these terms: ${D.email}.`,
+      `Questions about these terms: ${D.reach}.`,
     ],
   },
 ]
@@ -150,7 +150,7 @@ const PRIVACY: Part[] = [
     head: 'Who is responsible',
     body: [
       `${D.company}, ${D.address}, runs ${D.product} at ${D.site} and is responsible for the personal data described here. For what your team puts into a workspace, we act on the instructions of the workspace’s owner.`,
-      `Questions, or requests about your data: ${D.email}.`,
+      `Questions, or requests about your data: ${D.reach}.`,
     ],
   },
   {
@@ -212,7 +212,7 @@ const PRIVACY: Part[] = [
         'Delete your account, or a workspace you own, in settings.',
         'Depending on where you live, ask us for a copy of your personal data, ask us to correct or delete it, object to or restrict how we use it, and complain to your data protection authority.',
       ],
-      `To use any of these, write to ${D.email}. If your data is in a workspace somebody else owns, we may refer your request to its owner.`,
+      `To use any of these, ${D.ask}. If your data is in a workspace somebody else owns, we may refer your request to its owner.`,
     ],
   },
   {
