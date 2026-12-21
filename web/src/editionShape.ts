@@ -72,6 +72,8 @@ export type WebEdition = {
   FeedbackLocked: ComponentType<{ owner: boolean }> | null
   /** The account's tokens where the plan holds agents back; `onSettings` for whoever may change it. */
   TokensLocked: ComponentType<{ onSettings?: () => void }> | null
+  /** A band over My Tasks' Assigned tab; `open` is what is on the reader, null until it is read. */
+  MyTasksTop: ComponentType<{ open: { overdue: boolean }[] | null }> | null
   /** The workspace's plan, in its settings. `onChanged` once the plan moved, so the shell reads `/api/me` again. */
   Plan: ComponentType<{ onChanged?: () => Promise<void> | void }> | null
   /** The workspace's own domain, in its settings, for its owner. */

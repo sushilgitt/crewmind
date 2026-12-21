@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import type { WebEdition } from './editionShape.js'
 import { AgentsLocked, FeedbackLocked, TokensLocked } from './crewmind/Locked.jsx'
+import { Welcome } from './crewmind/Welcome.jsx'
 import { planNamed } from './crewmind/plans.js'
 
 /* The plan screen, fetched by whoever opens it: this file is read by the
@@ -38,6 +39,7 @@ export const edition: WebEdition = {
   },
   FeedbackLocked,
   TokensLocked,
+  MyTasksTop: Welcome,
   Plan: (props) => (
     <Suspense fallback={null}>
       <PlanScreen {...props} />

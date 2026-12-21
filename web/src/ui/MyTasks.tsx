@@ -11,6 +11,7 @@ import { onHeard } from '../data/live.js'
 import { goTo, numbered } from '../data/route.js'
 import { PLACES, dayMonth } from '../data/words.js'
 import { MY_TASKS as W } from '../words/myTasks.js'
+import { edition } from '../edition.js'
 import { REMIND } from '../words/remind.js'
 import { today as todayHere } from '../data/calendar.js'
 import { CALENDAR } from '../words/calendar.js'
@@ -467,6 +468,7 @@ export function MyTasks({
             and then pushed down by them is the screen moving under the
             reader. Remembered from the last time, it is at once. */}
         <div className="mx-auto max-w-[800px] pt-5" hidden={tab === 'assigned' && !settled}>
+          {tab === 'assigned' && edition.MyTasksTop && <edition.MyTasksTop open={mineRead?.open ?? null} />}
           {/* How your weeks have gone, over what is on you — on Assigned,
                 the tab that is about you. Only when there is something to
                 count: three zeros and an empty year read as a broken
