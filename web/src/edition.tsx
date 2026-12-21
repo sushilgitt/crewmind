@@ -58,6 +58,6 @@ export const edition: WebEdition = {
   help: false,
   /* `/terms` and `/privacy` — `edition.front.tsx`. */
   legal: true,
-  /* Once, in the sidebar, a week after this browser first opened the server. */
-  star: true,
+  /* CrewMind asks nobody for a star: not in the sidebar, nor at the foot of Server settings. */
+  star: false,
 }

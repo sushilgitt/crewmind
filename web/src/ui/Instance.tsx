@@ -10,6 +10,7 @@ import { MailFields, mailSummary } from './MailSettings.jsx'
 import { draftOf, draftReady, inputOf, type MailDraft, type MailSetup } from '../data/mailSetup.js'
 import { MAIL_SETTINGS as M } from '../words/mailSettings.js'
 import { STAR } from '../words/star.js'
+import { edition } from '../edition.js'
 import { REPO } from '../data/star.js'
 import { Icon } from './glyphs.jsx'
 import { Health } from './InstanceHealth.jsx'
@@ -227,20 +228,22 @@ export function Instance({ meId }: { meId: string }) {
 
       {whole.version && <Version v={whole.version} onDismiss={() => void dismiss()} />}
 
-      {/* Always at the foot, and only a link: nothing asks GitHub anything. */}
-      <p className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-sm text-ink-3" data-testid="instance-star">
-        <span>{STAR.said}</span>
-        <a
-          data-testid="instance-star-link"
-          href={REPO}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="inline-flex items-center gap-2 font-medium text-ink-2 hover:text-ink"
-        >
-          <Icon name="github" size={16} />
-          {STAR.star}
-        </a>
-      </p>
+      {/* At the foot where the edition asks for a star, and only a link: nothing asks GitHub anything. */}
+      {edition.star && (
+        <p className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-sm text-ink-3" data-testid="instance-star">
+          <span>{STAR.said}</span>
+          <a
+            data-testid="instance-star-link"
+            href={REPO}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-2 font-medium text-ink-2 hover:text-ink"
+          >
+            <Icon name="github" size={16} />
+            {STAR.star}
+          </a>
+        </p>
+      )}
     </div>
   )
 }
