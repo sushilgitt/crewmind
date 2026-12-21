@@ -225,7 +225,7 @@ Portuguese and Spanish, these wait for a native speaker's reading.
   and `;`; a no-break space (U+00A0, ` `) before `:` and inside « »;
   the apostrophe `’`; the ellipsis `…`. Numbers and dates from `LOCALE`.
 - **Counts**: `one(n)` from `data/words.ts` — French counts 0 and 1 as one.
-- Product names and things people type are never translated: Tuff, Slack,
+- Product names and things people type are never translated: CrewMind, Slack,
   Claude, ChatGPT, MCP, a task's title.
 
 ## How the Portuguese is written
@@ -664,7 +664,7 @@ people say it, where Telegram's *զրույց* is a conversation of any kind.
   նախագծում* — or the ending goes on a fixed word after it. A person's
   name stands bare before the verb, as a log reads (*Sam ստեղծեց*). A
   product's name in Latin letters takes its ending after a hyphen, as
-  Armenian writes it: *Slack-ում*, *Tuff-ի*.
+  Armenian writes it: *Slack-ում*, *CrewMind-ի*.
 - Numbers and dates from `LOCALE` (`hy-AM`: *հոկտեմբերի 5*, *5 հոկ*,
   *12 345*, *14:05*) — and from CLDR's own words in Chrome, Edge and the
   desktop app, which carry no Armenian (`SPELLED` in `hy/grammar.ts`).
@@ -946,7 +946,7 @@ it says which, and where it cannot, the date is written.
   detail after it with an arrow, *→ Done*, as Korean does.
 - **Somebody else's word takes a postposition, not an ending.** Hindi
   marks case with a separate word after the noun (*Brand में*, *Sam को*,
-  *Tuff का*), so a name, a title or a number put into a line stands
+  *CrewMind का*), so a name, a title or a number put into a line stands
   untouched before it. *का/के/की* agree with what follows, not with the
   name: *Sam का टास्क*, *Sam की फ़ाइल*.
 - Numbers and dates from `LOCALE` (`hi-IN`: *5 अक्टू॰*, *19 दिसंबर*,
@@ -956,7 +956,7 @@ it says which, and where it cannot, the date is written.
   `Spelled` table is needed.
 - Product names, code and things people type are never translated;
   *MCP*, *webhook*, *prompt*, *pull request*, *issue*, *commit*, *GitHub*
-  and *Tuff* stay in Latin letters, as Indian developers write them. Mail
+  and *CrewMind* stay in Latin letters, as Indian developers write them. Mail
   carries no other Latin word (`server/test/sent-languages.test.ts`).
 
 ## The glossary in Japanese

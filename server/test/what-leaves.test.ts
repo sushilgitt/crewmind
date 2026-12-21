@@ -8,7 +8,7 @@ import { join, relative } from 'node:path'
  * there.
  *
  * `docs/self-hosting.md`, "What leaves your server", tells somebody running
- * Tuff what their server and its pages send, and to whom. A promise like that
+ * CrewMind what their server and its pages send, and to whom. A promise like that
  * stays true only while somebody checks it: an address added to the code
  * fails here until it is named below, and, if anything is sent to it, in
  * that section too.

@@ -7,7 +7,7 @@ const n = (k: number, a: string, b: string) => `${count(k)} ${one(k) ? a : b}`
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: 'वर्कस्पेस एक्सपोर्ट करें',
-  hint: 'सब कुछ एक .zip फ़ाइल में डाउनलोड करें। Tuff इसे यहां या आपके अपने सर्वर पर इंपोर्ट कर सकता है।',
+  hint: 'सब कुछ एक .zip फ़ाइल में डाउनलोड करें। CrewMind इसे यहां या आपके अपने सर्वर पर इंपोर्ट कर सकता है।',
   exportEllipsis: 'एक्सपोर्ट करें…',
   title: 'वर्कस्पेस एक्सपोर्ट करें',
   what: (projects: number, people: number) =>
@@ -27,8 +27,8 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Tuff एक्सपोर्ट',
-  where: 'वह .zip फ़ाइल चुनें जो वर्कस्पेस एक्सपोर्ट करते समय Tuff ने बनाई थी। जब तक आप “इंपोर्ट करें” नहीं दबाते, कुछ भी इंपोर्ट नहीं होता।',
+  title: 'CrewMind एक्सपोर्ट',
+  where: 'वह .zip फ़ाइल चुनें जो वर्कस्पेस एक्सपोर्ट करते समय CrewMind ने बनाई थी। जब तक आप “इंपोर्ट करें” नहीं दबाते, कुछ भी इंपोर्ट नहीं होता।',
   hint: 'हर प्रोजेक्ट अपने टास्क, दस्तावेज़, फ़ाइलें, इवेंट, घोषणाएं और चैट के साथ, उन्हीं पतों और नंबरों पर आता है।',
   choose: 'फ़ाइल चुनें',
   uploading: 'अपलोड हो रहा है…',

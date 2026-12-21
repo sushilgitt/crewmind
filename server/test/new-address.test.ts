@@ -399,7 +399,7 @@ test('a forwarded letter is seen: the new address is told whose account it now s
   assert.match(sent.text, /Don’t forward this email/)
   assert.equal((await confirm(linkIn(to)!, me.access_token)).status, 200)
   const note = outbox.filter((m) => m.to === to).at(-1)!
-  assert.match(note.subject, /now signs in to a Tuff account/)
-  assert.match(note.text, /the Tuff account Mallory/)
+  assert.match(note.subject, /now signs in to a CrewMind account/)
+  assert.match(note.text, /the CrewMind account Mallory/)
   assert.match(note.text, /If this wasn’t you/)
 })

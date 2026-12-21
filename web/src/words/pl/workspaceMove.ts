@@ -7,7 +7,7 @@ const n = (k: number, one: string, few: string, many: string, other = few) => `$
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: 'Eksportuj przestrzeń roboczą',
-  hint: 'Pobierz wszystko jako jeden plik .zip. Tuff może go zaimportować tutaj albo na twoim własnym serwerze.',
+  hint: 'Pobierz wszystko jako jeden plik .zip. CrewMind może go zaimportować tutaj albo na twoim własnym serwerze.',
   exportEllipsis: 'Eksportuj…',
   title: 'Eksport przestrzeni roboczej',
   what: (projects: number, people: number) =>
@@ -27,9 +27,9 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Eksport z Tuff',
+  title: 'Eksport z CrewMind',
   where:
-    'Wybierz plik .zip, który Tuff utworzył przy eksporcie przestrzeni roboczej. Nic nie zostanie zaimportowane, dopóki nie klikniesz Importuj.',
+    'Wybierz plik .zip, który CrewMind utworzył przy eksporcie przestrzeni roboczej. Nic nie zostanie zaimportowane, dopóki nie klikniesz Importuj.',
   hint: 'Każdy projekt trafia tu z zadaniami, dokumentami, plikami, wydarzeniami, ogłoszeniami i czatem, pod tymi samymi adresami i numerami.',
   choose: 'Wybierz plik',
   uploading: 'Przesyłanie…',

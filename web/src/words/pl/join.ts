@@ -7,7 +7,7 @@ const WS = 'przestrzeń robocza'
 const named = (where: string) => (where === WS ? '' : ` „${where}”`)
 
 export const JOIN: Words<typeof en.JOIN> = {
-  docTitle: 'Dołącz — Tuff',
+  docTitle: 'Dołącz — CrewMind',
   docTitleIn: (workspace: string) => `Dołącz — ${workspace}`,
   couldntJoin: 'Nie udało się dołączyć. Spróbuj ponownie.',
   enterAll: 'Wpisz imię, adres e-mail i hasło.',
@@ -26,7 +26,7 @@ export const JOIN: Words<typeof en.JOIN> = {
   sentTo: (email: string) => `To zaproszenie wysłano na adres ${email}.`,
   joining: 'Dołączanie…',
   anotherAccount: 'Użyj innego konta',
-  newOrNot: 'Nowy w Tuff? Wybierz hasło. Masz już konto? Użyj jego adresu e-mail i hasła.',
+  newOrNot: 'Nowy w CrewMind? Wybierz hasło. Masz już konto? Użyj jego adresu e-mail i hasła.',
   yourName: 'Twoje imię',
   email: 'E-mail',
   code: 'Kod z aplikacji lub kod zapasowy',

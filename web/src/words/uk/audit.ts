@@ -57,7 +57,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   workspaceRestored: 'Робочий простір відновлено',
   exported: (who: string) => `${who} експортував(-ла) робочий простір`,
   exportDownloaded: (who: string) => `${who} завантажив(-ла) експорт робочого простору`,
-  imported: (who: string, from: string) => (from ? `${who} імпортував(-ла) експорт Tuff з ${from}` : `${who} імпортував(-ла) експорт Tuff`),
+  imported: (who: string, from: string) => (from ? `${who} імпортував(-ла) експорт CrewMind з ${from}` : `${who} імпортував(-ла) експорт CrewMind`),
   connected: (who: string, what: string) => `${who} підключив(-ла) ${agent(what)}`,
   disconnected: (who: string, what: string) => `${who} відключив(-ла) ${agent(what)}`,
   linkedAs: (who: string, client: string, under: string) => `${who} підключив(-ла) ${agent(client)} від імені ${ofAgent(under)}`,

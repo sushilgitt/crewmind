@@ -43,7 +43,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   workspaceRestored: 'वर्कस्पेस वापस लाया गया',
   exported: (who: string) => `${who} ने वर्कस्पेस एक्सपोर्ट किया`,
   exportDownloaded: (who: string) => `${who} ने वर्कस्पेस का एक्सपोर्ट डाउनलोड किया`,
-  imported: (who: string, from: string) => (from ? `${who} ने ${from} का Tuff एक्सपोर्ट इंपोर्ट किया` : `${who} ने एक Tuff एक्सपोर्ट इंपोर्ट किया`),
+  imported: (who: string, from: string) => (from ? `${who} ने ${from} का CrewMind एक्सपोर्ट इंपोर्ट किया` : `${who} ने एक CrewMind एक्सपोर्ट इंपोर्ट किया`),
   connected: (who: string, what: string) => `${who} ने ${what} कनेक्ट किया`,
   disconnected: (who: string, what: string) => `${who} ने ${what} डिसकनेक्ट किया`,
   linkedAs: (who: string, client: string, agent: string) => `${who} ने ${client} को ${agent} के तौर पर कनेक्ट किया`,

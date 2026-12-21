@@ -150,7 +150,7 @@ const sentryEvent = (issue: string, title = "TypeError: Cannot read properties o
         ['level', 'error'],
       ],
     },
-    triggered_rule: 'Errors to Tuff',
+    triggered_rule: 'Errors to CrewMind',
   },
 })
 

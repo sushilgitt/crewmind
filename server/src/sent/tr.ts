@@ -1,6 +1,6 @@
 import type { Sent } from './en.js'
 
-/** What Tuff sends out, in Turkish — the English's keys, `en.ts`. */
+/** What CrewMind sends out, in Turkish — the English's keys, `en.ts`. */
 export const SENT_TR: Sent = {
   letter: {
     colon: ':',
@@ -8,21 +8,21 @@ export const SENT_TR: Sent = {
     fallback: 'Düğme çalışmazsa şu bağlantıyı açın:',
   },
   mailCode: {
-    subject: (code: string) => `Tuff kodunuz: ${code}`,
+    subject: (code: string) => `CrewMind kodunuz: ${code}`,
     code: (code: string) => `Kodunuz: ${code}. On dakika geçerlidir.`,
     whoTwofaOff:
-      'Tuff hesabınızda oturum açmış biri iki faktörlü kimlik doğrulamayı devre dışı bırakmak istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
+      'CrewMind hesabınızda oturum açmış biri iki faktörlü kimlik doğrulamayı devre dışı bırakmak istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
     whoTwofa:
-      'Tuff hesabınızda oturum açmış biri iki faktörlü kimlik doğrulamayı etkinleştirmek istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
+      'CrewMind hesabınızda oturum açmış biri iki faktörlü kimlik doğrulamayı etkinleştirmek istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
     whoWays:
-      'Tuff hesabınızda oturum açmış biri bir giriş yöntemi eklemek veya kaldırmak istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
+      'CrewMind hesabınızda oturum açmış biri bir giriş yöntemi eklemek veya kaldırmak istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
     whoMail:
-      'Tuff hesabınızda oturum açmış biri bu sunucunun e-posta gönderme şeklini değiştirmek istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
+      'CrewMind hesabınızda oturum açmış biri bu sunucunun e-posta gönderme şeklini değiştirmek istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
     whoLeave:
-      'Tuff hesabınızda oturum açmış biri hesabı silmek veya bir çalışma alanını devretmek istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
+      'CrewMind hesabınızda oturum açmış biri hesabı silmek veya bir çalışma alanını devretmek istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
     whoExport:
-      'Tuff hesabınızda oturum açmış biri, sahibi olduğunuz bir çalışma alanının tamamını dışa aktarmak istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
-    open: 'Tuff’u aç',
+      'CrewMind hesabınızda oturum açmış biri, sahibi olduğunuz bir çalışma alanının tamamını dışa aktarmak istedi. Bunu siz yapmadıysanız kodu kimseyle paylaşmayın ve hesabınızdan diğer cihazlarınızdaki oturumu kapatın.',
+    open: 'CrewMind’u aç',
   },
   /* A whole workspace's archive is ready — `workspaceExport.ts`. */
   exportReady: {
@@ -32,111 +32,111 @@ export const SENT_TR: Sent = {
     open: 'Ayarlar’ı aç',
   },
   factorOn: {
-    subject: 'Tuff hesabınızda iki faktörlü kimlik doğrulama açıldı',
-    what: 'Tuff hesabınıza giriş yaparken artık bir kimlik doğrulama uygulamasından kod istenir.',
+    subject: 'CrewMind hesabınızda iki faktörlü kimlik doğrulama açıldı',
+    what: 'CrewMind hesabınıza giriş yaparken artık bir kimlik doğrulama uygulamasından kod istenir.',
     then: 'Bunu siz yapmadıysanız yedi gün içinde giriş sayfasından şifrenizi sıfırlayın. Bu, iki faktörlü kimlik doğrulamayı kapatır ve herkesin oturumunu kapatır.',
-    open: 'Tuff’u aç',
+    open: 'CrewMind’u aç',
   },
   wayIn: {
-    addedSubject: (name: string) => `Tuff hesabınıza giriş yöntemi eklendi: ${name}`,
-    removedSubject: (name: string) => `Tuff hesabınızdan giriş yöntemi kaldırıldı: ${name}`,
-    added: (who: string) => `Tuff hesabınıza giriş yöntemi olarak eklendi: ${who}.`,
-    removed: (who: string) => `Artık bununla Tuff hesabınıza giriş yapılamaz: ${who}.`,
+    addedSubject: (name: string) => `CrewMind hesabınıza giriş yöntemi eklendi: ${name}`,
+    removedSubject: (name: string) => `CrewMind hesabınızdan giriş yöntemi kaldırıldı: ${name}`,
+    added: (who: string) => `CrewMind hesabınıza giriş yöntemi olarak eklendi: ${who}.`,
+    removed: (who: string) => `Artık bununla CrewMind hesabınıza giriş yapılamaz: ${who}.`,
     then: 'Bunu siz yapmadıysanız şifrenizi değiştirin ve hesap ayarlarınızdan diğer cihazlarınızdaki oturumu kapatın.',
-    open: 'Tuff’u aç',
+    open: 'CrewMind’u aç',
   },
   emailTaken: {
-    subject: 'Bu e-posta başka bir Tuff hesabında kullanılmak istendi',
-    what: 'Biri bir Tuff hesabının e-postasını bu adresle değiştirmek istedi. Bu adresin zaten bir hesabı olduğu için hiçbir şey değişmedi.',
+    subject: 'Bu e-posta başka bir CrewMind hesabında kullanılmak istendi',
+    what: 'Biri bir CrewMind hesabının e-postasını bu adresle değiştirmek istedi. Bu adresin zaten bir hesabı olduğu için hiçbir şey değişmedi.',
     then: 'Bu adresi kullanmak istediyseniz onunla giriş yapın. Bunu siz yapmadıysanız bir şey yapmanız gerekmez.',
     signIn: 'Giriş yap',
   },
   emailConfirm: {
-    subject: 'Tuff için yeni e-postanızı onaylayın',
-    what: 'Biri bir Tuff hesabının e-postasını bu adresle değiştirmek istedi.',
+    subject: 'CrewMind için yeni e-postanızı onaylayın',
+    what: 'Biri bir CrewMind hesabının e-postasını bu adresle değiştirmek istedi.',
     then: 'Bundan sonra bu adresle giriş yapmak için değişikliği onaylayın. Bağlantının süresi 24 saat içinde dolar. Bunu siz yapmadıysanız bu e-postayı yok sayın; hiçbir şey değişmez.',
     forward: 'Bu e-postayı kimseye iletmeyin.',
     confirm: 'Yeni e-postayı onayla',
   },
   emailApprove: {
-    subject: 'Tuff hesabınız için yeni bir e-postayı onaylayın',
-    what: (to: string) => `Tuff hesabınızda oturum açmış biri hesabın e-postasını şu adresle değiştirmek istedi: ${to}.`,
+    subject: 'CrewMind hesabınız için yeni bir e-postayı onaylayın',
+    what: (to: string) => `CrewMind hesabınızda oturum açmış biri hesabın e-postasını şu adresle değiştirmek istedi: ${to}.`,
     then: 'Bunu siz yaptıysanız değişikliği onaylayın; tamamlamak için yeni adrese bir bağlantı göndereceğiz. Bunu siz yapmadıysanız bu e-postayı yok sayın; hiçbir şey değişmez. Ardından Hesap bölümüne gidin ve size ait olmayan cihazlarda oturumu kapatın.',
     approve: 'Değişikliği onayla',
   },
   emailChanged: {
-    subject: 'Tuff e-postanız değiştirildi',
-    what: (masked: string) => `Tuff hesabınızın e-postası şununla değiştirildi: ${masked}.`,
+    subject: 'CrewMind e-postanız değiştirildi',
+    what: (masked: string) => `CrewMind hesabınızın e-postası şununla değiştirildi: ${masked}.`,
     thenSupport: (support: string) =>
       `Bunu siz yaptıysanız bir şey yapmanız gerekmez. Yapmadıysanız bu adresten ${support} adresine yazın; değişikliği geri alalım.`,
     thenOwner: 'Bunu siz yaptıysanız bir şey yapmanız gerekmez. Yapmadıysanız bu sunucunun sahibine haber verin.',
     signIn: 'Giriş yap',
   },
   emailNowSignsIn: {
-    subject: 'Bu e-posta artık bir Tuff hesabına giriş yapıyor',
-    what: (name: string) => `Bu adres artık şu Tuff hesabına giriş yapıyor: ${name}.`,
+    subject: 'Bu e-posta artık bir CrewMind hesabına giriş yapıyor',
+    what: (name: string) => `Bu adres artık şu CrewMind hesabına giriş yapıyor: ${name}.`,
     thenSupport: (support: string) => `Bunu siz yapmadıysanız o hesabı kullanmayın ve bu adresten ${support} adresine yazın.`,
     thenOwner: 'Bunu siz yapmadıysanız o hesabı kullanmayın ve bu sunucunun sahibine haber verin.',
     signIn: 'Giriş yap',
   },
   passwordChanged: {
-    subject: 'Tuff şifreniz değiştirildi',
-    what: 'Tuff hesabınızın şifresi az önce değiştirildi ve diğer cihazlarınızdaki oturum kapatıldı.',
+    subject: 'CrewMind şifreniz değiştirildi',
+    what: 'CrewMind hesabınızın şifresi az önce değiştirildi ve diğer cihazlarınızdaki oturum kapatıldı.',
     then: 'Bunu siz yapmadıysanız şifrenizi hemen sıfırlayın ve Hesap bölümündeki cihazları kontrol edin.',
     reset: 'Şifreyi sıfırla',
   },
   alreadyHere: {
-    subject: 'Zaten bir Tuff hesabınız var',
-    what: 'Biri bu e-posta adresiyle Tuff’a kaydolmaya çalıştı, ancak bu adresin zaten bir hesabı var.',
+    subject: 'Zaten bir CrewMind hesabınız var',
+    what: 'Biri bu e-posta adresiyle CrewMind’a kaydolmaya çalıştı, ancak bu adresin zaten bir hesabı var.',
     how: (origin: string) => `Bu adresle giriş yapın. Şifrenizi unuttuysanız ${origin}/forgot adresinden yeni bir şifre belirleyin.`,
     then: 'Bunu siz yapmadıysanız hiçbir şey değişmedi ve bir şey yapmanız gerekmez.',
     signIn: 'Giriş yap',
   },
   choosePassword: {
-    subject: 'Tuff için e-postanızı onaylayın',
-    what: 'Tuff’a hoş geldiniz. Kaydı tamamlamak için e-postanızı onaylayın ve bir şifre seçin.',
-    then: 'Bağlantının süresi 24 saat içinde dolar. Tuff’a siz kaydolmadıysanız bu e-postayı yok sayın. Bağlantı kullanılmadıkça hiçbir şey olmaz.',
+    subject: 'CrewMind için e-postanızı onaylayın',
+    what: 'CrewMind’a hoş geldiniz. Kaydı tamamlamak için e-postanızı onaylayın ve bir şifre seçin.',
+    then: 'Bağlantının süresi 24 saat içinde dolar. CrewMind’a siz kaydolmadıysanız bu e-postayı yok sayın. Bağlantı kullanılmadıkça hiçbir şey olmaz.',
     confirm: 'Şifre seç',
   },
   resetLink: {
-    subject: 'Tuff için yeni bir şifre belirleyin',
-    what: 'Biri Tuff hesabınız için yeni bir şifre belirlemek istedi.',
+    subject: 'CrewMind için yeni bir şifre belirleyin',
+    what: 'Biri CrewMind hesabınız için yeni bir şifre belirlemek istedi.',
     then: 'Bağlantının süresi 1 saat içinde dolar ve yalnızca bir kez kullanılabilir. Bunu siz yapmadıysanız bu e-postayı yok sayın; hiçbir şey değişmez.',
     set: 'Yeni şifre belirle',
   },
   passwordReset: {
-    subject: 'Tuff şifreniz sıfırlandı',
-    reset: 'Tuff hesabınızın şifresi az önce sıfırlandı. Tüm cihazlarda oturum kapatıldı ve bağlı araçların token’ları iptal edildi.',
-    set: 'Tuff hesabınız için az önce bir şifre belirlendi. Tüm cihazlarda oturum kapatıldı.',
+    subject: 'CrewMind şifreniz sıfırlandı',
+    reset: 'CrewMind hesabınızın şifresi az önce sıfırlandı. Tüm cihazlarda oturum kapatıldı ve bağlı araçların token’ları iptal edildi.',
+    set: 'CrewMind hesabınız için az önce bir şifre belirlendi. Tüm cihazlarda oturum kapatıldı.',
     thenSupport: (support: string) => `Bunu siz yapmadıysanız şifrenizi yeniden sıfırlayın ve ${support} adresine yazın.`,
     thenOwner: 'Bunu siz yapmadıysanız şifrenizi yeniden sıfırlayın ve bu sunucunun sahibine haber verin.',
     again: 'Şifreyi sıfırla',
   },
   setupTest: {
-    subject: 'Tuff’tan bir test e-postası',
-    line: 'Tuff sunucunuzdan e-posta gönderimi çalışıyor. Bunu kurulum ekranından gönderdiniz.',
-    open: 'Tuff’u aç',
+    subject: 'CrewMind’tan bir test e-postası',
+    line: 'CrewMind sunucunuzdan e-posta gönderimi çalışıyor. Bunu kurulum ekranından gönderdiniz.',
+    open: 'CrewMind’u aç',
   },
   instanceTest: {
-    subject: 'Tuff’tan bir test e-postası',
-    line: 'Tuff sunucunuzdan e-posta gönderimi çalışıyor. Bu e-postayı Sunucu ayarları bölümünden istediniz.',
-    open: 'Tuff’u aç',
+    subject: 'CrewMind’tan bir test e-postası',
+    line: 'CrewMind sunucunuzdan e-posta gönderimi çalışıyor. Bu e-postayı Sunucu ayarları bölümünden istediniz.',
+    open: 'CrewMind’u aç',
   },
   handOver: {
-    open: 'Tuff’u aç',
+    open: 'CrewMind’u aç',
     yours: 'çalışma alanınız',
     them: 'o kişi',
-    gaveSubject: 'Tuff’ta bir çalışma alanını devrettiniz',
+    gaveSubject: 'CrewMind’ta bir çalışma alanını devrettiniz',
     gave: (who: string, where: string) =>
       `Şu çalışma alanını devrettiniz: “${where}”. Yeni sahibi: ${who}. Artık açabildiğiniz her projede üyesiniz.`,
     gaveThen: 'Bunu siz yapmadıysanız geri devretmesini isteyin ve şifrenizi değiştirin.',
-    tookSubject: 'Tuff’ta bir çalışma alanının sahibi oldunuz',
+    tookSubject: 'CrewMind’ta bir çalışma alanının sahibi oldunuz',
     took: (where: string) => `Artık şu çalışma alanının, kişileri ve içindeki tüm projelerle birlikte sahibisiniz: “${where}”.`,
   },
   workspaceDeleted: {
-    open: 'Tuff’u aç',
-    subject: 'Tuff’ta bir çalışma alanı silindi',
-    mineSubject: 'Tuff’ta bir çalışma alanını sildiniz',
+    open: 'CrewMind’u aç',
+    subject: 'CrewMind’ta bir çalışma alanı silindi',
+    mineSubject: 'CrewMind’ta bir çalışma alanını sildiniz',
     gone: (place: string, by: string | null) =>
       by
         ? `${by} şu çalışma alanını sildi: “${place}”. Projeleri, görevleri, sohbetleri ve dosyaları da onunla birlikte silindi.`
@@ -226,10 +226,10 @@ export const SENT_TR: Sent = {
   signIn: {
     newSignIn: 'Yeni giriş',
     unknownDevice: 'Bilinmeyen cihaz',
-    app: 'Tuff uygulaması',
+    app: 'CrewMind uygulaması',
     on: (browser: string, system: string) => `${browser} (${system})`,
-    subject: 'Tuff hesabınıza yeni giriş',
-    what: (where: string, when: string) => `Tuff hesabınıza giriş yapıldı: ${where}, ${when}.`,
+    subject: 'CrewMind hesabınıza yeni giriş',
+    what: (where: string, when: string) => `CrewMind hesabınıza giriş yapıldı: ${where}, ${when}.`,
     then: 'Bunu siz yaptıysanız bir şey yapmanız gerekmez. Yapmadıysanız Hesap bölümünden o cihazda oturumu kapatın ve şifrenizi değiştirin.',
     review: 'Cihazları gözden geçir',
   },
@@ -237,20 +237,20 @@ export const SENT_TR: Sent = {
     madeLine: 'Görevlerinize ve etkinliklerinize özel bir bağlantı oluşturuldu. Siz değil miydiniz? Ayarlar › Takvim bölümünden kapatın.',
     unreadLine: '90 gündür hiçbir takvim okumadığı için kapatıldı. Ayarlar › Takvim bölümünden yeni bir bağlantı alın.',
     signedOutLine: 'Tüm cihazlardan çıkış yapmak onu kapattı. Ayarlar › Takvim bölümünden yeni bir bağlantı alın.',
-    madeSubject: 'Tuff hesabınız için bir takvim bağlantısı oluşturuldu',
+    madeSubject: 'CrewMind hesabınız için bir takvim bağlantısı oluşturuldu',
     madeWhat:
-      'Tuff görevlerinize ve etkinliklerinize özel bir takvim bağlantısı az önce oluşturuldu. Bağlantıya sahip herkes başlıklarını ve tarihlerini görebilir.',
+      'CrewMind görevlerinize ve etkinliklerinize özel bir takvim bağlantısı az önce oluşturuldu. Bağlantıya sahip herkes başlıklarını ve tarihlerini görebilir.',
     madeThen: 'Bu siz değilseniz, Ayarlar › Takvim bölümünden kapatın ve diğer cihazlarınızdan çıkış yapın.',
-    stoppedSubject: 'Tuff takvim bağlantınız kapatıldı',
+    stoppedSubject: 'CrewMind takvim bağlantınız kapatıldı',
     stoppedUnread:
-      'Tuff takvim bağlantınızı 90 gündür hiçbir takvim okumadığı için bağlantı kapatıldı. Takvim uygulamanız artık bu bağlantıdan yeni görev ve etkinlik almayacak.',
+      'CrewMind takvim bağlantınızı 90 gündür hiçbir takvim okumadığı için bağlantı kapatıldı. Takvim uygulamanız artık bu bağlantıdan yeni görev ve etkinlik almayacak.',
     stoppedSignedOut:
-      'Tüm cihazlardan çıkış yapmak Tuff takvim bağlantınızı da kapattı. Takvim uygulamanız artık bu bağlantıdan yeni görev ve etkinlik almayacak.',
+      'Tüm cihazlardan çıkış yapmak CrewMind takvim bağlantınızı da kapattı. Takvim uygulamanız artık bu bağlantıdan yeni görev ve etkinlik almayacak.',
     stoppedThen: 'Bunları takviminizde yeniden görmek için Ayarlar › Takvim bölümünden yeni bir bağlantı alın ve ona abone olun.',
     open: 'Takvim ayarlarını aç',
   },
   digest: {
-    subject: (n: number) => `Tuff’ta sizi bekleyen ${n} öğe var`,
+    subject: (n: number) => `CrewMind’ta sizi bekleyen ${n} öğe var`,
     subjectBranded: (n: number) => `Sizi bekleyen ${n} öğe var`,
     hi: (name: string) => `Merhaba ${name}, henüz okumadıklarınız burada.`,
     more: (n: number, where: string) => `Ayrıca ${where} içinde ${n} öğe daha.`,
@@ -259,11 +259,11 @@ export const SENT_TR: Sent = {
     daily: 'Okumadıklarınız için günde bir e-posta.',
   },
   invite: {
-    subject: 'Tuff’ta bir çalışma alanına katılma daveti',
+    subject: 'CrewMind’ta bir çalışma alanına katılma daveti',
     subjectBranded: 'Bir çalışma alanına katılma daveti',
     someone: 'Biri',
     theirs: 'kendi çalışma alanı',
-    invited: (sender: string, ws: string) => `${sender} sizi Tuff’ta şu çalışma alanına davet etti: “${ws}”.`,
+    invited: (sender: string, ws: string) => `${sender} sizi CrewMind’ta şu çalışma alanına davet etti: “${ws}”.`,
     invitedBranded: (sender: string, ws: string) => `${sender} sizi şu çalışma alanına davet etti: “${ws}”.`,
     project: (names: string[]) =>
       names.length === 1
@@ -271,7 +271,7 @@ export const SENT_TR: Sent = {
         : `Şu projelere erişiminiz olacak: ${names.map((n) => `“${n}”`).join(', ')}.`,
     expires: (n: number) => `Davetin süresi ${n} gün içinde dolar.`,
     join: 'Daveti kabul et',
-    sentWith: 'Tuff ile gönderildi.',
+    sentWith: 'CrewMind ile gönderildi.',
   },
   feedback: {
     subject: 'İsteğinizi onaylayın',

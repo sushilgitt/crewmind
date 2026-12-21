@@ -27,7 +27,7 @@ const PASSWORD = 'correct-horse-battery-staple'
 const owner = asTableOwner()
 const CHROME_MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const FIREFOX_WIN = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0'
-const IPHONE_APP = 'Tuff/1.0 CFNetwork/1568 Darwin/24.0.0 iPhone'
+const IPHONE_APP = 'CrewMind/1.0 CFNetwork/1568 Darwin/24.0.0 iPhone'
 
 type Browser = { device: string; key: string; ua: string }
 type Pair = { access_token: string; refresh_token: string; actor_id: string; workspace_id: string }

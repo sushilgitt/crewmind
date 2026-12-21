@@ -16,7 +16,7 @@ import { previewOf, printOf, readArchive, troubleSaid } from './http/tuffImport.
 import { openSecret } from './github.js'
 
 /**
- * The worker's half of bringing a Tuff archive back in.
+ * The worker's half of bringing a CrewMind archive back in.
  *
  * The archive is fetched from storage to this machine's disk once, then
  * read a line at a time and written through the import's own doors

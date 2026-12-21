@@ -16,7 +16,7 @@ after(async () => {
 })
 
 /*
- * Tuff tried on one computer over plain http.
+ * CrewMind tried on one computer over plain http.
  * `TRY_LOCALHOST=1` takes `Secure` off two cookies, so it must be
  * impossible to have on a server people reach over a network.
  */
@@ -92,7 +92,7 @@ for (const entry of ['main.ts', 'worker.ts']) {
       })
       assert.notEqual(r.status, 0, `${entry} ${appUrl}: ${r.stdout}`)
       assert.equal(r.signal, null, `${entry} ${appUrl} ran until it was stopped`)
-      assert.match(r.stderr, /TRY_LOCALHOST=1 is for trying Tuff on this computer/)
+      assert.match(r.stderr, /TRY_LOCALHOST=1 is for trying CrewMind on this computer/)
       assert.match(r.stderr, /Refusing to start/)
       assert.doesNotMatch(r.stdout, /^server: /m)
     }
@@ -195,7 +195,7 @@ test('trying it, what the server asks of itself is answered: MCP’s tools and e
 })
 
 test('every call the server makes to itself says the host it is tried at', () => {
-  /* The next one written without it would be 421 for whoever tries Tuff. */
+  /* The next one written without it would be 421 for whoever tries CrewMind. */
   const files = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts'))
   const bare: string[] = []
   for (const f of files) {

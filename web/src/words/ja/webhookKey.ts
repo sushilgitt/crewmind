@@ -18,11 +18,11 @@ export const WEBHOOK_KEY: Words<typeof en.WEBHOOK_KEY> = {
   routineUrl: 'ルーティンのURL',
   routineUrlHint: 'claude.ai/code/routinesのルーティンのAPIトリガーから取得します。',
   routineRights:
-    'ルーティン用にTuffのMCPコネクタを接続するときは、このエージェントとしてログインしてください。そうすると、このエージェントの権限とプロジェクトで動作します。あなたとしてログインすると、あなたの権限すべてを持ちます。',
+    'ルーティン用にCrewMindのMCPコネクタを接続するときは、このエージェントとしてログインしてください。そうすると、このエージェントの権限とプロジェクトで動作します。あなたとしてログインすると、あなたの権限すべてを持ちます。',
   routineToken: 'ルーティンのトークン',
-  routineTokenHint: 'Authorizationとして送信されます。1時間に30回まで実行され、それ以上はTuffから送信しません。',
+  routineTokenHint: 'Authorizationとして送信されます。1時間に30回まで実行され、それ以上はCrewMindから送信しません。',
   routineBadUrl: 'ルーティンのURLを使ってください：https://api.anthropic.com/v1/claude_code/routines/…/fire',
   routineLimit: '1時間に30回まで実行します。',
   routineMade:
-    'トークンを今すぐコピーしてください。二度と表示されません。ルーティンはTuffのMCPコネクタ、またはこのトークンを使って読み取りと返信をします。',
+    'トークンを今すぐコピーしてください。二度と表示されません。ルーティンはCrewMindのMCPコネクタ、またはこのトークンを使って読み取りと返信をします。',
 }

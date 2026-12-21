@@ -224,7 +224,7 @@ test('setup is refused without the token and with a wrong one, and guesses run o
     method: 'PUT',
     from,
     setup: 'nope'.repeat(10),
-    body: { via: 'resend', key: 're_abcdefgh12345', sender: 'Tuff <t@example.com>' },
+    body: { via: 'resend', key: 're_abcdefgh12345', sender: 'CrewMind <t@example.com>' },
   })
   assert.equal(wrongMail.status, 403)
   assert.deepEqual(await owners(), [])
@@ -403,7 +403,7 @@ test('mail saved by the setup screen and by the owner never comes back out: ever
     security: 'starttls',
     user: 'tuff@example.com',
     password: SMTP_PASSWORD,
-    sender: 'Tuff <tuff@example.com>',
+    sender: 'CrewMind <tuff@example.com>',
   }
   const saved = await call('/auth/setup/mail', { method: 'PUT', setup: TOKEN, from: fresh(), body: smtp })
   assert.equal(saved.status, 200, saved.raw)
@@ -415,7 +415,7 @@ test('mail saved by the setup screen and by the owner never comes back out: ever
     security: 'starttls',
     user: 'tuff@example.com',
     secret_set: true,
-    sender: 'Tuff <tuff@example.com>',
+    sender: 'CrewMind <tuff@example.com>',
   })
   await leaksNothing(saved.raw, 'PUT /auth/setup/mail')
   /* Sealed at rest, and opened only by the server's key. */
@@ -473,7 +473,7 @@ test('mail saved by the setup screen and by the owner never comes back out: ever
   const resend = await call('/api/instance/mail', {
     method: 'PUT',
     token,
-    body: { mail: { via: 'resend', key: RESEND_KEY, sender: 'Tuff <tuff@example.com>' }, password: PASSWORD },
+    body: { mail: { via: 'resend', key: RESEND_KEY, sender: 'CrewMind <tuff@example.com>' }, password: PASSWORD },
   })
   assert.equal(resend.status, 200, resend.raw)
   assert.deepEqual(
@@ -504,7 +504,7 @@ test('mail saved by the setup screen and by the owner never comes back out: ever
   } finally {
     globalThis.fetch = realFetch
   }
-  assert.deepEqual(asked, [{ auth: `Bearer ${RESEND_KEY}`, from: 'Tuff <tuff@example.com>' }])
+  assert.deepEqual(asked, [{ auth: `Bearer ${RESEND_KEY}`, from: 'CrewMind <tuff@example.com>' }])
 
   /* Read by another process — the worker — as the database has it. */
   forgetSavedMail()
@@ -642,13 +642,13 @@ test('what the form takes: SMTP ports, no plain text with a password or far away
   assert.equal((await put({ ...base, host: 'metadata.google.internal' })).body.error.code, 'bad_host')
   assert.equal((await put({ ...base, security: 'none' })).body.error.code, 'plain_not_allowed')
   assert.equal((await put({ ...base, security: 'none', user: null, password: null })).body.error.code, 'plain_not_allowed', 'far away')
-  assert.equal((await put({ ...base, sender: 'Tuff <a@example.com>, b@example.com' })).body.error.code, 'bad_sender')
+  assert.equal((await put({ ...base, sender: 'CrewMind <a@example.com>, b@example.com' })).body.error.code, 'bad_sender')
   assert.equal((await put({ ...base, sender: 'x@example.com\r\nBcc: y@example.com' })).body.error.code, 'bad_sender')
   assert.equal((await put({ ...base, extra: 1 })).status, 400)
   assert.equal(mailHost('SMTP.Example.COM.'), 'smtp.example.com')
   assert.equal(mailHost('[fe80::1]'), null)
   /* And what is sent with: TLS from the first byte, STARTTLS demanded, plain only nearby with nobody to sign in. */
-  const from = { name: 'Tuff', address: 'tuff@example.com' }
+  const from = { name: 'CrewMind', address: 'tuff@example.com' }
   const o = (security: 'tls' | 'starttls' | 'none', host = 'smtp.example.com', user: string | null = 'u') =>
     savedSmtpOptions({ via: 'smtp', host, port: 587, security, user, password: user ? 'p' : null, from })
   assert.deepEqual([o('tls').secure, o('tls').requireTLS], [true, false])
@@ -802,7 +802,7 @@ test('the environment wins: shown as set there, read-only, and never its passwor
   })
   const token = made.body.access_token as string
   try {
-    ;(env as { smtp: unknown }).smtp = readSmtp(`smtps://mailer:${SMTP_PASSWORD}@smtp.env.example:465`, 'Tuff <tuff@env.example>')
+    ;(env as { smtp: unknown }).smtp = readSmtp(`smtps://mailer:${SMTP_PASSWORD}@smtp.env.example:465`, 'CrewMind <tuff@env.example>')
     const whole = await call('/api/instance', { token })
     assert.deepEqual(whole.body.mail_setup, {
       source: 'env',
@@ -812,7 +812,7 @@ test('the environment wins: shown as set there, read-only, and never its passwor
       security: 'tls',
       user: 'mailer',
       secret_set: true,
-      sender: 'Tuff <tuff@env.example>',
+      sender: 'CrewMind <tuff@env.example>',
     })
     await leaksNothing(whole.raw, 'GET /api/instance with SMTP_URL')
     const put = await call('/api/instance/mail', {
@@ -827,7 +827,7 @@ test('the environment wins: shown as set there, read-only, and never its passwor
 
     ;(env as { smtp: unknown }).smtp = null
     ;(env as { resendApiKey: string }).resendApiKey = RESEND_KEY
-    process.env.MAIL_FROM = 'Tuff <tuff@env.example>'
+    process.env.MAIL_FROM = 'CrewMind <tuff@env.example>'
     const resend = await call('/api/instance', { token })
     assert.equal(resend.body.mail_setup.source, 'env')
     assert.equal(resend.body.mail_setup.via, 'resend')

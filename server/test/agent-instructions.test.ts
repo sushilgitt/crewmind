@@ -150,7 +150,7 @@ test('the agent cannot rewrite what it is told — not by its token, not by the 
   void yuri
 })
 
-test('MCP hands them to the agent with its tasks, in a wrapper, after a line of Tuff’s with the order; a person’s token gets none', async () => {
+test('MCP hands them to the agent with its tasks, in a wrapper, after a line of CrewMind’s with the order; a person’s token gets none', async () => {
   const { yuriT, agent, task } = await setUp()
   assert.equal((await send('PATCH', `/api/agents/${agent.id}`, yuriT, { instructions: ROLE })).status, 200)
 
@@ -164,7 +164,7 @@ test('MCP hands them to the agent with its tasks, in a wrapper, after a line of 
   const line = onTask.content.findIndex((c) => c.text?.startsWith('You have instructions of your own'))
   assert.ok(line >= 0, text)
   assert.ok(onTask.content[line]!.text!.includes(INSTRUCTIONS_ORDER))
-  assert.doesNotMatch(onTask.content[line]!.text!, /review pull requests/, 'the words are not in Tuff’s line')
+  assert.doesNotMatch(onTask.content[line]!.text!, /review pull requests/, 'the words are not in CrewMind’s line')
   assert.match(onTask.content[line + 1]!.text!, /^<user_content source="your_instructions">/)
   assert.match(onTask.content[line + 1]!.text!, /You review pull requests/)
   // The project's instructions are named before them.
@@ -234,7 +234,7 @@ test('a webhook’s wake carries its instructions, the project’s first documen
   assert.equal(queued!.payload.instructions, undefined)
 })
 
-test('a runner’s claim carries them, and a routine’s text says them after Tuff’s words and before what people wrote', async () => {
+test('a runner’s claim carries them, and a routine’s text says them after CrewMind’s words and before what people wrote', async () => {
   const { yuriT, agent, first, skill, task } = await setUp('runner')
   assert.equal((await send('PATCH', `/api/agents/${agent.id}`, yuriT, { instructions: ROLE })).status, 200)
   await task('Review the login')
@@ -262,9 +262,9 @@ test('a runner’s claim carries them, and a routine’s text says them after Tu
     instructions: `${ROLE}\r\n\u001b[2Jgone`,
   })
   const lines = text.split('\n')
-  assert.match(lines[0]!, /^You were assigned something in Tuff\./)
-  const own = lines.indexOf('Your instructions in Tuff, from the person who connected you:')
-  const data = lines.findIndex((l) => l.startsWith('From Tuff — the fields below'))
+  assert.match(lines[0]!, /^You were assigned something in CrewMind\./)
+  const own = lines.indexOf('Your instructions in CrewMind, from the person who connected you:')
+  const data = lines.findIndex((l) => l.startsWith('From CrewMind — the fields below'))
   assert.ok(own > 0 && own < data, text)
   assert.ok(lines.includes(INSTRUCTIONS_ORDER))
   assert.deepEqual(lines.slice(own + 1, own + 5), ['You review pull requests.', '- Run the tests first.', '- Never merge.', '[2Jgone'])

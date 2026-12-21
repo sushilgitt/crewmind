@@ -10,7 +10,7 @@ export const SETTINGS: Words<typeof en.SETTINGS> = {
   profile: 'プロフィール',
   profileAbout: '画像、名前、役職、メールアドレス、パスワード。',
   preferences: '環境設定',
-  preferencesAbout: '言語と、このデバイスでのTuffの見た目。',
+  preferencesAbout: '言語と、このデバイスでのCrewMindの見た目。',
   appearance: '外観',
   theme: 'テーマ',
   themeHint: 'このデバイスに保存されます。',

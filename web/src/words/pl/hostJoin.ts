@@ -19,5 +19,5 @@ export const HOST_JOIN: Words<typeof en.HOST_JOIN> = {
   couldntJoin: 'Nie udało się dołączyć. Spróbuj ponownie.',
   confirmFirst: 'Najpierw potwierdź adres e-mail. Otwórz link, który wysłaliśmy, a potem wróć do tego zaproszenia.',
   noLonger: 'To zaproszenie jest już nieważne. Poproś osobę, która cię zaprosiła, o nowe.',
-  sameEmail: 'Używasz już Tuff? Podaj ten sam adres e-mail.',
+  sameEmail: 'Używasz już CrewMind? Podaj ten sam adres e-mail.',
 }

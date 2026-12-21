@@ -59,12 +59,12 @@ import { fits } from '../ceilings.js'
 import { Colour as LabelColour } from './labels.js'
 
 /**
- * A Tuff archive brought back in.
+ * A CrewMind archive brought back in.
  *
  * A person uploads the archive and watches it; the worker brings it, a page
  * at a time, through the doors below with a token that names the import
  * (`via: 'import'`), as every import does (`linearImport.ts`). Every door
- * asks that the token is a running Tuff import's, and writes only into a
+ * asks that the token is a running CrewMind import's, and writes only into a
  * project, a room or a row that same import made.
  *
  * An archive is a file anybody can edit, so nothing in it is trusted: every
@@ -91,10 +91,10 @@ const WORDS_ROOM = 256 * 1024 * 1024
 /** Why an archive is not read, in words — each written out whole so it has its French (`words.ts`). */
 export type Trouble = 'not_tuff' | 'unreadable' | 'newer' | 'missing'
 export function troubleSaid(t: Trouble): string {
-  if (t === 'not_tuff') return 'That isn’t a Tuff archive.'
-  if (t === 'newer') return 'This archive is from a newer version of Tuff. Update this server and try again.'
+  if (t === 'not_tuff') return 'That isn’t a CrewMind archive.'
+  if (t === 'newer') return 'This archive is from a newer version of CrewMind. Update this server and try again.'
   if (t === 'missing') return 'Part of the archive is missing.'
-  return 'Couldn’t read that file. Choose the .zip Tuff made.'
+  return 'Couldn’t read that file. Choose the .zip CrewMind made.'
 }
 
 /** Which archive this is: the SHA-256 of the file's own bytes, every one of them. */
@@ -323,7 +323,7 @@ tuffImport.post('/import/tuff/archive', async (c) => {
   const tooLarge = { error: { code: 'too_large', message: 'That archive is too large to import here.' } }
   const said = Number(c.req.header('content-length') ?? 0)
   /* Its size said first, so every ceiling is asked before a byte is kept. */
-  if (!Number.isFinite(said) || said <= 0) return c.json({ error: { code: 'invalid', message: 'Choose the .zip Tuff made.' } }, 411)
+  if (!Number.isFinite(said) || said <= 0) return c.json({ error: { code: 'invalid', message: 'Choose the .zip CrewMind made.' } }, 411)
   const busy = { error: { code: 'conflict', message: 'An import is already running.' } }
   const facts = await withActor(ctx.actorId, ctx.workspaceId, async (tx) => {
     const [running] = await tx<{ on: boolean }[]>`select workspace_importing() as on`
@@ -336,7 +336,7 @@ tuffImport.post('/import/tuff/archive', async (c) => {
   const disk = await statfs(tmpdir()).catch(() => null)
   if (disk && disk.bavail * disk.bsize - reserved < said + DISK_KEPT) return c.json(tooLarge, 413)
   const body = c.req.raw.body
-  if (!body) return c.json({ error: { code: 'invalid', message: 'Choose the .zip Tuff made.' } }, 400)
+  if (!body) return c.json({ error: { code: 'invalid', message: 'Choose the .zip CrewMind made.' } }, 400)
   const keys = [`ws:${ctx.workspaceId}`, `actor:${ctx.actorId}`]
   if (keys.some((k) => uploading.has(k))) return c.json(busy, 409)
   for (const k of keys) uploading.add(k)
@@ -440,7 +440,7 @@ export function previewShown(p: Preview | null | undefined): Preview | null {
 }
 
 /**
- * The person's last imports of a Tuff archive — its own door, so the
+ * The person's last imports of a CrewMind archive — its own door, so the
  * apps' `ImportRun` keeps the sources it decodes. The preview, with the
  * names and addresses of the archive's people, only while they still own
  * the workspace.
@@ -572,7 +572,7 @@ tuffImport.post('/import/tuff/:id/invite', async (c) => {
 
 type It = { ctx: AuthContext; id: string; print: string }
 
-/** The Tuff import a token speaks for, if it is one, still running, and the owner's — with which archive it is. */
+/** The CrewMind import a token speaks for, if it is one, still running, and the owner's — with which archive it is. */
 async function theImport(c: { get: (k: 'ctx') => AuthContext }): Promise<It | null> {
   const ctx = c.get('ctx')
   if (!ctx.viaImport || !allow(ctx, 'audit.read')) return null

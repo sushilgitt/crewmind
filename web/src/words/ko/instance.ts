@@ -35,7 +35,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   notThem: '일치하지 않아요. 다시 시도해 주세요.',
   version: '버전',
   running: (v: string) => `버전 ${v}`,
-  checkOn: 'Tuff가 하루에 한 번 새 버전을 확인해요.',
+  checkOn: 'CrewMind가 하루에 한 번 새 버전을 확인해요.',
   checkOff: '새 버전 확인이 꺼져 있어요.',
   unreleased: '개발 빌드예요. 새 버전을 확인하지 않아요.',
   isOut: (v: string) => `버전 ${v} 출시`,
@@ -73,7 +73,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   storageRemove: '테스트 파일을 삭제하지 못했어요. 저장소에서 삭제가 허용되는지 확인해 주세요.',
   socket: '실시간 업데이트',
   socketOk: '연결됐어요.',
-  socketDown: '연결하지 못했어요. Tuff 앞에 프록시가 있다면 WebSocket 연결을 통과시키도록 설정해 주세요.',
+  socketDown: '연결하지 못했어요. CrewMind 앞에 프록시가 있다면 WebSocket 연결을 통과시키도록 설정해 주세요.',
   address: '서버 주소',
   addressOk: 'APP_URL이 이 주소와 일치해요.',
   addressOther: (here: string) =>

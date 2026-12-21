@@ -43,7 +43,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   exported: (who: string) => `${who}がワークスペースをエクスポートしました`,
   exportDownloaded: (who: string) => `${who}がワークスペースのエクスポートをダウンロードしました`,
   imported: (who: string, from: string) =>
-    from ? `${who}が${from}のTuffエクスポートをインポートしました` : `${who}がTuffのエクスポートをインポートしました`,
+    from ? `${who}が${from}のCrewMindエクスポートをインポートしました` : `${who}がCrewMindのエクスポートをインポートしました`,
   connected: (who: string, what: string) => `${who}が${what}を接続しました`,
   disconnected: (who: string, what: string) => `${who}が${what}の接続を解除しました`,
   linkedAs: (who: string, client: string, agent: string) => `${who}が${client}を${agent}として接続しました`,

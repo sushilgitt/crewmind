@@ -18,9 +18,9 @@ export const MAIL_SETTINGS: Words<typeof en.MAIL_SETTINGS> = {
   keyPlaceholder: 're_…',
   saved: 'Zapisano',
   sender: 'Nadawca',
-  senderPlaceholder: 'Tuff <tuff@example.com>',
+  senderPlaceholder: 'CrewMind <tuff@example.com>',
   fromEnv: 'Ustawione w środowisku serwera',
-  fromEnvHint: 'Aby to zmienić, edytuj SMTP_URL lub RESEND_API_KEY w .env i uruchom ponownie Tuff.',
+  fromEnvHint: 'Aby to zmienić, edytuj SMTP_URL lub RESEND_API_KEY w .env i uruchom ponownie CrewMind.',
   via: (how: string, sender: string) => `${how}, nadawca: ${sender}`,
   couldntSave: 'Nie udało się zapisać. Sprawdź pola i spróbuj ponownie.',
 }

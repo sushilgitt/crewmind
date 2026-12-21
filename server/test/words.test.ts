@@ -390,8 +390,8 @@ test('a mail is in the language of the account it goes to, and else the screen�
   await request('/api/me', { method: 'PATCH', token: fr.access_token, body: { language: 'fr' } })
   assert.equal((await request('/auth/password/forgot', { method: 'POST', body: { email: fr.email } })).status, 200)
   const mail = last(fr.email)!
-  assert.equal(mail.subject, 'Choisissez un nouveau mot de passe pour Tuff')
-  assert.match(mail.text, /^Quelqu’un a demandé à changer le mot de passe de votre compte Tuff\./)
+  assert.equal(mail.subject, 'Choisissez un nouveau mot de passe pour CrewMind')
+  assert.match(mail.text, /^Quelqu’un a demandé à changer le mot de passe de votre compte CrewMind\./)
   assert.match(mail.text, /\nChoisir un nouveau mot de passe : http/)
   assert.match(mail.html, /<html lang="fr">/)
   assert.match(mail.html, /Si le bouton ne fonctionne pas, ouvrez ce lien :/)
@@ -399,20 +399,20 @@ test('a mail is in the language of the account it goes to, and else the screen�
   // Never said: the screen's language decides.
   const unsaid = await someone('reset-unsaid')
   await request('/auth/password/forgot', { method: 'POST', body: { email: unsaid.email }, tongue: 'fr' })
-  assert.equal(last(unsaid.email)!.subject, 'Choisissez un nouveau mot de passe pour Tuff')
+  assert.equal(last(unsaid.email)!.subject, 'Choisissez un nouveau mot de passe pour CrewMind')
 
   // Said English: a French screen does not outrank the account.
   const en = await someone('reset-en')
   await request('/api/me', { method: 'PATCH', token: en.access_token, body: { language: 'en' } })
   await request('/auth/password/forgot', { method: 'POST', body: { email: en.email }, tongue: 'fr' })
-  assert.equal(last(en.email)!.subject, 'Set a new password for Tuff')
+  assert.equal(last(en.email)!.subject, 'Set a new password for CrewMind')
   assert.doesNotMatch(last(en.email)!.html, /lang=/)
 
   // Said any other of the sixteen: that one — docs/specs/languages.md, "Mail and pushes".
   const es = await someone('reset-es')
   await request('/api/me', { method: 'PATCH', token: es.access_token, body: { language: 'es' } })
   await request('/auth/password/forgot', { method: 'POST', body: { email: es.email }, tongue: 'fr' })
-  assert.equal(last(es.email)!.subject, 'Crea una nueva contraseña para Tuff')
+  assert.equal(last(es.email)!.subject, 'Crea una nueva contraseña para CrewMind')
   assert.match(last(es.email)!.html, /<html lang="es">/)
 
   // Never said, on an Armenian screen: Armenian.

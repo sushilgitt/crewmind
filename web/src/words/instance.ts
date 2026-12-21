@@ -41,7 +41,7 @@ export const INSTANCE = say('instance', 'INSTANCE', {
 
   version: 'Version',
   running: (v: string) => `Version ${v}`,
-  checkOn: 'Tuff checks for new versions once a day.',
+  checkOn: 'CrewMind checks for new versions once a day.',
   checkOff: 'Checking for new versions is off.',
   unreleased: 'A development build. It doesn’t check for new versions.',
   isOut: (v: string) => `Version ${v} is out`,
@@ -80,7 +80,7 @@ export const INSTANCE = say('instance', 'INSTANCE', {
   storageRemove: 'Couldn’t delete the test file. Check that the storage allows deleting.',
   socket: 'Live updates',
   socketOk: 'Connected.',
-  socketDown: 'Couldn’t connect. If a proxy is in front of Tuff, let it pass WebSocket connections.',
+  socketDown: 'Couldn’t connect. If a proxy is in front of CrewMind, let it pass WebSocket connections.',
   address: 'Server address',
   addressOk: 'APP_URL matches this address.',
   addressOther: (here: string) =>

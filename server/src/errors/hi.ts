@@ -13,25 +13,25 @@ export const ERRORS_HI: ErrorWords = {
   exact: {
     /* A whole workspace moved. */
     'An export is already being made.': 'एक्सपोर्ट पहले से बन रहा है।',
-    'Choose the .zip Tuff made.': 'Tuff की बनाई हुई .zip फ़ाइल चुनें।',
-    'Couldn’t read that file. Choose the .zip Tuff made.': 'यह फ़ाइल पढ़ी नहीं जा सकी। Tuff की बनाई हुई .zip फ़ाइल चुनें।',
+    'Choose the .zip CrewMind made.': 'CrewMind की बनाई हुई .zip फ़ाइल चुनें।',
+    'Couldn’t read that file. Choose the .zip CrewMind made.': 'यह फ़ाइल पढ़ी नहीं जा सकी। CrewMind की बनाई हुई .zip फ़ाइल चुनें।',
     'Only the owner can export the workspace.': 'वर्कस्पेस को सिर्फ़ मालिक एक्सपोर्ट कर सकते हैं।',
     'Part of the archive is missing.': 'आर्काइव का कुछ हिस्सा गायब है।',
     'That archive is too large to import here.': 'यह आर्काइव यहां इंपोर्ट करने के लिए बहुत बड़ा है।',
-    'That isn’t a Tuff archive.': 'यह Tuff का आर्काइव नहीं है।',
+    'That isn’t a CrewMind archive.': 'यह CrewMind का आर्काइव नहीं है।',
     'The file is still being read. Try again in a moment.': 'फ़ाइल अभी पढ़ी जा रही है। थोड़ी देर में फिर से कोशिश करें।',
     'There’s nothing in that archive to import.': 'इस आर्काइव में इंपोर्ट करने के लिए कुछ नहीं है।',
     'These people were already invited.': 'इन लोगों को पहले ही न्योता भेजा जा चुका है।',
-    'This archive is from a newer version of Tuff. Update this server and try again.':
-      'यह आर्काइव Tuff के नए वर्शन का है। इस सर्वर को अपडेट करें और फिर से कोशिश करें।',
+    'This archive is from a newer version of CrewMind. Update this server and try again.':
+      'यह आर्काइव CrewMind के नए वर्शन का है। इस सर्वर को अपडेट करें और फिर से कोशिश करें।',
     'You can export three times a day. Try again tomorrow.': 'आप दिन में तीन बार एक्सपोर्ट कर सकते हैं। कल फिर से कोशिश करें।',
     /* Mark all as read. */
     'One to five hundred room ids': '1 से 500 चैट ID दें।',
-    'A schedule’s time is set by a person, in Tuff.': 'शेड्यूल का समय कोई व्यक्ति Tuff में तय करता है।',
+    'A schedule’s time is set by a person, in CrewMind.': 'शेड्यूल का समय कोई व्यक्ति CrewMind में तय करता है।',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'यहां पासवर्ड का इस्तेमाल नहीं होता। अपने ईमेल पर भेजे गए कोड से साइन इन करें।',
-    'Open Tuff at usetuff.com to change this.': 'इसे बदलने के लिए usetuff.com पर Tuff खोलें।',
+    'Open CrewMind at usetuff.com to change this.': 'इसे बदलने के लिए usetuff.com पर CrewMind खोलें।',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'यह पेज मौजूद नहीं है।',
     'This page is paused. Try again later.': 'यह पेज अभी रोका गया है। बाद में फिर से कोशिश करें।',
@@ -145,7 +145,7 @@ export const ERRORS_HI: ErrorWords = {
     /* Account: the name, the password, the address, the second factor, the data. */
     'Enter your name.': 'अपना नाम डालें।',
     'Connected tools can’t change your password.': 'कनेक्ट किए गए टूल आपका पासवर्ड नहीं बदल सकते।',
-    'You can only manage your calendar link from Tuff itself, signed in.': 'अपने कैलेंडर लिंक को आप सिर्फ़ Tuff में साइन इन करके ही मैनेज कर सकते हैं।',
+    'You can only manage your calendar link from CrewMind itself, signed in.': 'अपने कैलेंडर लिंक को आप सिर्फ़ CrewMind में साइन इन करके ही मैनेज कर सकते हैं।',
     'Fill in both passwords.': 'दोनों पासवर्ड भरें।',
     'Use at least 12 characters.': 'कम से कम 12 वर्ण इस्तेमाल करें।',
     'Your account doesn’t have a password yet.': 'आपके खाते में अभी कोई पासवर्ड नहीं है।',
@@ -186,10 +186,10 @@ export const ERRORS_HI: ErrorWords = {
     'You are no longer in this workspace.': 'आप अब इस वर्कस्पेस में नहीं हैं।',
     'Connected tools can’t change how you sign in.': 'कनेक्ट किए गए टूल आपके साइन इन करने का तरीका नहीं बदल सकते।',
     'This sign-in method isn’t set up.': 'साइन इन का यह तरीका सेट अप नहीं है।',
-    'Only the Tuff app can do this.': 'यह सिर्फ़ Tuff ऐप कर सकता है।',
+    'Only the CrewMind app can do this.': 'यह सिर्फ़ CrewMind ऐप कर सकता है।',
     'Start again.': 'फिर से शुरू करें।',
     'This took too long. Try again.': 'इसमें बहुत ज़्यादा समय लगा। फिर से कोशिश करें।',
-    'That account already signs in to another Tuff account.': 'इस खाते से पहले से किसी दूसरे Tuff खाते में साइन इन होता है।',
+    'That account already signs in to another CrewMind account.': 'इस खाते से पहले से किसी दूसरे CrewMind खाते में साइन इन होता है।',
     'This is how you sign in. Set a password before removing it.': 'आप इसी से साइन इन करते हैं। इसे हटाने से पहले पासवर्ड सेट करें।',
     'Enter a valid email address.': 'मान्य ईमेल पता डालें।',
     'That’s already your email address.': 'यह पहले से आपका ईमेल पता है।',
@@ -291,30 +291,30 @@ export const ERRORS_HI: ErrorWords = {
     'Slack isn’t set up on this server.': 'इस सर्वर पर Slack सेट अप नहीं है।',
     'That link has run out. Connect Slack again.': 'इस लिंक की समय-सीमा खत्म हो गई है। Slack फिर से कनेक्ट करें।',
     'Slack didn’t confirm it. Try again.': 'Slack ने इसकी पुष्टि नहीं की। फिर से कोशिश करें।',
-    'That Slack workspace is connected to another Tuff workspace.': 'यह Slack वर्कस्पेस किसी दूसरे Tuff वर्कस्पेस से कनेक्ट है।',
+    'That Slack workspace is connected to another CrewMind workspace.': 'यह Slack वर्कस्पेस किसी दूसरे CrewMind वर्कस्पेस से कनेक्ट है।',
     'Slack didn’t answer. Try again in a moment.': 'Slack ने जवाब नहीं दिया। थोड़ी देर में फिर से कोशिश करें।',
     'Connect Slack in the workspace’s settings first.': 'पहले वर्कस्पेस की सेटिंग में Slack कनेक्ट करें।',
-    'Slack stopped accepting Tuff. The owner connects it again in Settings.':
-      'Slack ने Tuff को स्वीकार करना बंद कर दिया है। मालिक इसे सेटिंग में फिर से कनेक्ट करते हैं।',
-    'Tuff can’t post in that channel. In a private channel, add the app first.': 'Tuff उस चैनल में पोस्ट नहीं कर सकता। प्राइवेट चैनल में पहले ऐप जोड़ें।',
+    'Slack stopped accepting CrewMind. The owner connects it again in Settings.':
+      'Slack ने CrewMind को स्वीकार करना बंद कर दिया है। मालिक इसे सेटिंग में फिर से कनेक्ट करते हैं।',
+    'CrewMind can’t post in that channel. In a private channel, add the app first.': 'CrewMind उस चैनल में पोस्ट नहीं कर सकता। प्राइवेट चैनल में पहले ऐप जोड़ें।',
     'GitHub isn’t set up on this server.': 'इस सर्वर पर GitHub सेट अप नहीं है।',
     'That link has run out. Connect GitHub again.': 'इस लिंक की समय-सीमा खत्म हो गई है। GitHub फिर से कनेक्ट करें।',
     'That installation isn’t one this workspace started.': 'यह इंस्टॉलेशन इस वर्कस्पेस ने शुरू नहीं किया था।',
     'That GitHub account is connected to another workspace.': 'यह GitHub खाता किसी दूसरे वर्कस्पेस से कनेक्ट है।',
     'Connect GitHub in the workspace’s settings first.': 'पहले वर्कस्पेस की सेटिंग में GitHub कनेक्ट करें।',
-    'The Tuff app can’t see that repository.': 'Tuff ऐप यह रिपॉज़िटरी नहीं देख सकता।',
+    'The CrewMind app can’t see that repository.': 'CrewMind ऐप यह रिपॉज़िटरी नहीं देख सकता।',
     'Type the repository’s full name to confirm: it’s public, and so will everything synced to it be.':
       'पुष्टि करने के लिए रिपॉज़िटरी का पूरा नाम लिखें: यह सार्वजनिक है, और इससे सिंक होने वाली हर चीज़ भी सार्वजनिक होगी।',
     'GitHub didn’t confirm it. Try again.': 'GitHub ने इसकी पुष्टि नहीं की। फिर से कोशिश करें।',
     'That GitHub account is linked to somebody else.': 'यह GitHub खाता किसी और से जुड़ा है।',
-    'Connect your own GitHub in Account settings first, so Tuff can see this installation is yours.':
-      'पहले खाता सेटिंग में अपना GitHub कनेक्ट करें, ताकि Tuff देख सके कि यह इंस्टॉलेशन आपका है।',
+    'Connect your own GitHub in Account settings first, so CrewMind can see this installation is yours.':
+      'पहले खाता सेटिंग में अपना GitHub कनेक्ट करें, ताकि CrewMind देख सके कि यह इंस्टॉलेशन आपका है।',
     'Connect your own GitHub with access to that repository to link it.':
       'इस रिपॉज़िटरी को जोड़ने के लिए अपना ऐसा GitHub कनेक्ट करें जिसके पास इसका ऐक्सेस हो।',
     'Waiting for GitHub. Try again in a moment.': 'GitHub का इंतज़ार है। थोड़ी देर में फिर से कोशिश करें।',
     /* `http/pullMerge.ts`: Approve & merge on a task's pull request. */
     'Only you can merge, signed in here.': 'मर्ज सिर्फ़ आप ही यहां साइन इन करके कर सकते हैं।',
-    'Connect your GitHub to merge from Tuff.': 'Tuff से मर्ज करने के लिए अपना GitHub कनेक्ट करें।',
+    'Connect your GitHub to merge from CrewMind.': 'CrewMind से मर्ज करने के लिए अपना GitHub कनेक्ट करें।',
     'Say merge: true, a method (squash, merge or rebase) and the head commit.':
       'merge: true, तरीका (squash, merge या rebase) और head commit बताएं।',
     'This can’t be merged now.': 'इसे अभी मर्ज नहीं किया जा सकता।',
@@ -347,7 +347,7 @@ export const ERRORS_HI: ErrorWords = {
       'GitLab या Gitea चुनें, और रिपॉज़िटरी का पता और ऐक्सेस टोकन दें।',
     'That isn’t a repository address. Use one like https://gitlab.com/group/project.':
       'यह रिपॉज़िटरी का पता नहीं है। https://gitlab.com/group/project जैसा पता डालें।',
-    'Tuff can’t reach addresses on a private network from here.': 'Tuff यहां से प्राइवेट नेटवर्क के पतों तक नहीं पहुंच सकता।',
+    'CrewMind can’t reach addresses on a private network from here.': 'CrewMind यहां से प्राइवेट नेटवर्क के पतों तक नहीं पहुंच सकता।',
     'Use an https address.': 'https पता इस्तेमाल करें।',
     'Couldn’t reach that server. Check the address and try again.': 'उस सर्वर से संपर्क नहीं हो सका। पता जांचें और फिर से कोशिश करें।',
     'That token wasn’t accepted.': 'यह टोकन स्वीकार नहीं किया गया।',
@@ -569,20 +569,20 @@ export const ERRORS_HI: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'यह सर्वर किसी दूसरे ईमेल के लिए सेट अप है। OWNER_EMAIL वाला ईमेल इस्तेमाल करें।',
     'That’s the development account. Use your own email.': 'यह डेवलपमेंट खाता है। अपना ईमेल इस्तेमाल करें।',
-    'Write the sender as tuff@example.com or Tuff <tuff@example.com>.':
-      'भेजने वाले को tuff@example.com या Tuff <tuff@example.com> के रूप में लिखें।',
+    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
+      'भेजने वाले को tuff@example.com या CrewMind <tuff@example.com> के रूप में लिखें।',
     'That isn’t a Resend API key.': 'यह Resend की API कुंजी नहीं है।',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'सर्वर को smtp.example.com के रूप में लिखें, smtp:// या पोर्ट के बिना।',
     'Use port 465, 587, 25 or 2525.': 'पोर्ट 465, 587, 25 या 2525 इस्तेमाल करें।',
-    'Without TLS, Tuff only sends through a server on this machine or its own network, with no user or password.':
-      'TLS के बिना Tuff सिर्फ़ इसी मशीन या इसके अपने नेटवर्क के सर्वर से भेजता है, बिना यूज़र या पासवर्ड के।',
+    'Without TLS, CrewMind only sends through a server on this machine or its own network, with no user or password.':
+      'TLS के बिना CrewMind सिर्फ़ इसी मशीन या इसके अपने नेटवर्क के सर्वर से भेजता है, बिना यूज़र या पासवर्ड के।',
     'Mail is set by the server’s environment. Change SMTP_URL or RESEND_API_KEY there.':
       'मेल सर्वर के एनवायरनमेंट से सेट होता है। वहां SMTP_URL या RESEND_API_KEY बदलें।',
     'Enter the password. It’s asked again when the server or the user changes.': 'पासवर्ड डालें। सर्वर या यूज़र बदलने पर यह फिर से मांगा जाता है।',
     'Enter the API key.': 'API कुंजी डालें।',
     'Couldn’t find that server. Check its name.': 'वह सर्वर नहीं मिला। उसका नाम जांचें।',
-    'That server is on a private network. Tuff sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
-      'वह सर्वर प्राइवेट नेटवर्क पर है। जब तक सर्वर पर SMTP_ALLOW_PRIVATE=1 सेट न हो, Tuff सिर्फ़ सार्वजनिक मेल सर्वर पर भेजता है।',
+    'That server is on a private network. CrewMind sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
+      'वह सर्वर प्राइवेट नेटवर्क पर है। जब तक सर्वर पर SMTP_ALLOW_PRIVATE=1 सेट न हो, CrewMind सिर्फ़ सार्वजनिक मेल सर्वर पर भेजता है।',
     'Not allowed.': 'इसकी अनुमति नहीं है।',
     /* Read only, and a project's AI budget. */
     'Only whoever connected this agent can give it full access.': 'इस एजेंट को पूरा ऐक्सेस सिर्फ़ इसे कनेक्ट करने वाले ही दे सकते हैं।',

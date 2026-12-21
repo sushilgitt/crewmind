@@ -34,7 +34,7 @@ const TOKEN = 'glpat-THE-SECRET-TOKEN-0123456789'
 const GITEA_TOKEN = 'gitea0123456789abcdefTHESECRET'
 
 type Hook = { id: number; host: 'gitlab' | 'gitea'; repo: string; url: string; secret: string; gone: boolean }
-/* `web`: the page the host names for it, when people open it at another address than Tuff asks. */
+/* `web`: the page the host names for it, when people open it at another address than CrewMind asks. */
 type Project = { id: number; path: string; maintainer: boolean; web?: string }
 const hooks: Hook[] = []
 const projects = new Map<string, Project>()
@@ -793,8 +793,8 @@ test('a workspace deleted: its links go with their token and secret, and the doo
   assert.equal((await asWorker((tx) => tx`select * from forge_route(${linkId})`)).length, 0)
 })
 
-test('a server opened at another address than Tuff asks: its changes link to the page people open', async () => {
-  // Tuff asks `http://127.0.0.1:…`; people open `https://git.example.com`, which the host names as the repository's page.
+test('a server opened at another address than CrewMind asks: its changes link to the page people open', async () => {
+  // CrewMind asks `http://127.0.0.1:…`; people open `https://git.example.com`, which the host names as the repository's page.
   const s = await connected('gitea', undefined, (path) => `https://git.example.com/${path}`)
   const link = (await (await api(s.token, `/projects/${s.project}/forge`)).json()) as { link: { web_url: string } }
   assert.equal(link.link.web_url, `https://git.example.com/${s.repo.path}`)
@@ -849,7 +849,7 @@ test('a repository’s page is believed only as its own path', () => {
     null,
   ])
     assert.equal(repositoryPage(base, 'acme/web', page), `${base}/acme/web`, String(page))
-  // Percent-encoded, a path grows: past what a change's row allows after it, the address Tuff asks.
+  // Percent-encoded, a path grows: past what a change's row allows after it, the address CrewMind asks.
   assert.equal(repositoryPage(base, 'acme/web', `https://git.example.com/${'é'.repeat(250)}/acme/web`), `${base}/acme/web`)
   const long = `https://git.example.com/${'a'.repeat(560 - 'https://git.example.com//acme/web'.length)}/acme/web`
   assert.equal(repositoryPage(base, 'acme/web', long), long)

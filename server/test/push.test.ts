@@ -395,7 +395,7 @@ test('a phone registers by its token, and the server says where it posts', async
   const phone = aToken()
   const made = await call('/api/push', token, {
     method: 'POST',
-    body: { apns: { token: phone, sandbox: true }, said: 'Tuff on iPhone' },
+    body: { apns: { token: phone, sandbox: true }, said: 'CrewMind on iPhone' },
   })
   assert.equal(made.status, 201)
   const listed = await call('/api/push', token)
@@ -463,7 +463,7 @@ test('a notification tried on your own devices says what each service answered',
   assert.equal(none.status, 200)
   assert.deepEqual(none.body.devices, [])
 
-  await call('/api/push', token, { method: 'POST', body: { apns: { token: aToken(), sandbox: true }, said: 'Tuff on iPhone' } })
+  await call('/api/push', token, { method: 'POST', body: { apns: { token: aToken(), sandbox: true }, said: 'CrewMind on iPhone' } })
   const refused = aService({ status: 400, reason: 'BadDeviceToken' })
   const was = trial.phones
   trial.phones = () => ({ post: refused.post, close: () => {} })
@@ -471,7 +471,7 @@ test('a notification tried on your own devices says what each service answered',
     const tried = await call('/api/push/test', token, { method: 'POST', body: {} })
     const [one] = tried.body.devices as { kind: string; said: string; status: number; reason: string }[]
     assert.equal(one?.kind, 'apns')
-    assert.equal(one?.said, 'Tuff on iPhone')
+    assert.equal(one?.said, 'CrewMind on iPhone')
     assert.equal(one?.status, 400)
     assert.equal(one?.reason, 'BadDeviceToken')
     assert.equal(refused.sent.length, 1)
@@ -617,7 +617,7 @@ test('an Android phone registers by its FCM token, and is told through Google', 
   forgetFcmToken()
   const { token, due } = await aTask()
   const phone = anFcmToken()
-  const made = await call('/api/push', token, { method: 'POST', body: { fcm: { token: phone }, said: 'Tuff on Pixel 9' } })
+  const made = await call('/api/push', token, { method: 'POST', body: { fcm: { token: phone }, said: 'CrewMind on Pixel 9' } })
   assert.equal(made.status, 201)
   const listed = await call('/api/push', token)
   assert.equal(listed.body.fcm, true)
@@ -756,10 +756,10 @@ test('a phone signed in hears through a refresh, and only its own person’s ses
  */
 test('the Mac app is told on its socket what the worker would have pushed, once, and not before it is due', async () => {
   const { ctx, token, workspaceId, due } = await aTask()
-  const made = await call('/api/push', token, { method: 'POST', body: { desktop: true, said: 'Tuff for Mac' } })
+  const made = await call('/api/push', token, { method: 'POST', body: { desktop: true, said: 'CrewMind for Mac' } })
   assert.equal(made.status, 201)
   // Registered again, it is the same row: the Mac is its device.
-  const again = await call('/api/push', token, { method: 'POST', body: { desktop: true, said: 'Tuff for Mac' } })
+  const again = await call('/api/push', token, { method: 'POST', body: { desktop: true, said: 'CrewMind for Mac' } })
   assert.equal(again.status, 201)
   const listed = await call('/api/push', token)
   assert.deepEqual(

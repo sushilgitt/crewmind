@@ -19,5 +19,5 @@ export const HOST_JOIN: Words<typeof en.HOST_JOIN> = {
   couldntJoin: '参加できませんでした。もう一度お試しください。',
   confirmFirst: '先にメールアドレスを確認してください。送ったリンクを開いてから、この招待に戻ってください。',
   noLonger: 'この招待は無効になりました。招待した人に新しい招待をリクエストしてください。',
-  sameEmail: 'すでにTuffをお使いですか？同じメールアドレスを使ってください。',
+  sameEmail: 'すでにCrewMindをお使いですか？同じメールアドレスを使ってください。',
 }

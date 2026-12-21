@@ -36,7 +36,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   notThem: 'Не совпадает. Попробуйте ещё раз.',
   version: 'Версия',
   running: (v: string) => `Версия ${v}`,
-  checkOn: 'Tuff проверяет новые версии раз в день.',
+  checkOn: 'CrewMind проверяет новые версии раз в день.',
   checkOff: 'Проверка новых версий выключена.',
   unreleased: 'Сборка для разработки. Новые версии не проверяются.',
   isOut: (v: string) => `Вышла версия ${v}`,
@@ -75,7 +75,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   storageRemove: 'Не удалось удалить тестовый файл. Проверьте, что хранилище разрешает удаление.',
   socket: 'Обновления в реальном времени',
   socketOk: 'Подключено.',
-  socketDown: 'Не удалось подключиться. Если перед Tuff стоит прокси, разрешите ему пропускать WebSocket-соединения.',
+  socketDown: 'Не удалось подключиться. Если перед CrewMind стоит прокси, разрешите ему пропускать WebSocket-соединения.',
   address: 'Адрес сервера',
   addressOk: 'APP_URL совпадает с этим адресом.',
   addressOther: (here: string) =>

@@ -35,7 +35,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   notThem: 'Չի համընկնում։ Նորից փորձեք։',
   version: 'Տարբերակ',
   running: (v: string) => `Տարբերակ ${v}`,
-  checkOn: 'Tuff-ն օրը մեկ անգամ ստուգում է նոր տարբերակներ։',
+  checkOn: 'CrewMind-ն օրը մեկ անգամ ստուգում է նոր տարբերակներ։',
   checkOff: 'Նոր տարբերակների ստուգումն անջատված է։',
   unreleased: 'Մշակման տարբերակ։ Նոր տարբերակներ չի ստուգում։',
   isOut: (v: string) => `Հասանելի է ${v} տարբերակը`,
@@ -75,7 +75,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   storageRemove: 'Չհաջողվեց ջնջել փորձնական ֆայլը։ Ստուգեք, որ պահոցը թույլ է տալիս ջնջել։',
   socket: 'Կենդանի թարմացումներ',
   socketOk: 'Միացված է։',
-  socketDown: 'Չհաջողվեց միանալ։ Եթե Tuff-ի առջև proxy կա, թույլ տվեք, որ այն անցկացնի WebSocket կապերը։',
+  socketDown: 'Չհաջողվեց միանալ։ Եթե CrewMind-ի առջև proxy կա, թույլ տվեք, որ այն անցկացնի WebSocket կապերը։',
   address: 'Սերվերի հասցե',
   addressOk: 'APP_URL-ը համընկնում է այս հասցեի հետ։',
   addressOther: (here: string) =>

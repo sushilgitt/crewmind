@@ -42,7 +42,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   workspaceRestored: '已還原工作區',
   exported: (who: string) => `${who} 匯出了工作區`,
   exportDownloaded: (who: string) => `${who} 下載了工作區的匯出檔案`,
-  imported: (who: string, from: string) => (from ? `${who} 匯入了 ${from} 的 Tuff 匯出檔案` : `${who} 匯入了一個 Tuff 匯出檔案`),
+  imported: (who: string, from: string) => (from ? `${who} 匯入了 ${from} 的 CrewMind 匯出檔案` : `${who} 匯入了一個 CrewMind 匯出檔案`),
   connected: (who: string, what: string) => `${who} 連結了 ${what}`,
   disconnected: (who: string, what: string) => `${who} 中斷了 ${what} 的連結`,
   linkedAs: (who: string, client: string, agent: string) => `${who} 以 ${agent} 的身分連結了 ${client}`,

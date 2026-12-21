@@ -6,7 +6,7 @@ const n = (k: number, a: string, b: string) => `${count(k)} ${one(k) ? a : b}`
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: 'Exportar espaço de trabalho',
-  hint: 'Baixe tudo em um único arquivo .zip. O Tuff pode importá-lo aqui ou no seu próprio servidor.',
+  hint: 'Baixe tudo em um único arquivo .zip. O CrewMind pode importá-lo aqui ou no seu próprio servidor.',
   exportEllipsis: 'Exportar…',
   title: 'Exportar espaço de trabalho',
   what: (projects: number, people: number) =>
@@ -26,8 +26,8 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Exportação do Tuff',
-  where: 'Escolha o arquivo .zip que o Tuff criou quando o espaço de trabalho foi exportado. Nada é importado até você clicar em Importar.',
+  title: 'Exportação do CrewMind',
+  where: 'Escolha o arquivo .zip que o CrewMind criou quando o espaço de trabalho foi exportado. Nada é importado até você clicar em Importar.',
   hint: 'Cada projeto vem com suas tarefas, documentos, arquivos, eventos, anúncios e conversas, nos mesmos endereços e com os mesmos números.',
   choose: 'Escolher arquivo',
   uploading: 'Enviando…',

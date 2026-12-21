@@ -199,7 +199,7 @@ self.addEventListener('push', (event) => {
   const said = String((self.navigator && self.navigator.language) || '').slice(0, 2).toLowerCase()
   /* And in Portuguese. */
   const body = { fr: 'Du nouveau pour vous', pt: 'Novidades para você' }[said] || 'Something for you'
-  let told = { title: 'Tuff', body, url: '/' }
+  let told = { title: 'CrewMind', body, url: '/' }
   try {
     told = { ...told, ...event.data.json() }
   } catch (e) {

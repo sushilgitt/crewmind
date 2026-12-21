@@ -483,7 +483,7 @@ test('an imported comment or message read alone names no author, as its list doe
 
 /* -------------------------------------------------------- 7. a link's address */
 
-test("a link's own address is read as link, and url is where it opens in Tuff", async () => {
+test("a link's own address is read as link, and url is where it opens in CrewMind", async () => {
   const w = await world()
   const address = 'https://www.figma.com/file/xyz/Mockups'
   const made = (await ok(w.token, 'add_link', { project_id: w.project.id, name: 'Mockups', link: address })) as { id: string }

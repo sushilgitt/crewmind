@@ -12,7 +12,7 @@ import { PASSWORD, drawnWhole, login, openSettings } from './helpers.js'
  *
  * The browser's half: the press opens a window drawn whole that says what
  * the file holds and asks for the password, and only its button starts the
- * export; a Tuff archive chosen in Import is uploaded and shows what it
+ * export; a CrewMind archive chosen in Import is uploaded and shows what it
  * adds and to whom, and starts only on its own press.
  * `pnpm check` runs no worker, so neither gets further than started here —
  * the archive's contents and the round trip are the server's tests
@@ -48,7 +48,7 @@ test('the owner exports the workspace from a window that asks for the password',
   await expect(open).toBeDisabled()
 })
 
-test('a Tuff archive chosen in Import shows what it adds, and starts only on the press', async ({ page }) => {
+test('a CrewMind archive chosen in Import shows what it adds, and starts only on the press', async ({ page }) => {
   const dir = await mkdtemp(join(tmpdir(), 'tuff-e2e-'))
   try {
     /* A small archive of one project, made as the export makes them. */
@@ -132,7 +132,7 @@ test('a Tuff archive chosen in Import shows what it adds, and starts only on the
   }
 })
 
-test('a file that is not a Tuff archive is refused in words', async ({ page }) => {
+test('a file that is not a CrewMind archive is refused in words', async ({ page }) => {
   await login(page)
   await openSettings(page, 'import')
   const section = page.getByTestId('import-from')
@@ -140,5 +140,5 @@ test('a file that is not a Tuff archive is refused in words', async ({ page }) =
   await section
     .getByTestId('import-tuff-file')
     .setInputFiles({ name: 'notes.zip', mimeType: 'application/zip', buffer: Buffer.from('just words') })
-  await expect(section.getByText('Couldn’t read that file. Choose the .zip Tuff made.')).toBeVisible({ timeout: 15_000 })
+  await expect(section.getByText('Couldn’t read that file. Choose the .zip CrewMind made.')).toBeVisible({ timeout: 15_000 })
 })

@@ -151,10 +151,10 @@ export const RunnerCliName = z.enum(RUNNER_CLIS)
 export type RunnerCliName = z.infer<typeof RunnerCliName>
 /**
  * The ones a person is offered on the agent's page today. Grok Build runs
- * over ACP from runner 0.4.0, which hands each run the agent's Tuff in
- * `session/new`; Antigravity runs from runner 0.5.0, its own Tuff
+ * over ACP from runner 0.4.0, which hands each run the agent's CrewMind in
+ * `session/new`; Antigravity runs from runner 0.5.0, its own CrewMind
  * denied for the session. Cursor is driven over
- * ACP too but waits for a live run, and its own Tuff connection lives in the
+ * ACP too but waits for a live run, and its own CrewMind connection lives in the
  * Cursor app's storage, where the runner cannot see it ("ACP" there).
  * OpenCode is driven over ACP too, and is offered from runner
  * 0.8.0, after its first live run on 14 December 2026 ("OpenCode" there). The

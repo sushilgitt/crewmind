@@ -4,7 +4,7 @@ import { andList, count } from './grammar.js'
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: '워크스페이스 내보내기',
-  hint: '모든 내용을 .zip 파일 하나로 다운로드하세요. Tuff에서 여기나 직접 운영하는 서버로 가져올 수 있어요.',
+  hint: '모든 내용을 .zip 파일 하나로 다운로드하세요. CrewMind에서 여기나 직접 운영하는 서버로 가져올 수 있어요.',
   exportEllipsis: '내보내기…',
   title: '워크스페이스 내보내기',
   what: (projects: number, people: number) =>
@@ -24,8 +24,8 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Tuff 내보내기 파일',
-  where: '워크스페이스를 내보낼 때 Tuff가 만든 .zip 파일을 선택하세요. 가져오기를 누르기 전에는 아무것도 가져오지 않아요.',
+  title: 'CrewMind 내보내기 파일',
+  where: '워크스페이스를 내보낼 때 CrewMind가 만든 .zip 파일을 선택하세요. 가져오기를 누르기 전에는 아무것도 가져오지 않아요.',
   hint: '각 프로젝트가 업무, 문서, 파일, 일정, 공지, 채팅과 함께 같은 주소와 같은 번호로 옮겨져요.',
   choose: '파일 선택',
   uploading: '업로드하는 중…',

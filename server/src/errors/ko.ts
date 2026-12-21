@@ -17,25 +17,25 @@ export const ERRORS_KO: ErrorWords = {
   exact: {
     /* A whole workspace moved. */
     'An export is already being made.': '이미 내보내기를 만들고 있어요.',
-    'Choose the .zip Tuff made.': 'Tuff에서 만든 .zip 파일을 선택하세요.',
-    'Couldn’t read that file. Choose the .zip Tuff made.': '파일을 읽을 수 없어요. Tuff에서 만든 .zip 파일을 선택하세요.',
+    'Choose the .zip CrewMind made.': 'CrewMind에서 만든 .zip 파일을 선택하세요.',
+    'Couldn’t read that file. Choose the .zip CrewMind made.': '파일을 읽을 수 없어요. CrewMind에서 만든 .zip 파일을 선택하세요.',
     'Only the owner can export the workspace.': '워크스페이스는 소유자만 내보낼 수 있어요.',
     'Part of the archive is missing.': '아카이브의 일부가 없어요.',
     'That archive is too large to import here.': '아카이브가 너무 커서 여기로 가져올 수 없어요.',
-    'That isn’t a Tuff archive.': 'Tuff 아카이브가 아니에요.',
+    'That isn’t a CrewMind archive.': 'CrewMind 아카이브가 아니에요.',
     'The file is still being read. Try again in a moment.': '파일을 아직 읽고 있어요. 잠시 후 다시 시도하세요.',
     'There’s nothing in that archive to import.': '이 아카이브에는 가져올 항목이 없어요.',
     'These people were already invited.': '이 사람들은 이미 초대했어요.',
-    'This archive is from a newer version of Tuff. Update this server and try again.':
-      '이 아카이브는 더 최신 버전의 Tuff에서 만들어졌어요. 이 서버를 업데이트한 후 다시 시도하세요.',
+    'This archive is from a newer version of CrewMind. Update this server and try again.':
+      '이 아카이브는 더 최신 버전의 CrewMind에서 만들어졌어요. 이 서버를 업데이트한 후 다시 시도하세요.',
     'You can export three times a day. Try again tomorrow.': '하루에 세 번까지 내보낼 수 있어요. 내일 다시 시도하세요.',
     /* Mark all as read. */
     'One to five hundred room ids': '대화 ID를 1~500개 입력하세요.',
-    'A schedule’s time is set by a person, in Tuff.': '예약 시간은 사람이 Tuff에서 정해요.',
+    'A schedule’s time is set by a person, in CrewMind.': '예약 시간은 사람이 CrewMind에서 정해요.',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       '여기서는 비밀번호를 사용하지 않아요. 이메일로 받은 코드로 로그인하세요.',
-    'Open Tuff at usetuff.com to change this.': '이 항목을 바꾸려면 usetuff.com에서 Tuff를 여세요.',
+    'Open CrewMind at usetuff.com to change this.': '이 항목을 바꾸려면 usetuff.com에서 CrewMind를 여세요.',
     /* A project's feedback page. */
     'This page doesn’t exist.': '이 페이지는 없어요.',
     'This page is paused. Try again later.': '이 페이지는 일시 중지되었어요. 나중에 다시 시도해 주세요.',
@@ -150,7 +150,7 @@ export const ERRORS_KO: ErrorWords = {
     /* Account: the name, the password, the address, the second factor, the data. */
     'Enter your name.': '이름을 입력하세요.',
     'Connected tools can’t change your password.': '연결된 도구는 비밀번호를 바꿀 수 없어요.',
-    'You can only manage your calendar link from Tuff itself, signed in.': '캘린더 링크는 Tuff에 직접 로그인해서만 관리할 수 있어요.',
+    'You can only manage your calendar link from CrewMind itself, signed in.': '캘린더 링크는 CrewMind에 직접 로그인해서만 관리할 수 있어요.',
     'Fill in both passwords.': '비밀번호를 두 칸 모두 입력하세요.',
     'Use at least 12 characters.': '12자 이상 입력하세요.',
     'Your account doesn’t have a password yet.': '계정에 아직 비밀번호가 없어요.',
@@ -193,10 +193,10 @@ export const ERRORS_KO: ErrorWords = {
     'You are no longer in this workspace.': '더 이상 이 워크스페이스에 속해 있지 않아요.',
     'Connected tools can’t change how you sign in.': '연결된 도구는 로그인 방법을 바꿀 수 없어요.',
     'This sign-in method isn’t set up.': '이 로그인 방법은 설정되어 있지 않아요.',
-    'Only the Tuff app can do this.': '이 작업은 Tuff 앱에서만 할 수 있어요.',
+    'Only the CrewMind app can do this.': '이 작업은 CrewMind 앱에서만 할 수 있어요.',
     'Start again.': '처음부터 다시 시작하세요.',
     'This took too long. Try again.': '시간이 너무 오래 걸렸어요. 다시 시도해 주세요.',
-    'That account already signs in to another Tuff account.': '이 계정은 이미 다른 Tuff 계정의 로그인에 사용되고 있어요.',
+    'That account already signs in to another CrewMind account.': '이 계정은 이미 다른 CrewMind 계정의 로그인에 사용되고 있어요.',
     'This is how you sign in. Set a password before removing it.': '지금 사용하는 로그인 방법이에요. 제거하기 전에 비밀번호를 설정하세요.',
     'Enter a valid email address.': '올바른 이메일 주소를 입력하세요.',
     'That’s already your email address.': '이미 사용 중인 내 이메일 주소예요.',
@@ -302,30 +302,30 @@ export const ERRORS_KO: ErrorWords = {
     'Slack isn’t set up on this server.': '이 서버에는 Slack이 설정되어 있지 않아요.',
     'That link has run out. Connect Slack again.': '링크가 만료되었어요. Slack을 다시 연결하세요.',
     'Slack didn’t confirm it. Try again.': 'Slack에서 확인해 주지 않았어요. 다시 시도해 주세요.',
-    'That Slack workspace is connected to another Tuff workspace.': '이 Slack 워크스페이스는 다른 Tuff 워크스페이스에 연결되어 있어요.',
+    'That Slack workspace is connected to another CrewMind workspace.': '이 Slack 워크스페이스는 다른 CrewMind 워크스페이스에 연결되어 있어요.',
     'Slack didn’t answer. Try again in a moment.': 'Slack에서 응답이 없어요. 잠시 후 다시 시도해 주세요.',
     'Connect Slack in the workspace’s settings first.': '먼저 워크스페이스 설정에서 Slack을 연결하세요.',
-    'Slack stopped accepting Tuff. The owner connects it again in Settings.':
-      'Slack에서 더 이상 Tuff를 받아들이지 않아요. 소유자가 설정에서 다시 연결해야 해요.',
-    'Tuff can’t post in that channel. In a private channel, add the app first.':
-      'Tuff가 이 채널에 게시할 수 없어요. 비공개 채널이라면 먼저 앱을 추가하세요.',
+    'Slack stopped accepting CrewMind. The owner connects it again in Settings.':
+      'Slack에서 더 이상 CrewMind를 받아들이지 않아요. 소유자가 설정에서 다시 연결해야 해요.',
+    'CrewMind can’t post in that channel. In a private channel, add the app first.':
+      'CrewMind가 이 채널에 게시할 수 없어요. 비공개 채널이라면 먼저 앱을 추가하세요.',
     'GitHub isn’t set up on this server.': '이 서버에는 GitHub가 설정되어 있지 않아요.',
     'That link has run out. Connect GitHub again.': '링크가 만료되었어요. GitHub를 다시 연결하세요.',
     'That installation isn’t one this workspace started.': '이 워크스페이스에서 시작한 설치가 아니에요.',
     'That GitHub account is connected to another workspace.': '이 GitHub 계정은 다른 워크스페이스에 연결되어 있어요.',
     'Connect GitHub in the workspace’s settings first.': '먼저 워크스페이스 설정에서 GitHub를 연결하세요.',
-    'The Tuff app can’t see that repository.': 'Tuff 앱이 이 저장소에 접근할 수 없어요.',
+    'The CrewMind app can’t see that repository.': 'CrewMind 앱이 이 저장소에 접근할 수 없어요.',
     'Type the repository’s full name to confirm: it’s public, and so will everything synced to it be.':
       '확인하려면 저장소의 전체 이름을 입력하세요. 공개 저장소이므로 여기에 동기화되는 모든 내용도 공개돼요.',
     'GitHub didn’t confirm it. Try again.': 'GitHub에서 확인해 주지 않았어요. 다시 시도해 주세요.',
     'That GitHub account is linked to somebody else.': '이 GitHub 계정은 다른 사람과 연결되어 있어요.',
-    'Connect your own GitHub in Account settings first, so Tuff can see this installation is yours.':
-      '이 설치가 내 것임을 Tuff가 알 수 있도록 먼저 계정 설정에서 내 GitHub를 연결하세요.',
+    'Connect your own GitHub in Account settings first, so CrewMind can see this installation is yours.':
+      '이 설치가 내 것임을 CrewMind가 알 수 있도록 먼저 계정 설정에서 내 GitHub를 연결하세요.',
     'Connect your own GitHub with access to that repository to link it.': '연결하려면 이 저장소에 접근할 수 있는 내 GitHub를 연결하세요.',
     'Waiting for GitHub. Try again in a moment.': 'GitHub를 기다리고 있어요. 잠시 후 다시 시도해 주세요.',
     /* `http/pullMerge.ts`: Approve & merge on a task's pull request. */
     'Only you can merge, signed in here.': '병합은 여기에 로그인한 본인만 할 수 있어요.',
-    'Connect your GitHub to merge from Tuff.': 'Tuff에서 병합하려면 GitHub를 연결하세요.',
+    'Connect your GitHub to merge from CrewMind.': 'CrewMind에서 병합하려면 GitHub를 연결하세요.',
     'Say merge: true, a method (squash, merge or rebase) and the head commit.':
       'merge: true, 방법(squash, merge 또는 rebase), head 커밋을 지정하세요.',
     'This can’t be merged now.': '지금은 병합할 수 없어요.',
@@ -358,7 +358,7 @@ export const ERRORS_KO: ErrorWords = {
       'GitLab 또는 Gitea를 선택하고 저장소 주소와 액세스 토큰을 입력하세요.',
     'That isn’t a repository address. Use one like https://gitlab.com/group/project.':
       '저장소 주소가 아니에요. https://gitlab.com/group/project 같은 주소를 사용하세요.',
-    'Tuff can’t reach addresses on a private network from here.': 'Tuff는 여기서 사설 네트워크의 주소에 연결할 수 없어요.',
+    'CrewMind can’t reach addresses on a private network from here.': 'CrewMind는 여기서 사설 네트워크의 주소에 연결할 수 없어요.',
     'Use an https address.': 'https 주소를 사용하세요.',
     'Couldn’t reach that server. Check the address and try again.': '서버에 연결할 수 없어요. 주소를 확인하고 다시 시도하세요.',
     'That token wasn’t accepted.': '토큰이 승인되지 않았어요.',
@@ -580,21 +580,21 @@ export const ERRORS_KO: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       '이 서버는 다른 이메일로 설정되어 있어요. OWNER_EMAIL에 있는 이메일을 사용하세요.',
     'That’s the development account. Use your own email.': '개발용 계정이에요. 내 이메일을 사용하세요.',
-    'Write the sender as tuff@example.com or Tuff <tuff@example.com>.':
-      '보내는 사람을 tuff@example.com 또는 Tuff <tuff@example.com> 형식으로 입력하세요.',
+    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
+      '보내는 사람을 tuff@example.com 또는 CrewMind <tuff@example.com> 형식으로 입력하세요.',
     'That isn’t a Resend API key.': 'Resend API 키가 아니에요.',
     'Write the server as smtp.example.com, without smtp:// or a port.': '서버를 smtp:// 와 포트 없이 smtp.example.com 형식으로 입력하세요.',
     'Use port 465, 587, 25 or 2525.': '포트 465, 587, 25 또는 2525를 사용하세요.',
-    'Without TLS, Tuff only sends through a server on this machine or its own network, with no user or password.':
-      'TLS가 없으면 Tuff는 사용자 이름과 비밀번호 없이 이 컴퓨터나 같은 네트워크에 있는 서버로만 보내요.',
+    'Without TLS, CrewMind only sends through a server on this machine or its own network, with no user or password.':
+      'TLS가 없으면 CrewMind는 사용자 이름과 비밀번호 없이 이 컴퓨터나 같은 네트워크에 있는 서버로만 보내요.',
     'Mail is set by the server’s environment. Change SMTP_URL or RESEND_API_KEY there.':
       '이메일은 서버 환경에서 설정돼요. 그곳에서 SMTP_URL이나 RESEND_API_KEY를 바꾸세요.',
     'Enter the password. It’s asked again when the server or the user changes.':
       '비밀번호를 입력하세요. 서버나 사용자가 바뀌면 다시 입력해야 해요.',
     'Enter the API key.': 'API 키를 입력하세요.',
     'Couldn’t find that server. Check its name.': '서버를 찾지 못했어요. 이름을 확인하세요.',
-    'That server is on a private network. Tuff sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
-      '이 서버는 사설 네트워크에 있어요. 서버에 SMTP_ALLOW_PRIVATE=1이 설정되어 있지 않으면 Tuff는 공개 메일 서버로만 보내요.',
+    'That server is on a private network. CrewMind sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
+      '이 서버는 사설 네트워크에 있어요. 서버에 SMTP_ALLOW_PRIVATE=1이 설정되어 있지 않으면 CrewMind는 공개 메일 서버로만 보내요.',
     'Not allowed.': '허용되지 않아요.',
     /* Read only, and a project's AI budget. */
     'Only whoever connected this agent can give it full access.': '이 에이전트를 연결한 사람만 전체 권한을 줄 수 있어요.',

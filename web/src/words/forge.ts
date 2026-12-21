@@ -9,7 +9,7 @@ export const FORGE = say('forge', 'FORGE', {
   tokenHintGitlab: 'A project access token with the Maintainer role and the api scope.',
   tokenHintGitea: 'A token with admin rights on the repository and the write:repository scope.',
   connectHint:
-    'Tuff adds a webhook to the repository and keeps the token to remove it later. Merge requests and branches that name a task, like RED-12, show on it and move it along.',
+    'CrewMind adds a webhook to the repository and keeps the token to remove it later. Merge requests and branches that name a task, like RED-12, show on it and move it along.',
   connect: 'Connect',
   connecting: 'Connecting…',
   linkedBy: (who: string) => `Connected by ${who}. Changes from the repository are made as them.`,

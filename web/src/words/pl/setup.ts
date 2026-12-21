@@ -2,10 +2,10 @@ import type * as en from '../setup.js'
 import type { Words } from '../../data/words.js'
 
 export const SETUP: Words<typeof en.SETUP> = {
-  docTitle: 'Konfiguracja Tuff',
+  docTitle: 'Konfiguracja CrewMind',
   step: (n: number) => `Krok ${n} z 2`,
   mailTitle: 'Skonfiguruj e-mail.',
-  mailIntro: 'Tuff wysyła e-mailem zaproszenia, powiadomienia i linki do resetowania hasła.',
+  mailIntro: 'CrewMind wysyła e-mailem zaproszenia, powiadomienia i linki do resetowania hasła.',
   testTo: 'Wyślij testowy e-mail na adres',
   test: 'Wyślij testowy e-mail',
   testing: 'Wysyłanie…',
@@ -14,8 +14,8 @@ export const SETUP: Words<typeof en.SETUP> = {
   continue: 'Kontynuuj',
   skip: 'Na razie pomiń',
   skipTitle: 'Kontynuować bez e-maila?',
-  skipWont: 'Bez e-maila Tuff nie wyśle zaproszeń, powiadomień ani linków do resetowania hasła.',
-  skipWill: 'Nadal możesz zapraszać osoby: Tuff pokaże ci link, który wyślesz im samodzielnie.',
+  skipWont: 'Bez e-maila CrewMind nie wyśle zaproszeń, powiadomień ani linków do resetowania hasła.',
+  skipWill: 'Nadal możesz zapraszać osoby: CrewMind pokaże ci link, który wyślesz im samodzielnie.',
   skipLater: 'E-mail możesz skonfigurować później w ustawieniach serwera.',
   skipGo: 'Kontynuuj bez e-maila',
   back: 'Wstecz',
@@ -32,5 +32,5 @@ export const SETUP: Words<typeof en.SETUP> = {
   done: 'Ma już właściciela. Zaloguj się, aby kontynuować.',
   signIn: 'Zaloguj się',
   tooMany: 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.',
-  couldntReach: 'Nie udało się połączyć z Tuff. Sprawdź połączenie i spróbuj ponownie.',
+  couldntReach: 'Nie udało się połączyć z CrewMind. Sprawdź połączenie i spróbuj ponownie.',
 }

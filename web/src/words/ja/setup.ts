@@ -2,10 +2,10 @@ import type * as en from '../setup.js'
 import type { Words } from '../../data/words.js'
 
 export const SETUP: Words<typeof en.SETUP> = {
-  docTitle: 'Tuffのセットアップ',
+  docTitle: 'CrewMindのセットアップ',
   step: (n: number) => `ステップ${n}/2`,
   mailTitle: 'メールを設定します。',
-  mailIntro: 'Tuffは招待、通知、パスワード再設定のリンクをメールで送信します。',
+  mailIntro: 'CrewMindは招待、通知、パスワード再設定のリンクをメールで送信します。',
   testTo: 'テストメールの送信先',
   test: 'テストメールを送信',
   testing: '送信中…',
@@ -14,8 +14,8 @@ export const SETUP: Words<typeof en.SETUP> = {
   continue: '続行',
   skip: '今はスキップ',
   skipTitle: 'メールなしで続行しますか？',
-  skipWont: 'メールがないと、Tuffは招待、通知、パスワード再設定のリンクを送信できません。',
-  skipWill: 'それでもメンバーは招待できます。Tuffが表示するリンクを自分で送ってください。',
+  skipWont: 'メールがないと、CrewMindは招待、通知、パスワード再設定のリンクを送信できません。',
+  skipWill: 'それでもメンバーは招待できます。CrewMindが表示するリンクを自分で送ってください。',
   skipLater: 'メールはあとから「サーバー設定」で設定できます。',
   skipGo: 'メールなしで続行',
   back: '戻る',
@@ -32,5 +32,5 @@ export const SETUP: Words<typeof en.SETUP> = {
   done: 'すでにオーナーがいます。続けるにはログインしてください。',
   signIn: 'ログイン',
   tooMany: '試行回数が多すぎます。数分後にもう一度お試しください。',
-  couldntReach: 'Tuffに接続できませんでした。接続を確認して、もう一度お試しください。',
+  couldntReach: 'CrewMindに接続できませんでした。接続を確認して、もう一度お試しください。',
 }

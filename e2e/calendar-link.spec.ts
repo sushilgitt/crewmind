@@ -4,7 +4,7 @@ import { PASSWORD, account, drawnWhole, login, openSettings } from './helpers.js
 /*
  * Settings › Calendar. Getting the link,
  * copying it, the calendar reading it, a new one ending the old, and
- * turning it off: the path a person walks to put their Tuff on a phone's
+ * turning it off: the path a person walks to put their CrewMind on a phone's
  * calendar.
  */
 

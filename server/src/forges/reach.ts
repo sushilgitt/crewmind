@@ -30,7 +30,7 @@ export async function hostJson<T>(url: string, opts: { method?: string; headers:
       method: opts.method ?? 'GET',
       headers: {
         accept: 'application/json',
-        'user-agent': 'Tuff',
+        'user-agent': 'CrewMind',
         ...opts.headers,
         ...(opts.body === undefined ? {} : { 'content-type': 'application/json' }),
       },
@@ -86,10 +86,10 @@ export const PATH = /^[A-Za-z0-9_.][A-Za-z0-9_.-]*(\/[A-Za-z0-9_.][A-Za-z0-9_.-]
  * The repository's own page, as the host names it answering the linker's
  * token: an `http(s)` address, no credentials, query or fragment, whose
  * path ends in the repository's own path. It may be on another host than
- * the one Tuff asks — a server reached inside its network as
+ * the one CrewMind asks — a server reached inside its network as
  * `http://gitea:3000` is opened by people at `https://git.example.com`, and
- * the address Tuff asks would be a dead link in their browser. Anything
- * else: the page at the address Tuff asks. At most 560 characters as it is
+ * the address CrewMind asks would be a dead link in their browser. Anything
+ * else: the page at the address CrewMind asks. At most 560 characters as it is
  * kept — a path the parser percent-encodes grows — so the change's page
  * after it stays inside the 600 its row allows; the fallback is at most
  * 300 + 1 + 255.
@@ -111,7 +111,7 @@ export function repositoryPage(base: string, name: string, url: unknown): string
         if (page.length <= 560) return page
       }
     } catch {
-      /* not an address: the one Tuff asks */
+      /* not an address: the one CrewMind asks */
     }
   }
   return `${base}/${name}`
@@ -138,7 +138,7 @@ export function sameSecret(a: string, b: string): boolean {
 
 /* ------------------------------------------------------------- providers */
 
-/** What Tuff reads of a repository when it is linked. */
+/** What CrewMind reads of a repository when it is linked. */
 export type Repository = {
   id: number
   name: string

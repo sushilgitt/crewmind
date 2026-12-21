@@ -4,7 +4,7 @@ import { andList, count } from './grammar.js'
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: '匯出工作區',
-  hint: '將所有內容下載為一個 .zip 檔案。Tuff 可以在這裡或你自己的伺服器上匯入它。',
+  hint: '將所有內容下載為一個 .zip 檔案。CrewMind 可以在這裡或你自己的伺服器上匯入它。',
   exportEllipsis: '匯出…',
   title: '匯出工作區',
   what: (projects: number, people: number) =>
@@ -24,8 +24,8 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Tuff 匯出檔案',
-  where: '選擇匯出工作區時 Tuff 產生的 .zip 檔案。在你按下「匯入」之前，不會匯入任何內容。',
+  title: 'CrewMind 匯出檔案',
+  where: '選擇匯出工作區時 CrewMind 產生的 .zip 檔案。在你按下「匯入」之前，不會匯入任何內容。',
   hint: '每個專案連同其任務、文件、檔案、行程、公告和聊天一起搬移，網址和編號保持不變。',
   choose: '選擇檔案',
   uploading: '正在上傳…',

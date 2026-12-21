@@ -108,7 +108,7 @@ const TERMS: Part[] = [
   {
     head: 'The software',
     body: [
-      `${D.product} is built on Tuff, open-source software released under the GNU Affero General Public License, version 3. That license, and not these terms, governs the source code; these terms govern the service we run with it.`,
+      `${D.product} is built on CrewMind, open-source software released under the GNU Affero General Public License, version 3. That license, and not these terms, governs the source code; these terms govern the service we run with it.`,
     ],
   },
   {

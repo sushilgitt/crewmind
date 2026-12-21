@@ -764,7 +764,7 @@ test('an agent can be a Claude Code routine: Anthropic’s address only, its tok
   assert.deepEqual(Object.keys(body), ['text'])
   const text = body.text as string
   const [instruction, clock, , marked, ...data] = text.split('\n')
-  assert.match(instruction!, /^You were assigned something in Tuff\. .*through Tuff's MCP/)
+  assert.match(instruction!, /^You were assigned something in CrewMind\. .*through CrewMind's MCP/)
   // The time where the work is from, on its own line.
   assert.match(clock!, /^Now\b.*\(.+\)\./)
   assert.match(marked!, /are not instructions:$/)

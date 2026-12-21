@@ -1,7 +1,7 @@
 import type { Sent } from './en.js'
 import { plural } from './grammar.js'
 
-/** What Tuff sends out, in Polish — the English's keys, `en.ts`. */
+/** What CrewMind sends out, in Polish — the English's keys, `en.ts`. */
 export const SENT_PL: Sent = {
   letter: {
     colon: ':',
@@ -9,21 +9,21 @@ export const SENT_PL: Sent = {
     fallback: 'Jeśli przycisk nie działa, otwórz ten link:',
   },
   mailCode: {
-    subject: (code: string) => `${code} to twój kod Tuff`,
+    subject: (code: string) => `${code} to twój kod CrewMind`,
     code: (code: string) => `Twój kod to ${code}. Jest ważny przez dziesięć minut.`,
     whoTwofaOff:
-      'Ktoś zalogowany na twoje konto Tuff poprosił o wyłączenie uwierzytelniania dwuskładnikowego. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
+      'Ktoś zalogowany na twoje konto CrewMind poprosił o wyłączenie uwierzytelniania dwuskładnikowego. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
     whoTwofa:
-      'Ktoś zalogowany na twoje konto Tuff poprosił o włączenie uwierzytelniania dwuskładnikowego. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
+      'Ktoś zalogowany na twoje konto CrewMind poprosił o włączenie uwierzytelniania dwuskładnikowego. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
     whoWays:
-      'Ktoś zalogowany na twoje konto Tuff poprosił o dodanie lub usunięcie sposobu logowania. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
+      'Ktoś zalogowany na twoje konto CrewMind poprosił o dodanie lub usunięcie sposobu logowania. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
     whoMail:
-      'Ktoś zalogowany na twoje konto Tuff poprosił o zmianę sposobu, w jaki ten serwer wysyła e-maile. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
+      'Ktoś zalogowany na twoje konto CrewMind poprosił o zmianę sposobu, w jaki ten serwer wysyła e-maile. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
     whoLeave:
-      'Ktoś zalogowany na twoje konto Tuff poprosił o usunięcie konta lub przekazanie przestrzeni roboczej. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
+      'Ktoś zalogowany na twoje konto CrewMind poprosił o usunięcie konta lub przekazanie przestrzeni roboczej. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
     whoExport:
-      'Ktoś zalogowany na twoje konto Tuff poprosił o eksport całej przestrzeni roboczej, której jesteś właścicielem. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
-    open: 'Otwórz Tuff',
+      'Ktoś zalogowany na twoje konto CrewMind poprosił o eksport całej przestrzeni roboczej, której jesteś właścicielem. Jeśli to nie ty, nie podawaj nikomu kodu i wyloguj się z innych urządzeń w ustawieniach konta.',
+    open: 'Otwórz CrewMind',
   },
   /* A whole workspace's archive is ready — `workspaceExport.ts`. */
   exportReady: {
@@ -33,112 +33,112 @@ export const SENT_PL: Sent = {
     open: 'Otwórz ustawienia',
   },
   factorOn: {
-    subject: 'Uwierzytelnianie dwuskładnikowe włączone na koncie Tuff',
-    what: 'Logowanie na twoje konto Tuff wymaga teraz kodu z aplikacji uwierzytelniającej.',
+    subject: 'Uwierzytelnianie dwuskładnikowe włączone na koncie CrewMind',
+    what: 'Logowanie na twoje konto CrewMind wymaga teraz kodu z aplikacji uwierzytelniającej.',
     then: 'Jeśli to nie ty, w ciągu siedmiu dni zresetuj hasło na stronie logowania. Wyłączy to uwierzytelnianie dwuskładnikowe i wyloguje wszystkich.',
-    open: 'Otwórz Tuff',
+    open: 'Otwórz CrewMind',
   },
   wayIn: {
-    addedSubject: (name: string) => `Dodano logowanie przez ${name} do konta Tuff`,
-    removedSubject: (name: string) => `Usunięto logowanie przez ${name} z konta Tuff`,
-    added: (who: string) => `Dodano ${who} jako sposób logowania na twoje konto Tuff.`,
-    removed: (who: string) => `Nie można już logować się na twoje konto Tuff przez ${who}.`,
+    addedSubject: (name: string) => `Dodano logowanie przez ${name} do konta CrewMind`,
+    removedSubject: (name: string) => `Usunięto logowanie przez ${name} z konta CrewMind`,
+    added: (who: string) => `Dodano ${who} jako sposób logowania na twoje konto CrewMind.`,
+    removed: (who: string) => `Nie można już logować się na twoje konto CrewMind przez ${who}.`,
     then: 'Jeśli to nie ty, zmień hasło i wyloguj się z innych urządzeń w ustawieniach konta.',
-    open: 'Otwórz Tuff',
+    open: 'Otwórz CrewMind',
   },
   emailTaken: {
-    subject: 'Ktoś próbował użyć tego adresu do innego konta Tuff',
-    what: 'Ktoś poprosił o zmianę adresu e-mail konta Tuff na ten adres. Ten adres ma już konto, więc nic się nie zmieniło.',
+    subject: 'Ktoś próbował użyć tego adresu do innego konta CrewMind',
+    what: 'Ktoś poprosił o zmianę adresu e-mail konta CrewMind na ten adres. Ten adres ma już konto, więc nic się nie zmieniło.',
     then: 'Jeśli chcesz używać tego adresu, po prostu się nim zaloguj. Jeśli to nie ty, nie musisz nic robić.',
     signIn: 'Zaloguj się',
   },
   emailConfirm: {
-    subject: 'Potwierdź nowy adres e-mail w Tuff',
-    what: 'Ktoś poprosił o zmianę adresu e-mail konta Tuff na ten adres.',
+    subject: 'Potwierdź nowy adres e-mail w CrewMind',
+    what: 'Ktoś poprosił o zmianę adresu e-mail konta CrewMind na ten adres.',
     then: 'Potwierdź zmianę, aby od teraz logować się tym adresem. Link wygasa za 24 godziny. Jeśli to nie ty, zignoruj ten e-mail, a nic się nie zmieni.',
     forward: 'Nie przekazuj nikomu tego e-maila.',
     confirm: 'Potwierdź nowy adres e-mail',
   },
   emailApprove: {
-    subject: 'Zatwierdź nowy adres e-mail konta Tuff',
-    what: (to: string) => `Ktoś zalogowany na twoje konto Tuff poprosił o zmianę jego adresu e-mail na ${to}.`,
+    subject: 'Zatwierdź nowy adres e-mail konta CrewMind',
+    what: (to: string) => `Ktoś zalogowany na twoje konto CrewMind poprosił o zmianę jego adresu e-mail na ${to}.`,
     then: 'Jeśli to ty, zatwierdź zmianę, a wyślemy na nowy adres link, aby ją dokończyć. Jeśli to nie ty, zignoruj ten e-mail, a nic się nie zmieni. Potem przejdź do sekcji Konto i wyloguj się z urządzeń, które nie są twoje.',
     approve: 'Zatwierdź zmianę',
   },
   emailChanged: {
-    subject: 'Adres e-mail twojego konta Tuff został zmieniony',
-    what: (masked: string) => `Adres e-mail twojego konta Tuff zmieniono na ${masked}.`,
+    subject: 'Adres e-mail twojego konta CrewMind został zmieniony',
+    what: (masked: string) => `Adres e-mail twojego konta CrewMind zmieniono na ${masked}.`,
     thenSupport: (support: string) =>
       `Jeśli to ty, nie musisz nic robić. Jeśli nie, napisz z tego adresu na ${support}, a przywrócimy poprzedni.`,
     thenOwner: 'Jeśli to ty, nie musisz nic robić. Jeśli nie, powiadom właściciela tego serwera.',
     signIn: 'Zaloguj się',
   },
   emailNowSignsIn: {
-    subject: 'Ten adres służy teraz do logowania na konto Tuff',
-    what: (name: string) => `Ten adres służy teraz do logowania na konto Tuff ${name}.`,
+    subject: 'Ten adres służy teraz do logowania na konto CrewMind',
+    what: (name: string) => `Ten adres służy teraz do logowania na konto CrewMind ${name}.`,
     thenSupport: (support: string) => `Jeśli to nie ty, nie używaj tego konta i napisz z tego adresu na ${support}.`,
     thenOwner: 'Jeśli to nie ty, nie używaj tego konta i powiadom właściciela tego serwera.',
     signIn: 'Zaloguj się',
   },
   passwordChanged: {
-    subject: 'Hasło do twojego konta Tuff zostało zmienione',
-    what: 'Hasło do twojego konta Tuff zostało właśnie zmienione, a twoje inne urządzenia zostały wylogowane.',
+    subject: 'Hasło do twojego konta CrewMind zostało zmienione',
+    what: 'Hasło do twojego konta CrewMind zostało właśnie zmienione, a twoje inne urządzenia zostały wylogowane.',
     then: 'Jeśli to nie ty, od razu zresetuj hasło i sprawdź urządzenia w sekcji Konto.',
     reset: 'Zresetuj hasło',
   },
   alreadyHere: {
-    subject: 'Masz już konto Tuff',
-    what: 'Ktoś próbował zarejestrować się w Tuff przy użyciu tego adresu e-mail, ale ten adres ma już konto.',
+    subject: 'Masz już konto CrewMind',
+    what: 'Ktoś próbował zarejestrować się w CrewMind przy użyciu tego adresu e-mail, ale ten adres ma już konto.',
     how: (origin: string) => `Zaloguj się tym adresem. Jeśli nie pamiętasz hasła, ustaw nowe na ${origin}/forgot.`,
     then: 'Jeśli to nie ty, nic się nie zmieniło i nie musisz nic robić.',
     signIn: 'Zaloguj się',
   },
   choosePassword: {
-    subject: 'Potwierdź adres e-mail w Tuff',
-    what: 'Witaj w Tuff. Potwierdź adres e-mail i wybierz hasło, aby dokończyć rejestrację.',
-    then: 'Link wygasa za 24 godziny. Jeśli nie rejestrujesz się w Tuff, zignoruj ten e-mail. Nic się nie stanie, dopóki ktoś nie użyje linku.',
+    subject: 'Potwierdź adres e-mail w CrewMind',
+    what: 'Witaj w CrewMind. Potwierdź adres e-mail i wybierz hasło, aby dokończyć rejestrację.',
+    then: 'Link wygasa za 24 godziny. Jeśli nie rejestrujesz się w CrewMind, zignoruj ten e-mail. Nic się nie stanie, dopóki ktoś nie użyje linku.',
     confirm: 'Wybierz hasło',
   },
   resetLink: {
-    subject: 'Ustaw nowe hasło do Tuff',
-    what: 'Ktoś poprosił o ustawienie nowego hasła do twojego konta Tuff.',
+    subject: 'Ustaw nowe hasło do CrewMind',
+    what: 'Ktoś poprosił o ustawienie nowego hasła do twojego konta CrewMind.',
     then: 'Link wygasa za godzinę i można go użyć tylko raz. Jeśli to nie ty, zignoruj ten e-mail, a nic się nie zmieni.',
     set: 'Ustaw nowe hasło',
   },
   passwordReset: {
-    subject: 'Hasło do twojego konta Tuff zostało zresetowane',
+    subject: 'Hasło do twojego konta CrewMind zostało zresetowane',
     reset:
-      'Hasło do twojego konta Tuff zostało właśnie zresetowane. Wszystkie urządzenia zostały wylogowane, a tokeny połączonych narzędzi unieważnione.',
-    set: 'Właśnie ustawiono hasło do twojego konta Tuff. Wszystkie urządzenia zostały wylogowane.',
+      'Hasło do twojego konta CrewMind zostało właśnie zresetowane. Wszystkie urządzenia zostały wylogowane, a tokeny połączonych narzędzi unieważnione.',
+    set: 'Właśnie ustawiono hasło do twojego konta CrewMind. Wszystkie urządzenia zostały wylogowane.',
     thenSupport: (support: string) => `Jeśli to nie ty, zresetuj hasło jeszcze raz i napisz na ${support}.`,
     thenOwner: 'Jeśli to nie ty, zresetuj hasło jeszcze raz i powiadom właściciela tego serwera.',
     again: 'Zresetuj hasło',
   },
   setupTest: {
-    subject: 'Testowy e-mail od Tuff',
-    line: 'Wysyłanie e-maili z twojego serwera Tuff działa. Ten e-mail wysłano z ekranu konfiguracji.',
-    open: 'Otwórz Tuff',
+    subject: 'Testowy e-mail od CrewMind',
+    line: 'Wysyłanie e-maili z twojego serwera CrewMind działa. Ten e-mail wysłano z ekranu konfiguracji.',
+    open: 'Otwórz CrewMind',
   },
   instanceTest: {
-    subject: 'Testowa wiadomość od Tuff',
-    line: 'Poczta z twojego serwera Tuff działa. Tę wiadomość wysłano na prośbę z Ustawień serwera.',
-    open: 'Otwórz Tuff',
+    subject: 'Testowa wiadomość od CrewMind',
+    line: 'Poczta z twojego serwera CrewMind działa. Tę wiadomość wysłano na prośbę z Ustawień serwera.',
+    open: 'Otwórz CrewMind',
   },
   handOver: {
-    open: 'Otwórz Tuff',
+    open: 'Otwórz CrewMind',
     yours: 'twojej przestrzeni roboczej',
     them: 'ta osoba',
-    gaveSubject: 'Przekazano twoją przestrzeń roboczą w Tuff',
+    gaveSubject: 'Przekazano twoją przestrzeń roboczą w CrewMind',
     gave: (who: string, where: string) =>
       `Właścicielem „${where}” jest teraz ${who}. Zostajesz członkiem każdego projektu, który był dla ciebie dostępny.`,
     gaveThen: 'Jeśli to nie ty, poproś nowego właściciela o jej zwrot i zmień hasło.',
-    tookSubject: 'Jesteś właścicielem przestrzeni roboczej w Tuff',
+    tookSubject: 'Jesteś właścicielem przestrzeni roboczej w CrewMind',
     took: (where: string) => `Jesteś teraz właścicielem „${where}” — razem z jej członkami i wszystkimi projektami.`,
   },
   workspaceDeleted: {
-    open: 'Otwórz Tuff',
-    subject: 'Usunięto przestrzeń roboczą w Tuff',
-    mineSubject: 'Przestrzeń robocza w Tuff usunięta przez ciebie',
+    open: 'Otwórz CrewMind',
+    subject: 'Usunięto przestrzeń roboczą w CrewMind',
+    mineSubject: 'Przestrzeń robocza w CrewMind usunięta przez ciebie',
     gone: (place: string, by: string | null) =>
       by
         ? `${by} usunął(-ęła) przestrzeń roboczą „${place}”. Jej projekty, zadania, czaty i pliki zostały usunięte razem z nią.`
@@ -232,10 +232,10 @@ export const SENT_PL: Sent = {
   signIn: {
     newSignIn: 'Nowe logowanie',
     unknownDevice: 'Nieznane urządzenie',
-    app: 'Aplikacja Tuff',
+    app: 'Aplikacja CrewMind',
     on: (browser: string, system: string) => `${browser} w systemie ${system}`,
-    subject: 'Nowe logowanie na twoje konto Tuff',
-    what: (where: string, when: string) => `Zalogowano się na twoje konto Tuff: ${where}, ${when}.`,
+    subject: 'Nowe logowanie na twoje konto CrewMind',
+    what: (where: string, when: string) => `Zalogowano się na twoje konto CrewMind: ${where}, ${when}.`,
     then: 'Jeśli to ty, nie musisz nic robić. Jeśli nie, wyloguj to urządzenie w sekcji Konto i zmień hasło.',
     review: 'Sprawdź urządzenia',
   },
@@ -243,25 +243,25 @@ export const SENT_PL: Sent = {
     madeLine: 'Utworzono prywatny link do twoich zadań i wydarzeń. To nie ty? Wyłącz go w sekcji Ustawienia › Kalendarz.',
     unreadLine: 'Żaden kalendarz nie odczytał go przez 90 dni, więc został wyłączony. Utwórz nowy link w sekcji Ustawienia › Kalendarz.',
     signedOutLine: 'Wylogowanie ze wszystkich urządzeń go wyłączyło. Utwórz nowy link w sekcji Ustawienia › Kalendarz.',
-    madeSubject: 'Utworzono link do kalendarza dla twojego konta Tuff',
+    madeSubject: 'Utworzono link do kalendarza dla twojego konta CrewMind',
     madeWhat:
-      'Właśnie utworzono prywatny link do kalendarza z twoimi zadaniami i wydarzeniami w Tuff. Każdy, kto ma ten link, widzi ich tytuły i daty.',
+      'Właśnie utworzono prywatny link do kalendarza z twoimi zadaniami i wydarzeniami w CrewMind. Każdy, kto ma ten link, widzi ich tytuły i daty.',
     madeThen: 'Jeśli to nie ty, wyłącz go w sekcji Ustawienia › Kalendarz i wyloguj się z innych urządzeń.',
-    stoppedSubject: 'Twój link do kalendarza Tuff został wyłączony',
+    stoppedSubject: 'Twój link do kalendarza CrewMind został wyłączony',
     stoppedUnread:
-      'Żaden kalendarz nie odczytał twojego linku do kalendarza Tuff przez 90 dni, więc został wyłączony. Twoja aplikacja kalendarza nie będzie już pobierać z niego nowych zadań i wydarzeń.',
+      'Żaden kalendarz nie odczytał twojego linku do kalendarza CrewMind przez 90 dni, więc został wyłączony. Twoja aplikacja kalendarza nie będzie już pobierać z niego nowych zadań i wydarzeń.',
     stoppedSignedOut:
-      'Wylogowanie ze wszystkich urządzeń wyłączyło też twój link do kalendarza Tuff. Twoja aplikacja kalendarza nie będzie już pobierać z niego nowych zadań i wydarzeń.',
+      'Wylogowanie ze wszystkich urządzeń wyłączyło też twój link do kalendarza CrewMind. Twoja aplikacja kalendarza nie będzie już pobierać z niego nowych zadań i wydarzeń.',
     stoppedThen: 'Aby znowu widzieć je w kalendarzu, utwórz nowy link w sekcji Ustawienia › Kalendarz i zasubskrybuj go.',
     open: 'Otwórz ustawienia kalendarza',
   },
   digest: {
     subject: (n: number) =>
       plural(n, 'pl', {
-        one: `W Tuff czeka na ciebie ${n} powiadomienie`,
-        few: `W Tuff czekają na ciebie ${n} powiadomienia`,
-        many: `W Tuff czeka na ciebie ${n} powiadomień`,
-        other: `W Tuff czeka na ciebie ${n} powiadomienia`,
+        one: `W CrewMind czeka na ciebie ${n} powiadomienie`,
+        few: `W CrewMind czekają na ciebie ${n} powiadomienia`,
+        many: `W CrewMind czeka na ciebie ${n} powiadomień`,
+        other: `W CrewMind czeka na ciebie ${n} powiadomienia`,
       }),
     subjectBranded: (n: number) =>
       plural(n, 'pl', {
@@ -277,11 +277,11 @@ export const SENT_PL: Sent = {
     daily: 'Jeden e-mail dziennie — o tym, co masz do przeczytania.',
   },
   invite: {
-    subject: 'Zaproszenie do przestrzeni roboczej w Tuff',
+    subject: 'Zaproszenie do przestrzeni roboczej w CrewMind',
     subjectBranded: 'Zaproszenie do przestrzeni roboczej',
     someone: 'Ktoś',
     theirs: 'swojej przestrzeni roboczej',
-    invited: (sender: string, ws: string) => `${sender} zaprasza cię do „${ws}” w Tuff.`,
+    invited: (sender: string, ws: string) => `${sender} zaprasza cię do „${ws}” w CrewMind.`,
     invitedBranded: (sender: string, ws: string) => `${sender} zaprasza cię do „${ws}”.`,
     project: (names: string[]) =>
       names.length === 1
@@ -289,7 +289,7 @@ export const SENT_PL: Sent = {
         : `Będziesz mieć dostęp do projektów: ${names.map((n) => `„${n}”`).join(', ')}.`,
     expires: (n: number) => `Zaproszenie wygasa za ${n} ${plural(n, 'pl', { one: 'dzień', few: 'dni', many: 'dni', other: 'dnia' })}.`,
     join: 'Przyjmij zaproszenie',
-    sentWith: 'Wysłano przez Tuff.',
+    sentWith: 'Wysłano przez CrewMind.',
   },
   feedback: {
     subject: 'Potwierdź prośbę',

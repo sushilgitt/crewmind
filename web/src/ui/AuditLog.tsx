@@ -214,7 +214,7 @@ function device(ua: string | null): string | null {
         : /Safari\//.test(ua)
           ? 'Safari'
           : /Tuff/i.test(ua)
-            ? 'Tuff'
+            ? 'CrewMind'
             : null
   return browser && system ? A.logOn(browser, system) : (browser ?? system)
 }

@@ -3,7 +3,7 @@ import type { Words } from '../../data/words.js'
 
 export const FIRST_PROJECT: Words<typeof en.FIRST_PROJECT> = {
   couldNotCreate: 'プロジェクトを作成できませんでした。もう一度お試しください。',
-  welcome: 'Tuffへようこそ',
+  welcome: 'CrewMindへようこそ',
   startYourFirst: '最初のプロジェクトを始めましょう',
   inOnePlace: 'タスク、チャット、ドキュメント、お知らせをひとつの場所に。',
   projectName: 'プロジェクト名',

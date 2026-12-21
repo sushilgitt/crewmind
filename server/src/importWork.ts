@@ -46,7 +46,7 @@ export const TURNS: Partial<Record<Source, Turn>> = {
     return planeTurn(job, key)
   },
   clickup: (job, key) => (CLICKUP_TOKEN.test(key) ? clickupTurn(job, key) : unread(job)),
-  /* A Tuff archive: the key is where the upload is kept — `workspace-move.md`. */
+  /* A CrewMind archive: the key is where the upload is kept — `workspace-move.md`. */
   tuff: tuffTurn,
 }
 
@@ -58,7 +58,7 @@ async function unread(job: Claimed): Promise<number> {
 export async function importWork(): Promise<number> {
   /* Copies of archives whose imports ended, off this machine's disk. */
   await sweepCopies().catch((e: unknown) => console.error('worker: sweeping archive copies failed', e))
-  /* A Tuff archive waiting to be read for what it adds, before the press. */
+  /* A CrewMind archive waiting to be read for what it adds, before the press. */
   await prepareWork().catch((e: unknown) => console.error('worker: preparing an archive failed', e))
   const [job] = await asWorker((tx) => tx<Claimed[]>`select * from linear_import_claim()`)
   if (!job) return 0

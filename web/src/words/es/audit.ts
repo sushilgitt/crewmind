@@ -43,7 +43,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   exported: (who: string) => `${who} exportó el espacio de trabajo`,
   exportDownloaded: (who: string) => `${who} descargó la exportación del espacio de trabajo`,
   imported: (who: string, from: string) =>
-    from ? `${who} importó una exportación de Tuff de ${from}` : `${who} importó una exportación de Tuff`,
+    from ? `${who} importó una exportación de CrewMind de ${from}` : `${who} importó una exportación de CrewMind`,
   connected: (who: string, what: string) => `${who} conectó ${what}`,
   disconnected: (who: string, what: string) => `${who} desconectó ${what}`,
   linkedAs: (who: string, client: string, agent: string) => `${who} conectó ${client} como ${agent}`,

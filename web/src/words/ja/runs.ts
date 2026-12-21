@@ -40,7 +40,7 @@ export const RUNS: Words<typeof en.RUNS> = {
   nowRunner: 'ランナーから到達できるようになりました',
   disconnected: '接続が解除されました',
   tooOld: 'CLIが古すぎて実行できません',
-  yourTuffServer: 'CLIに別のTuff接続があり、実行から除外できませんでした',
+  yourTuffServer: 'CLIに別のCrewMind接続があり、実行から除外できませんでした',
   unaskedTool: 'CLIが確認なしでツールを使ったため、実行を停止しました',
   otherMcp: 'CLIが別のMCPサーバーに接続したため、実行を停止しました',
   needsTrusted:

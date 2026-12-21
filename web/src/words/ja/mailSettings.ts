@@ -18,9 +18,9 @@ export const MAIL_SETTINGS: Words<typeof en.MAIL_SETTINGS> = {
   keyPlaceholder: 're_…',
   saved: '保存済み',
   sender: '送信元',
-  senderPlaceholder: 'Tuff <tuff@example.com>',
+  senderPlaceholder: 'CrewMind <tuff@example.com>',
   fromEnv: 'サーバーの環境変数で設定済み',
-  fromEnvHint: '変更するには、.envのSMTP_URLまたはRESEND_API_KEYを編集してTuffを再起動してください。',
+  fromEnvHint: '変更するには、.envのSMTP_URLまたはRESEND_API_KEYを編集してCrewMindを再起動してください。',
   via: (how: string, sender: string) => `${how}、送信元：${sender}`,
   couldntSave: '保存できませんでした。入力内容を確認して、もう一度お試しください。',
 }

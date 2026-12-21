@@ -15,7 +15,7 @@ export const WORKSPACE_SETTINGS: Words<typeof en.WORKSPACE_SETTINGS> = {
   symbol: 'Symbol',
   firstLetter: 'Pierwsza litera',
   colour: 'Kolor',
-  branded: 'Udostępnione dokumenty, strony opinii i e-maile pokazują tę nazwę i obraz zamiast Tuff.',
+  branded: 'Udostępnione dokumenty, strony opinii i e-maile pokazują tę nazwę i obraz zamiast CrewMind.',
   creatingProjects: 'Tworzenie projektów',
   creatingProjectsHint: 'Kto może tworzyć projekty. Właściciel może zawsze, a wybranym osobom możesz na to pozwolić w Osoby i agenci.',
   invitingPeople: 'Zapraszanie osób',

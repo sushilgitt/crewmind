@@ -3,10 +3,10 @@ import type { Words } from '../../data/words.js'
 import type { ReactNode } from 'react'
 
 export const SIGN_UP: Words<typeof en.SIGN_UP> = {
-  docTitle: 'はじめる — Tuff',
+  docTitle: 'はじめる — CrewMind',
   tooMany: '試行回数が多すぎます。数分待ってから、もう一度お試しください。',
   couldntCreate: 'アカウントを作成できませんでした。入力内容を確認して、もう一度お試しください。',
-  couldntReach: 'Tuffに接続できませんでした。接続を確認して、もう一度お試しください。',
+  couldntReach: 'CrewMindに接続できませんでした。接続を確認して、もう一度お試しください。',
   checkEmail: 'メールを確認してください。',
   differentEmail: '別のメールアドレスを使用',
   start: 'ワークスペースを始めましょう。',

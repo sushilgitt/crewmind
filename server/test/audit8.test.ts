@@ -95,7 +95,7 @@ test('an address that spells a dot, a slash, a backslash or a percent sign encod
 test('the built files: an encoded path is not found, and a file found carries the guard rails whatever its address starts with', async () => {
   const root = mkdtempSync(join(tmpdir(), 'tuff-statics-'))
   try {
-    writeFileSync(join(root, 'index.html'), '<!doctype html><title>Tuff</title>')
+    writeFileSync(join(root, 'index.html'), '<!doctype html><title>CrewMind</title>')
     mkdirSync(join(root, 'auth'))
     writeFileSync(join(root, 'auth', 'page.html'), '<!doctype html><title>Under auth</title>')
     const guarded = { 'content-security-policy': "default-src 'self'", 'x-frame-options': 'DENY' }
@@ -110,7 +110,7 @@ test('the built files: an encoded path is not found, and a file found carries th
     serveFiles(site, root, () => guarded)
     site.notFound((c) => {
       for (const [k, v] of Object.entries(guarded)) c.header(k, v)
-      return c.html('<!doctype html><title>Tuff</title>')
+      return c.html('<!doctype html><title>CrewMind</title>')
     })
 
     for (const path of [

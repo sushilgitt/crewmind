@@ -2,7 +2,7 @@ import type * as en from '../join.js'
 import type { Words } from '../../data/words.js'
 
 export const JOIN: Words<typeof en.JOIN> = {
-  docTitle: '参加 — Tuff',
+  docTitle: '参加 — CrewMind',
   docTitleIn: (workspace: string) => `参加 — ${workspace}`,
   couldntJoin: '参加できませんでした。もう一度お試しください。',
   enterAll: '名前、メールアドレス、パスワードを入力してください。',
@@ -22,7 +22,7 @@ export const JOIN: Words<typeof en.JOIN> = {
   joining: '参加中…',
   anotherAccount: '別のアカウントを使用',
   newOrNot:
-    'Tuffは初めてですか？パスワードを設定してください。アカウントをお持ちの場合は、そのメールアドレスとパスワードを使用してください。',
+    'CrewMindは初めてですか？パスワードを設定してください。アカウントをお持ちの場合は、そのメールアドレスとパスワードを使用してください。',
   yourName: '名前',
   email: 'メールアドレス',
   code: 'アプリのコード、またはバックアップコード',

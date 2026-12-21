@@ -44,7 +44,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   exported: (who: string) => `${josa(who, '이')} 워크스페이스를 내보냈어요`,
   exportDownloaded: (who: string) => `${josa(who, '이')} 워크스페이스 내보내기 파일을 다운로드했어요`,
   imported: (who: string, from: string) =>
-    from ? `${josa(who, '이')} ${from}의 Tuff 내보내기 파일을 가져왔어요` : `${josa(who, '이')} Tuff 내보내기 파일을 가져왔어요`,
+    from ? `${josa(who, '이')} ${from}의 CrewMind 내보내기 파일을 가져왔어요` : `${josa(who, '이')} CrewMind 내보내기 파일을 가져왔어요`,
   connected: (who: string, what: string) => `${josa(who, '이')} ${josa(what, '을')} 연결했어요`,
   disconnected: (who: string, what: string) => `${josa(who, '이')} ${what} 연결을 해제했어요`,
   linkedAs: (who: string, client: string, agent: string) => `${josa(who, '이')} ${josa(client, '을')} ${josa(agent, '으로')} 연결했어요`,

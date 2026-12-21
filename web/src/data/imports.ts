@@ -12,7 +12,7 @@ export const NAME: Record<Source, string> = {
   trello: 'Trello',
   notion: 'Notion',
   confluence: 'Confluence',
-  tuff: 'Tuff',
+  tuff: 'CrewMind',
 }
 
 /** Read in this browser from an export the person chose: no key, no worker. */

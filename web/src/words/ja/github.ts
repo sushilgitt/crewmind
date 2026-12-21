@@ -7,7 +7,7 @@ export const GITHUB: Words<typeof en.GITHUB> = {
   connect: 'GitHubを接続',
   linkYoursFirst: '自分のGitHubを接続',
   linkYoursFirstHint:
-    'まず自分のGitHubを接続すると、作成するインストールがあなたのものだとTuffが確認できます。そのあとワークスペースを接続してください。',
+    'まず自分のGitHubを接続すると、作成するインストールがあなたのものだとCrewMindが確認できます。そのあとワークスペースを接続してください。',
   connecting: '接続中…',
   disconnect: '接続を解除',
   connectedTo: (who: string) => `${who}に接続済み`,
@@ -87,7 +87,7 @@ export const GITHUB: Words<typeof en.GITHUB> = {
     checking: 'GitHubがまだコンフリクトを確認しています。少し待ってからもう一度お試しください。',
     behind: 'このブランチはベースより遅れています。先にGitHubで更新してください。',
     blocked: 'GitHubのブランチ保護により、まだマージできません。',
-    link_github: 'Tuffからマージするには、アカウント設定で自分のGitHubを接続してください。',
+    link_github: 'CrewMindからマージするには、アカウント設定で自分のGitHubを接続してください。',
     github_forbidden: 'あなたのGitHubアカウントでは、このリポジトリにマージできません。',
     not_this_repository: 'このpull requestはプロジェクトのリポジトリのものではありません。',
     moved: '新しいコミットがプッシュされました。マージする前にpull requestをもう一度確認してください。',

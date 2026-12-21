@@ -179,7 +179,7 @@ test('what a body says comes out of the page as words, never as markup', async (
   assert.equal(raw, '&lt;svg onload=x&gt;<h2>H</h2>')
 })
 
-test('a picture goes in as its address in Tuff, and into the page as its bytes', async () => {
+test('a picture goes in as its address in CrewMind, and into the page as its bytes', async () => {
   const { ctx, workspaceId, token } = await makeOwner()
   const project = await makeProject(ctx, workspaceId, 'Pictures')
   const me = as(token)

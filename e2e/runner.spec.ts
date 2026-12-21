@@ -286,7 +286,7 @@ test('the connect window offers a runner, and hands over the command with its to
 
   /* The token was shown once. New token is right there, by the command,
      and opens the header's dialog: the commands with the new one in them. */
-  await expect(open.locator('[data-runner-token-once]')).toContainText('Tuff shows a token only once')
+  await expect(open.locator('[data-runner-token-once]')).toContainText('CrewMind shows a token only once')
   await open.getByTestId('runner-new-token').click()
   const dialog = page.getByTestId('agent-new-token-dialog')
   await expect(dialog).toBeVisible()

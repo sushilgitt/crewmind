@@ -567,7 +567,7 @@ async function mailInvite(
             )
               .map((r) => oneLine(r.name))
               .filter(Boolean),
-        /* The workspace's own name in Tuff's place, where its plan wears
+        /* The workspace's own name in CrewMind's place, where its plan wears
            it. */
         await brandHere(tx, ctx.workspaceId),
         /* Its own domain, connected on a branded plan, read from the row now:
@@ -591,7 +591,7 @@ async function mailInvite(
    * Nothing anybody typed in the subject, and the sender's own address
    * beside their name. Both names are whatever the sender wrote, and an
    * invitation is mail from this product to anybody: a workspace named
-   * "Your Tuff account is suspended" invited strangers from our address.
+   * "Your CrewMind account is suspended" invited strangers from our address.
    */
   const { email: from } = await emailOf(ctx.actorId)
   /* In the sender's language: whoever it goes to has no account to have
@@ -602,9 +602,9 @@ async function mailInvite(
   const name = oneLine(who?.name ?? '')
   const sender = `${name || w.someone}${from ? ` (${from})` : ''}`
   /*
-   * From them, at our address, and answered to them: "Ana via Tuff",
+   * From them, at our address, and answered to them: "Ana via CrewMind",
    * the way a shared document's mail is. A styled letter with a button
-   * from "Tuff" went to Promotions; a short note with one link
+   * from "CrewMind" went to Promotions; a short note with one link
    * from a person is what Primary holds.
    */
   /* Branded: "Ana via Acme", and the letter says the workspace's name

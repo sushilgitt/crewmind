@@ -35,7 +35,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   notThem: 'Tidak cocok. Coba lagi.',
   version: 'Versi',
   running: (v: string) => `Versi ${v}`,
-  checkOn: 'Tuff memeriksa versi baru sekali sehari.',
+  checkOn: 'CrewMind memeriksa versi baru sekali sehari.',
   checkOff: 'Pemeriksaan versi baru dinonaktifkan.',
   unreleased: 'Build pengembangan. Tidak memeriksa versi baru.',
   isOut: (v: string) => `Versi ${v} sudah tersedia`,
@@ -75,7 +75,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   storageRemove: 'Tidak dapat menghapus file uji. Pastikan penyimpanan mengizinkan penghapusan.',
   socket: 'Pembaruan langsung',
   socketOk: 'Terhubung.',
-  socketDown: 'Tidak dapat terhubung. Jika ada proxy di depan Tuff, izinkan proxy itu meneruskan koneksi WebSocket.',
+  socketDown: 'Tidak dapat terhubung. Jika ada proxy di depan CrewMind, izinkan proxy itu meneruskan koneksi WebSocket.',
   address: 'Alamat server',
   addressOk: 'APP_URL cocok dengan alamat ini.',
   addressOther: (here: string) =>

@@ -8,7 +8,7 @@ export const GITHUB: Words<typeof en.GITHUB> = {
   connect: 'Połącz GitHub',
   linkYoursFirst: 'Połącz swój GitHub',
   linkYoursFirstHint:
-    'Najpierw swój GitHub, żeby Tuff wiedział, że instalacja, którą utworzysz, jest twoja. Potem połącz przestrzeń roboczą.',
+    'Najpierw swój GitHub, żeby CrewMind wiedział, że instalacja, którą utworzysz, jest twoja. Potem połącz przestrzeń roboczą.',
   connecting: 'Łączenie…',
   disconnect: 'Odłącz',
   connectedTo: (who: string) => `Połączono z ${who}`,
@@ -89,7 +89,7 @@ export const GITHUB: Words<typeof en.GITHUB> = {
     checking: 'GitHub wciąż sprawdza konflikty. Spróbuj ponownie za chwilę.',
     behind: 'Ta gałąź jest w tyle za bazową. Najpierw zaktualizuj ją na GitHubie.',
     blocked: 'Ochrona gałęzi na GitHubie jeszcze nie pozwala tego scalić.',
-    link_github: 'Połącz swój GitHub w ustawieniach konta, aby scalać z Tuff.',
+    link_github: 'Połącz swój GitHub w ustawieniach konta, aby scalać z CrewMind.',
     github_forbidden: 'Twoje konto GitHub nie może scalać do tego repozytorium.',
     not_this_repository: 'Ten pull request nie jest w repozytorium projektu.',
     moved: 'Wypchnięto nowe commity. Sprawdź pull request ponownie przed scaleniem.',

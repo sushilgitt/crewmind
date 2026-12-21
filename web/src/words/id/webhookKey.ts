@@ -18,11 +18,11 @@ export const WEBHOOK_KEY: Words<typeof en.WEBHOOK_KEY> = {
   routineUrl: 'URL routine',
   routineUrlHint: 'Dari pemicu API routine di claude.ai/code/routines.',
   routineRights:
-    'Saat Anda menghubungkan konektor MCP Tuff untuk routine ini, masuklah sebagai agen ini. Dengan begitu routine bekerja dengan hak dan proyek agen ini. Jika masuk sebagai Anda, routine memiliki semua hak Anda.',
+    'Saat Anda menghubungkan konektor MCP CrewMind untuk routine ini, masuklah sebagai agen ini. Dengan begitu routine bekerja dengan hak dan proyek agen ini. Jika masuk sebagai Anda, routine memiliki semua hak Anda.',
   routineToken: 'Token routine',
-  routineTokenHint: 'Dikirim sebagai Authorization. Maksimal 30 run per jam; Tuff tidak mengirim lebih dari itu.',
+  routineTokenHint: 'Dikirim sebagai Authorization. Maksimal 30 run per jam; CrewMind tidak mengirim lebih dari itu.',
   routineBadUrl: 'Gunakan URL routine: https://api.anthropic.com/v1/claude_code/routines/…/fire',
   routineLimit: 'Maksimal 30 run per jam.',
   routineMade:
-    'Salin token sekarang — token ini tidak akan ditampilkan lagi. Routine membaca dan menjawab lewat konektor MCP Tuff, atau dengan token ini.',
+    'Salin token sekarang — token ini tidak akan ditampilkan lagi. Routine membaca dan menjawab lewat konektor MCP CrewMind, atau dengan token ini.',
 }

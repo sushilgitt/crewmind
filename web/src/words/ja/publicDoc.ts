@@ -6,9 +6,9 @@ export const PUBLIC_DOC: Words<typeof en.PUBLIC_DOC> = {
   system: 'システム設定に合わせる',
   light: 'ライト',
   dark: 'ダーク',
-  notSharedTitle: '共有されていません — Tuff',
+  notSharedTitle: '共有されていません — CrewMind',
   notShared: 'このドキュメントは共有されていません。',
   notSharedBody: 'リンクがオフにされたか、ドキュメントが削除された可能性があります。',
   updated: (date: string) => `${date}に更新`,
-  madeWith: 'Tuffで作成',
+  madeWith: 'CrewMindで作成',
 }

@@ -1,6 +1,6 @@
 import type { Sent } from './en.js'
 
-/** What Tuff sends out, in Indonesian — the English's keys, `en.ts`. */
+/** What CrewMind sends out, in Indonesian — the English's keys, `en.ts`. */
 export const SENT_ID: Sent = {
   letter: {
     colon: ':',
@@ -8,21 +8,21 @@ export const SENT_ID: Sent = {
     fallback: 'Jika tombol tidak berfungsi, buka tautan ini:',
   },
   mailCode: {
-    subject: (code: string) => `${code} adalah kode Tuff Anda`,
+    subject: (code: string) => `${code} adalah kode CrewMind Anda`,
     code: (code: string) => `Kode Anda adalah ${code}. Kode ini berlaku selama sepuluh menit.`,
     whoTwofaOff:
-      'Seseorang yang masuk ke akun Tuff Anda meminta untuk menonaktifkan autentikasi dua faktor. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
+      'Seseorang yang masuk ke akun CrewMind Anda meminta untuk menonaktifkan autentikasi dua faktor. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
     whoTwofa:
-      'Seseorang yang masuk ke akun Tuff Anda meminta untuk mengaktifkan autentikasi dua faktor. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
+      'Seseorang yang masuk ke akun CrewMind Anda meminta untuk mengaktifkan autentikasi dua faktor. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
     whoWays:
-      'Seseorang yang masuk ke akun Tuff Anda meminta untuk menambahkan atau menghapus cara masuk. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
+      'Seseorang yang masuk ke akun CrewMind Anda meminta untuk menambahkan atau menghapus cara masuk. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
     whoMail:
-      'Seseorang yang masuk ke akun Tuff Anda meminta untuk mengubah cara server ini mengirim email. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
+      'Seseorang yang masuk ke akun CrewMind Anda meminta untuk mengubah cara server ini mengirim email. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
     whoLeave:
-      'Seseorang yang masuk ke akun Tuff Anda meminta untuk menghapus akun ini atau menyerahkan ruang kerja. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
+      'Seseorang yang masuk ke akun CrewMind Anda meminta untuk menghapus akun ini atau menyerahkan ruang kerja. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
     whoExport:
-      'Seseorang yang masuk ke akun Tuff Anda meminta untuk mengekspor seluruh ruang kerja milik Anda. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
-    open: 'Buka Tuff',
+      'Seseorang yang masuk ke akun CrewMind Anda meminta untuk mengekspor seluruh ruang kerja milik Anda. Jika ini bukan Anda, jangan bagikan kode ini, dan keluar dari perangkat lain melalui akun Anda.',
+    open: 'Buka CrewMind',
   },
   /* A whole workspace's archive is ready — `workspaceExport.ts`. */
   exportReady: {
@@ -33,112 +33,112 @@ export const SENT_ID: Sent = {
     open: 'Buka Pengaturan',
   },
   factorOn: {
-    subject: 'Autentikasi dua faktor aktif di akun Tuff Anda',
-    what: 'Masuk ke akun Tuff Anda kini meminta kode dari aplikasi autentikator.',
+    subject: 'Autentikasi dua faktor aktif di akun CrewMind Anda',
+    what: 'Masuk ke akun CrewMind Anda kini meminta kode dari aplikasi autentikator.',
     then: 'Jika ini bukan Anda, reset kata sandi dari halaman masuk dalam tujuh hari. Ini akan menonaktifkan autentikasi dua faktor dan mengeluarkan semua orang.',
-    open: 'Buka Tuff',
+    open: 'Buka CrewMind',
   },
   wayIn: {
-    addedSubject: (name: string) => `${name} kini dapat dipakai untuk masuk ke akun Tuff Anda`,
-    removedSubject: (name: string) => `${name} dihapus dari akun Tuff Anda`,
-    added: (who: string) => `${who} ditambahkan sebagai cara masuk ke akun Tuff Anda.`,
-    removed: (who: string) => `${who} tidak dapat lagi dipakai untuk masuk ke akun Tuff Anda.`,
+    addedSubject: (name: string) => `${name} kini dapat dipakai untuk masuk ke akun CrewMind Anda`,
+    removedSubject: (name: string) => `${name} dihapus dari akun CrewMind Anda`,
+    added: (who: string) => `${who} ditambahkan sebagai cara masuk ke akun CrewMind Anda.`,
+    removed: (who: string) => `${who} tidak dapat lagi dipakai untuk masuk ke akun CrewMind Anda.`,
     then: 'Jika ini bukan Anda, ubah kata sandi dan keluar dari perangkat lain melalui pengaturan akun Anda.',
-    open: 'Buka Tuff',
+    open: 'Buka CrewMind',
   },
   emailTaken: {
-    subject: 'Seseorang mencoba memakai email ini untuk akun Tuff lain',
-    what: 'Seseorang meminta untuk mengubah email sebuah akun Tuff ke alamat ini. Alamat ini sudah punya akun, jadi tidak ada yang berubah.',
+    subject: 'Seseorang mencoba memakai email ini untuk akun CrewMind lain',
+    what: 'Seseorang meminta untuk mengubah email sebuah akun CrewMind ke alamat ini. Alamat ini sudah punya akun, jadi tidak ada yang berubah.',
     then: 'Jika Anda memang ingin memakai alamat ini, masuklah dengan alamat ini. Jika ini bukan Anda, Anda tidak perlu melakukan apa pun.',
     signIn: 'Masuk',
   },
   emailConfirm: {
-    subject: 'Konfirmasi email baru Anda untuk Tuff',
-    what: 'Seseorang meminta untuk mengubah email sebuah akun Tuff ke alamat ini.',
+    subject: 'Konfirmasi email baru Anda untuk CrewMind',
+    what: 'Seseorang meminta untuk mengubah email sebuah akun CrewMind ke alamat ini.',
     then: 'Konfirmasi perubahan ini agar mulai sekarang Anda masuk dengan alamat ini. Tautan kedaluwarsa dalam 24 jam. Jika ini bukan Anda, abaikan email ini dan tidak ada yang akan berubah.',
     forward: 'Jangan teruskan email ini kepada siapa pun.',
     confirm: 'Konfirmasi email baru',
   },
   emailApprove: {
-    subject: 'Setujui email baru untuk akun Tuff Anda',
-    what: (to: string) => `Seseorang yang masuk ke akun Tuff Anda meminta untuk mengubah emailnya menjadi ${to}.`,
+    subject: 'Setujui email baru untuk akun CrewMind Anda',
+    what: (to: string) => `Seseorang yang masuk ke akun CrewMind Anda meminta untuk mengubah emailnya menjadi ${to}.`,
     then: 'Jika ini Anda, setujui perubahannya dan kami akan mengirim tautan ke alamat baru untuk menyelesaikannya. Jika bukan, abaikan email ini dan tidak ada yang akan berubah. Lalu buka Akun dan keluar dari perangkat yang bukan milik Anda.',
     approve: 'Setujui perubahan',
   },
   emailChanged: {
-    subject: 'Email Tuff Anda telah diubah',
-    what: (masked: string) => `Email akun Tuff Anda telah diubah menjadi ${masked}.`,
+    subject: 'Email CrewMind Anda telah diubah',
+    what: (masked: string) => `Email akun CrewMind Anda telah diubah menjadi ${masked}.`,
     thenSupport: (support: string) =>
       `Jika ini Anda, Anda tidak perlu melakukan apa pun. Jika bukan, kirim email ke ${support} dari alamat ini dan kami akan mengembalikannya.`,
     thenOwner: 'Jika ini Anda, Anda tidak perlu melakukan apa pun. Jika bukan, beri tahu pemilik server ini.',
     signIn: 'Masuk',
   },
   emailNowSignsIn: {
-    subject: 'Email ini kini dipakai untuk masuk ke akun Tuff',
-    what: (name: string) => `Alamat ini kini dipakai untuk masuk ke akun Tuff ${name}.`,
+    subject: 'Email ini kini dipakai untuk masuk ke akun CrewMind',
+    what: (name: string) => `Alamat ini kini dipakai untuk masuk ke akun CrewMind ${name}.`,
     thenSupport: (support: string) => `Jika ini bukan Anda, jangan gunakan akun itu, dan kirim email ke ${support} dari alamat ini.`,
     thenOwner: 'Jika ini bukan Anda, jangan gunakan akun itu, dan beri tahu pemilik server ini.',
     signIn: 'Masuk',
   },
   passwordChanged: {
-    subject: 'Kata sandi Tuff Anda telah diubah',
-    what: 'Kata sandi akun Tuff Anda baru saja diubah, dan perangkat Anda yang lain telah dikeluarkan.',
+    subject: 'Kata sandi CrewMind Anda telah diubah',
+    what: 'Kata sandi akun CrewMind Anda baru saja diubah, dan perangkat Anda yang lain telah dikeluarkan.',
     then: 'Jika ini bukan Anda, reset kata sandi sekarang dan periksa perangkat di Akun.',
     reset: 'Reset kata sandi',
   },
   alreadyHere: {
-    subject: 'Anda sudah punya akun Tuff',
-    what: 'Seseorang mencoba mendaftar ke Tuff dengan alamat email ini, tetapi alamat ini sudah punya akun.',
+    subject: 'Anda sudah punya akun CrewMind',
+    what: 'Seseorang mencoba mendaftar ke CrewMind dengan alamat email ini, tetapi alamat ini sudah punya akun.',
     how: (origin: string) => `Masuk dengan alamat ini. Jika Anda lupa kata sandi, setel kata sandi baru di ${origin}/forgot.`,
     then: 'Jika ini bukan Anda, tidak ada yang berubah dan Anda tidak perlu melakukan apa pun.',
     signIn: 'Masuk',
   },
   choosePassword: {
-    subject: 'Konfirmasi email Anda untuk Tuff',
-    what: 'Selamat datang di Tuff. Konfirmasi email Anda dan pilih kata sandi untuk menyelesaikan pendaftaran.',
-    then: 'Tautan kedaluwarsa dalam 24 jam. Jika Anda tidak mendaftar ke Tuff, abaikan email ini. Tidak ada yang terjadi sampai tautan digunakan.',
+    subject: 'Konfirmasi email Anda untuk CrewMind',
+    what: 'Selamat datang di CrewMind. Konfirmasi email Anda dan pilih kata sandi untuk menyelesaikan pendaftaran.',
+    then: 'Tautan kedaluwarsa dalam 24 jam. Jika Anda tidak mendaftar ke CrewMind, abaikan email ini. Tidak ada yang terjadi sampai tautan digunakan.',
     confirm: 'Pilih kata sandi',
   },
   resetLink: {
-    subject: 'Setel kata sandi baru untuk Tuff',
-    what: 'Seseorang meminta untuk menyetel kata sandi baru untuk akun Tuff Anda.',
+    subject: 'Setel kata sandi baru untuk CrewMind',
+    what: 'Seseorang meminta untuk menyetel kata sandi baru untuk akun CrewMind Anda.',
     then: 'Tautan kedaluwarsa dalam 1 jam dan hanya dapat digunakan sekali. Jika ini bukan Anda, abaikan email ini dan tidak ada yang akan berubah.',
     set: 'Setel kata sandi baru',
   },
   passwordReset: {
-    subject: 'Kata sandi Tuff Anda telah direset',
+    subject: 'Kata sandi CrewMind Anda telah direset',
     reset:
-      'Kata sandi akun Tuff Anda baru saja direset. Semua perangkat telah dikeluarkan, dan token untuk alat yang terhubung telah dicabut.',
-    set: 'Kata sandi baru saja disetel untuk akun Tuff Anda. Semua perangkat telah dikeluarkan.',
+      'Kata sandi akun CrewMind Anda baru saja direset. Semua perangkat telah dikeluarkan, dan token untuk alat yang terhubung telah dicabut.',
+    set: 'Kata sandi baru saja disetel untuk akun CrewMind Anda. Semua perangkat telah dikeluarkan.',
     thenSupport: (support: string) => `Jika ini bukan Anda, reset kata sandi lagi dan kirim email ke ${support}.`,
     thenOwner: 'Jika ini bukan Anda, reset kata sandi lagi dan beri tahu pemilik server ini.',
     again: 'Reset kata sandi',
   },
   setupTest: {
-    subject: 'Email uji coba dari Tuff',
-    line: 'Email dari server Tuff Anda berfungsi. Anda mengirimnya dari layar penyiapan.',
-    open: 'Buka Tuff',
+    subject: 'Email uji coba dari CrewMind',
+    line: 'Email dari server CrewMind Anda berfungsi. Anda mengirimnya dari layar penyiapan.',
+    open: 'Buka CrewMind',
   },
   instanceTest: {
-    subject: 'Email uji coba dari Tuff',
-    line: 'Email dari server Tuff Anda berfungsi. Anda meminta email ini di Pengaturan server.',
-    open: 'Buka Tuff',
+    subject: 'Email uji coba dari CrewMind',
+    line: 'Email dari server CrewMind Anda berfungsi. Anda meminta email ini di Pengaturan server.',
+    open: 'Buka CrewMind',
   },
   handOver: {
-    open: 'Buka Tuff',
+    open: 'Buka CrewMind',
     yours: 'ruang kerja Anda',
     them: 'orang tersebut',
-    gaveSubject: 'Anda menyerahkan ruang kerja di Tuff',
+    gaveSubject: 'Anda menyerahkan ruang kerja di CrewMind',
     gave: (who: string, where: string) =>
       `Anda menjadikan ${who} pemilik “${where}”. Sekarang Anda anggota, di setiap proyek yang dapat Anda buka.`,
     gaveThen: 'Jika ini bukan Anda, minta mereka mengembalikannya dan ubah kata sandi Anda.',
-    tookSubject: 'Anda kini pemilik sebuah ruang kerja di Tuff',
+    tookSubject: 'Anda kini pemilik sebuah ruang kerja di CrewMind',
     took: (where: string) => `Anda kini pemilik “${where}”, beserta anggota dan semua proyek di dalamnya.`,
   },
   workspaceDeleted: {
-    open: 'Buka Tuff',
-    subject: 'Sebuah ruang kerja dihapus di Tuff',
-    mineSubject: 'Anda menghapus ruang kerja di Tuff',
+    open: 'Buka CrewMind',
+    subject: 'Sebuah ruang kerja dihapus di CrewMind',
+    mineSubject: 'Anda menghapus ruang kerja di CrewMind',
     gone: (place: string, by: string | null) =>
       by
         ? `${by} menghapus ruang kerja “${place}”. Proyek, tugas, obrolan, dan file di dalamnya ikut terhapus.`
@@ -229,10 +229,10 @@ export const SENT_ID: Sent = {
   signIn: {
     newSignIn: 'Masuk baru',
     unknownDevice: 'Perangkat tidak dikenal',
-    app: 'Aplikasi Tuff',
+    app: 'Aplikasi CrewMind',
     on: (browser: string, system: string) => `${browser} di ${system}`,
-    subject: 'Ada yang baru masuk ke akun Tuff Anda',
-    what: (where: string, when: string) => `Ada yang masuk ke akun Tuff Anda di ${where}, ${when}.`,
+    subject: 'Ada yang baru masuk ke akun CrewMind Anda',
+    what: (where: string, when: string) => `Ada yang masuk ke akun CrewMind Anda di ${where}, ${when}.`,
     then: 'Jika itu Anda, tidak ada yang perlu dilakukan. Jika bukan, keluar dari perangkat itu di Akun dan ubah kata sandi Anda.',
     review: 'Tinjau perangkat',
   },
@@ -241,20 +241,20 @@ export const SENT_ID: Sent = {
     unreadLine:
       'Tidak ada kalender yang membacanya selama 90 hari, jadi tautan dinonaktifkan. Dapatkan tautan baru di Pengaturan › Kalender.',
     signedOutLine: 'Keluar dari semua perangkat menonaktifkannya. Dapatkan tautan baru di Pengaturan › Kalender.',
-    madeSubject: 'Tautan kalender dibuat untuk akun Tuff Anda',
+    madeSubject: 'Tautan kalender dibuat untuk akun CrewMind Anda',
     madeWhat:
-      'Tautan kalender pribadi ke tugas dan acara Tuff Anda baru saja dibuat. Siapa pun yang memiliki tautan ini dapat melihat judul dan tanggalnya.',
+      'Tautan kalender pribadi ke tugas dan acara CrewMind Anda baru saja dibuat. Siapa pun yang memiliki tautan ini dapat melihat judul dan tanggalnya.',
     madeThen: 'Jika ini bukan Anda, nonaktifkan di Pengaturan › Kalender dan keluar dari perangkat Anda yang lain.',
-    stoppedSubject: 'Tautan kalender Tuff Anda dinonaktifkan',
+    stoppedSubject: 'Tautan kalender CrewMind Anda dinonaktifkan',
     stoppedUnread:
-      'Tidak ada kalender yang membaca tautan kalender Tuff Anda selama 90 hari, jadi tautan dinonaktifkan. Aplikasi kalender Anda tidak akan menerima tugas dan acara baru darinya.',
+      'Tidak ada kalender yang membaca tautan kalender CrewMind Anda selama 90 hari, jadi tautan dinonaktifkan. Aplikasi kalender Anda tidak akan menerima tugas dan acara baru darinya.',
     stoppedSignedOut:
-      'Keluar dari semua perangkat juga menonaktifkan tautan kalender Tuff Anda. Aplikasi kalender Anda tidak akan menerima tugas dan acara baru darinya.',
+      'Keluar dari semua perangkat juga menonaktifkan tautan kalender CrewMind Anda. Aplikasi kalender Anda tidak akan menerima tugas dan acara baru darinya.',
     stoppedThen: 'Untuk melihatnya lagi di kalender Anda, dapatkan tautan baru di Pengaturan › Kalender, lalu berlangganan.',
     open: 'Buka pengaturan kalender',
   },
   digest: {
-    subject: (n: number) => `${n} hal menunggu Anda di Tuff`,
+    subject: (n: number) => `${n} hal menunggu Anda di CrewMind`,
     subjectBranded: (n: number) => `${n} hal menunggu Anda`,
     hi: (name: string) => `Halo ${name}, ini yang belum Anda baca.`,
     more: (n: number, where: string) => `Dan ${n} lainnya di ${where}.`,
@@ -263,11 +263,11 @@ export const SENT_ID: Sent = {
     daily: 'Satu email sehari, untuk yang belum Anda baca.',
   },
   invite: {
-    subject: 'Undangan untuk bergabung ke ruang kerja di Tuff',
+    subject: 'Undangan untuk bergabung ke ruang kerja di CrewMind',
     subjectBranded: 'Undangan untuk bergabung ke ruang kerja',
     someone: 'Seseorang',
     theirs: 'ruang kerjanya',
-    invited: (sender: string, ws: string) => `${sender} mengundang Anda untuk bergabung ke “${ws}” di Tuff.`,
+    invited: (sender: string, ws: string) => `${sender} mengundang Anda untuk bergabung ke “${ws}” di CrewMind.`,
     invitedBranded: (sender: string, ws: string) => `${sender} mengundang Anda untuk bergabung ke “${ws}”.`,
     project: (names: string[]) =>
       names.length === 1
@@ -275,7 +275,7 @@ export const SENT_ID: Sent = {
         : `Anda akan punya akses ke proyek berikut: ${names.map((n) => `“${n}”`).join(', ')}.`,
     expires: (n: number) => `Undangan ini kedaluwarsa dalam ${n} hari.`,
     join: 'Terima undangan',
-    sentWith: 'Dikirim dengan Tuff.',
+    sentWith: 'Dikirim dengan CrewMind.',
   },
   feedback: {
     subject: 'Konfirmasi permintaan Anda',

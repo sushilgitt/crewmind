@@ -4,7 +4,7 @@ import { andList, count } from './grammar.js'
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: 'Արտահանել աշխատանքային տարածքը',
-  hint: 'Ներբեռնեք ամեն ինչ մեկ .zip ֆայլով։ Tuff-ը կարող է այն ներմուծել այստեղ կամ ձեր սեփական սերվերում։',
+  hint: 'Ներբեռնեք ամեն ինչ մեկ .zip ֆայլով։ CrewMind-ը կարող է այն ներմուծել այստեղ կամ ձեր սեփական սերվերում։',
   exportEllipsis: 'Արտահանել…',
   title: 'Արտահանել աշխատանքային տարածքը',
   what: (projects: number, people: number) =>
@@ -25,8 +25,8 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Tuff-ի արտահանում',
-  where: 'Ընտրեք .zip ֆայլը, որը Tuff-ը ստեղծել է աշխատանքային տարածքն արտահանելիս։ Ոչինչ չի ներմուծվի, քանի դեռ չեք սեղմել «Ներմուծել»։',
+  title: 'CrewMind-ի արտահանում',
+  where: 'Ընտրեք .zip ֆայլը, որը CrewMind-ը ստեղծել է աշխատանքային տարածքն արտահանելիս։ Ոչինչ չի ներմուծվի, քանի դեռ չեք սեղմել «Ներմուծել»։',
   hint: 'Յուրաքանչյուր նախագիծ գալիս է իր առաջադրանքներով, փաստաթղթերով, ֆայլերով, միջոցառումներով, հայտարարություններով և զրույցով՝ նույն հասցեներով և համարներով։',
   choose: 'Ընտրել ֆայլ',
   uploading: 'Վերբեռնվում է…',

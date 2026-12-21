@@ -404,7 +404,7 @@ test('the workspace sees a waiting member’s name and face, and nothing they ke
   const planted = await squat(mallory, email)
   const r = await whoIs('google', `g-${stamp()}`, email, true, 'Bob', true)
   assert.ok(r && r !== 'conflict')
-  // Bob uses Tuff elsewhere: here now, a title of his own, his own zone.
+  // Bob uses CrewMind elsewhere: here now, a title of his own, his own zone.
   await asTableOwner()`update actor set seen_at = now(), name = 'Robert', title = 'CFO at Acme' where id = ${planted.actor}`
   await asTableOwner()`update app_user set timezone = 'Europe/Paris' where actor_id = ${planted.actor}`
 

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 /**
- * A Tuff archive's shape, version 1.
+ * A CrewMind archive's shape, version 1.
  * What the export writes and the import reads, in one place:
  * two copies of a format are two formats.
  *

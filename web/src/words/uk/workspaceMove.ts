@@ -6,7 +6,7 @@ const n = (k: number, one: string, few: string, many: string) => `${count(k)} ${
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: 'Експорт робочого простору',
-  hint: 'Завантажте все одним файлом .zip. Tuff може імпортувати його тут або на вашому власному сервері.',
+  hint: 'Завантажте все одним файлом .zip. CrewMind може імпортувати його тут або на вашому власному сервері.',
   exportEllipsis: 'Експортувати…',
   title: 'Експорт робочого простору',
   what: (projects: number, people: number) =>
@@ -26,9 +26,9 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Експорт Tuff',
+  title: 'Експорт CrewMind',
   where:
-    'Виберіть файл .zip, який Tuff створив під час експорту робочого простору. Нічого не імпортується, доки ви не натиснете «Імпортувати».',
+    'Виберіть файл .zip, який CrewMind створив під час експорту робочого простору. Нічого не імпортується, доки ви не натиснете «Імпортувати».',
   hint: 'Кожен проєкт переноситься із завданнями, документами, файлами, подіями, оголошеннями та чатом — з тими самими адресами й номерами.',
   choose: 'Вибрати файл',
   uploading: 'Завантаження…',

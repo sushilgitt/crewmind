@@ -17,7 +17,7 @@ export const APP: Words<typeof en.APP> = {
   checkEmail: 'メールを確認してください。',
   backToSignIn: 'ログインに戻る',
   oneMoreStep: 'あと1ステップです。',
-  signInToTuff: 'Tuffにログイン',
+  signInToTuff: 'CrewMindにログイン',
   email: 'メールアドレス',
   codeOrRecovery: 'アプリのコード、またはバックアップコード',
   forgot: 'パスワードをお忘れですか？',

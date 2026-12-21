@@ -18,25 +18,25 @@ export const ERRORS_HY: ErrorWords = {
   exact: {
     /* A whole workspace moved. */
     'An export is already being made.': 'Արտահանումն արդեն ընթացքում է։',
-    'Choose the .zip Tuff made.': 'Ընտրեք Tuff-ի ստեղծած .zip ֆայլը։',
-    'Couldn’t read that file. Choose the .zip Tuff made.': 'Չհաջողվեց կարդալ ֆայլը։ Ընտրեք Tuff-ի ստեղծած .zip ֆայլը։',
+    'Choose the .zip CrewMind made.': 'Ընտրեք CrewMind-ի ստեղծած .zip ֆայլը։',
+    'Couldn’t read that file. Choose the .zip CrewMind made.': 'Չհաջողվեց կարդալ ֆայլը։ Ընտրեք CrewMind-ի ստեղծած .zip ֆայլը։',
     'Only the owner can export the workspace.': 'Աշխատանքային տարածքը կարող է արտահանել միայն սեփականատերը։',
     'Part of the archive is missing.': 'Արխիվի մի մասը բացակայում է։',
     'That archive is too large to import here.': 'Այս արխիվը չափազանց մեծ է այստեղ ներմուծելու համար։',
-    'That isn’t a Tuff archive.': 'Սա Tuff-ի արխիվ չէ։',
+    'That isn’t a CrewMind archive.': 'Սա CrewMind-ի արխիվ չէ։',
     'The file is still being read. Try again in a moment.': 'Ֆայլը դեռ կարդացվում է։ Փորձեք մի փոքր ուշ։',
     'There’s nothing in that archive to import.': 'Այս արխիվում ներմուծելու բան չկա։',
     'These people were already invited.': 'Այս մարդիկ արդեն հրավիրված են։',
-    'This archive is from a newer version of Tuff. Update this server and try again.':
-      'Այս արխիվը Tuff-ի ավելի նոր տարբերակից է։ Թարմացրեք այս սերվերը և նորից փորձեք։',
+    'This archive is from a newer version of CrewMind. Update this server and try again.':
+      'Այս արխիվը CrewMind-ի ավելի նոր տարբերակից է։ Թարմացրեք այս սերվերը և նորից փորձեք։',
     'You can export three times a day. Try again tomorrow.': 'Կարող եք արտահանել օրական երեք անգամ։ Փորձեք վաղը։',
     /* Mark all as read. */
     'One to five hundred room ids': 'Նշեք 1-ից 500 չատի ID։',
-    'A schedule’s time is set by a person, in Tuff.': 'Ժամանակացույցի ժամը սահմանում է մարդը՝ Tuff-ում։',
+    'A schedule’s time is set by a person, in CrewMind.': 'Ժամանակացույցի ժամը սահմանում է մարդը՝ CrewMind-ում։',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Այստեղ գաղտնաբառեր չեն օգտագործվում։ Մուտք գործեք Ձեր էլ. փոստին ուղարկված կոդով։',
-    'Open Tuff at usetuff.com to change this.': 'Բացեք Tuff-ը usetuff.com-ում՝ սա փոխելու համար։',
+    'Open CrewMind at usetuff.com to change this.': 'Բացեք CrewMind-ը usetuff.com-ում՝ սա փոխելու համար։',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'Այս էջը գոյություն չունի։',
     'This page is paused. Try again later.': 'Այս էջը դադարեցված է։ Նորից փորձեք ավելի ուշ։',
@@ -158,8 +158,8 @@ export const ERRORS_HY: ErrorWords = {
     /* Account: the name, the password, the address, the second factor, the data. */
     'Enter your name.': 'Մուտքագրեք Ձեր անունը։',
     'Connected tools can’t change your password.': 'Միացված գործիքները չեն կարող փոխել Ձեր գաղտնաբառը։',
-    'You can only manage your calendar link from Tuff itself, signed in.':
-      'Օրացույցի հղումը կարող եք կառավարել միայն Tuff-ից՝ մուտք գործած։',
+    'You can only manage your calendar link from CrewMind itself, signed in.':
+      'Օրացույցի հղումը կարող եք կառավարել միայն CrewMind-ից՝ մուտք գործած։',
     'Fill in both passwords.': 'Լրացրեք երկու գաղտնաբառերը։',
     'Use at least 12 characters.': 'Օգտագործեք առնվազն 12 նիշ։',
     'Your account doesn’t have a password yet.': 'Ձեր հաշիվը դեռ գաղտնաբառ չունի։',
@@ -204,10 +204,10 @@ export const ERRORS_HY: ErrorWords = {
     'You are no longer in this workspace.': 'Դուք այլևս այս աշխատանքային տարածքում չեք։',
     'Connected tools can’t change how you sign in.': 'Միացված գործիքները չեն կարող փոխել, թե ինչպես եք մուտք գործում։',
     'This sign-in method isn’t set up.': 'Մուտքի այս եղանակը կարգավորված չէ։',
-    'Only the Tuff app can do this.': 'Միայն Tuff հավելվածը կարող է դա անել։',
+    'Only the CrewMind app can do this.': 'Միայն CrewMind հավելվածը կարող է դա անել։',
     'Start again.': 'Սկսեք նորից։',
     'This took too long. Try again.': 'Չափազանց երկար տևեց։ Նորից փորձեք։',
-    'That account already signs in to another Tuff account.': 'Այդ հաշիվն արդեն օգտագործվում է այլ Tuff հաշիվ մուտք գործելու համար։',
+    'That account already signs in to another CrewMind account.': 'Այդ հաշիվն արդեն օգտագործվում է այլ CrewMind հաշիվ մուտք գործելու համար։',
     'This is how you sign in. Set a password before removing it.': 'Սա մուտքի Ձեր եղանակն է։ Սահմանեք գաղտնաբառ՝ նախքան այն հեռացնելը։',
     'Enter a valid email address.': 'Մուտքագրեք վավեր էլ. հասցե։',
     'That’s already your email address.': 'Սա արդեն Ձեր էլ. հասցեն է։',
@@ -316,32 +316,32 @@ export const ERRORS_HY: ErrorWords = {
     'Slack isn’t set up on this server.': 'Slack-ը կարգավորված չէ այս սերվերում։',
     'That link has run out. Connect Slack again.': 'Այդ հղման ժամկետն անցել է։ Միացրեք Slack-ը նորից։',
     'Slack didn’t confirm it. Try again.': 'Slack-ը չհաստատեց դա։ Նորից փորձեք։',
-    'That Slack workspace is connected to another Tuff workspace.':
-      'Այդ Slack աշխատանքային տարածքը միացված է այլ Tuff աշխատանքային տարածքի։',
+    'That Slack workspace is connected to another CrewMind workspace.':
+      'Այդ Slack աշխատանքային տարածքը միացված է այլ CrewMind աշխատանքային տարածքի։',
     'Slack didn’t answer. Try again in a moment.': 'Slack-ը չպատասխանեց։ Նորից փորձեք մի պահից։',
     'Connect Slack in the workspace’s settings first.': 'Նախ միացրեք Slack-ը աշխատանքային տարածքի կարգավորումներում։',
-    'Slack stopped accepting Tuff. The owner connects it again in Settings.':
-      'Slack-ը դադարեց ընդունել Tuff-ը։ Սեփականատերը նորից միացնում է այն Կարգավորումներում։',
-    'Tuff can’t post in that channel. In a private channel, add the app first.':
-      'Tuff-ը չի կարող հրապարակել այդ ալիքում։ Փակ ալիքում նախ ավելացրեք հավելվածը։',
+    'Slack stopped accepting CrewMind. The owner connects it again in Settings.':
+      'Slack-ը դադարեց ընդունել CrewMind-ը։ Սեփականատերը նորից միացնում է այն Կարգավորումներում։',
+    'CrewMind can’t post in that channel. In a private channel, add the app first.':
+      'CrewMind-ը չի կարող հրապարակել այդ ալիքում։ Փակ ալիքում նախ ավելացրեք հավելվածը։',
     'GitHub isn’t set up on this server.': 'GitHub-ը կարգավորված չէ այս սերվերում։',
     'That link has run out. Connect GitHub again.': 'Այդ հղման ժամկետն անցել է։ Միացրեք GitHub-ը նորից։',
     'That installation isn’t one this workspace started.': 'Այդ տեղադրումը չի սկսվել այս աշխատանքային տարածքից։',
     'That GitHub account is connected to another workspace.': 'Այդ GitHub հաշիվը միացված է այլ աշխատանքային տարածքի։',
     'Connect GitHub in the workspace’s settings first.': 'Նախ միացրեք GitHub-ը աշխատանքային տարածքի կարգավորումներում։',
-    'The Tuff app can’t see that repository.': 'Tuff հավելվածը չի տեսնում այդ պահոցը։',
+    'The CrewMind app can’t see that repository.': 'CrewMind հավելվածը չի տեսնում այդ պահոցը։',
     'Type the repository’s full name to confirm: it’s public, and so will everything synced to it be.':
       'Հաստատելու համար մուտքագրեք պահոցի լրիվ անունը․ այն հրապարակային է, և այդպիսին կլինի նաև դրա հետ համաժամեցված ամեն ինչ։',
     'GitHub didn’t confirm it. Try again.': 'GitHub-ը չհաստատեց դա։ Նորից փորձեք։',
     'That GitHub account is linked to somebody else.': 'Այդ GitHub հաշիվը կապված է մեկ ուրիշի հետ։',
-    'Connect your own GitHub in Account settings first, so Tuff can see this installation is yours.':
-      'Նախ միացրեք Ձեր սեփական GitHub-ը հաշվի կարգավորումներում, որպեսզի Tuff-ը տեսնի, որ այս տեղադրումը Ձերն է։',
+    'Connect your own GitHub in Account settings first, so CrewMind can see this installation is yours.':
+      'Նախ միացրեք Ձեր սեփական GitHub-ը հաշվի կարգավորումներում, որպեսզի CrewMind-ը տեսնի, որ այս տեղադրումը Ձերն է։',
     'Connect your own GitHub with access to that repository to link it.':
       'Այդ պահոցը կապելու համար միացրեք Ձեր սեփական GitHub-ը՝ դրա մուտքով։',
     'Waiting for GitHub. Try again in a moment.': 'Սպասում ենք GitHub-ին։ Նորից փորձեք մի պահից։',
     /* `http/pullMerge.ts`: Approve & merge on a task's pull request. */
     'Only you can merge, signed in here.': 'Միայն Դուք կարող եք միաձուլել՝ այստեղ մուտք գործած։',
-    'Connect your GitHub to merge from Tuff.': 'Միացրեք Ձեր GitHub-ը՝ Tuff-ից միաձուլելու համար։',
+    'Connect your GitHub to merge from CrewMind.': 'Միացրեք Ձեր GitHub-ը՝ CrewMind-ից միաձուլելու համար։',
     'Say merge: true, a method (squash, merge or rebase) and the head commit.':
       'Նշեք merge: true, եղանակը (squash, merge կամ rebase) և head commit-ը։',
     'This can’t be merged now.': 'Սա հիմա հնարավոր չէ միաձուլել։',
@@ -374,7 +374,7 @@ export const ERRORS_HY: ErrorWords = {
       'Ընտրեք GitLab կամ Gitea և նշեք պահոցի հասցեն ու մուտքի թոքենը։',
     'That isn’t a repository address. Use one like https://gitlab.com/group/project.':
       'Սա պահոցի հասցե չէ։ Օգտագործեք այսպիսի հասցե՝ https://gitlab.com/group/project',
-    'Tuff can’t reach addresses on a private network from here.': 'Tuff-ն այստեղից չի կարող հասնել մասնավոր ցանցի հասցեներին։',
+    'CrewMind can’t reach addresses on a private network from here.': 'CrewMind-ն այստեղից չի կարող հասնել մասնավոր ցանցի հասցեներին։',
     'Use an https address.': 'Օգտագործեք https հասցե։',
     'Couldn’t reach that server. Check the address and try again.': 'Չհաջողվեց կապվել այդ սերվերի հետ։ Ստուգեք հասցեն և նորից փորձեք։',
     'That token wasn’t accepted.': 'Այդ թոքենը չընդունվեց։',
@@ -600,21 +600,21 @@ export const ERRORS_HY: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Այս սերվերը կարգավորված է այլ էլ. հասցեի համար։ Օգտագործեք OWNER_EMAIL-ում նշվածը։',
     'That’s the development account. Use your own email.': 'Սա մշակման հաշիվն է։ Օգտագործեք Ձեր սեփական էլ. հասցեն։',
-    'Write the sender as tuff@example.com or Tuff <tuff@example.com>.':
-      'Գրեք ուղարկողին որպես tuff@example.com կամ Tuff <tuff@example.com>։',
+    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
+      'Գրեք ուղարկողին որպես tuff@example.com կամ CrewMind <tuff@example.com>։',
     'That isn’t a Resend API key.': 'Սա Resend-ի API բանալի չէ։',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'Գրեք սերվերը որպես smtp.example.com՝ առանց smtp://-ի կամ պորտի։',
     'Use port 465, 587, 25 or 2525.': 'Օգտագործեք 465, 587, 25 կամ 2525 պորտը։',
-    'Without TLS, Tuff only sends through a server on this machine or its own network, with no user or password.':
-      'Առանց TLS-ի Tuff-ն ուղարկում է միայն այս մեքենայի կամ դրա սեփական ցանցի սերվերի միջոցով՝ առանց օգտատիրոջ կամ գաղտնաբառի։',
+    'Without TLS, CrewMind only sends through a server on this machine or its own network, with no user or password.':
+      'Առանց TLS-ի CrewMind-ն ուղարկում է միայն այս մեքենայի կամ դրա սեփական ցանցի սերվերի միջոցով՝ առանց օգտատիրոջ կամ գաղտնաբառի։',
     'Mail is set by the server’s environment. Change SMTP_URL or RESEND_API_KEY there.':
       'Փոստը սահմանվում է սերվերի միջավայրով։ Փոխեք SMTP_URL-ը կամ RESEND_API_KEY-ն այնտեղ։',
     'Enter the password. It’s asked again when the server or the user changes.':
       'Մուտքագրեք գաղտնաբառը։ Այն նորից կպահանջվի, երբ փոխվի սերվերը կամ օգտատերը։',
     'Enter the API key.': 'Մուտքագրեք API բանալին։',
     'Couldn’t find that server. Check its name.': 'Չհաջողվեց գտնել այդ սերվերը։ Ստուգեք դրա անունը։',
-    'That server is on a private network. Tuff sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
-      'Այդ սերվերը փակ ցանցում է։ Tuff-ն ուղարկում է միայն հրապարակային փոստային սերվերներին, եթե սերվերում սահմանված չէ SMTP_ALLOW_PRIVATE=1։',
+    'That server is on a private network. CrewMind sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
+      'Այդ սերվերը փակ ցանցում է։ CrewMind-ն ուղարկում է միայն հրապարակային փոստային սերվերներին, եթե սերվերում սահմանված չէ SMTP_ALLOW_PRIVATE=1։',
     'Not allowed.': 'Թույլատրված չէ։',
     /* Read only, and a project's AI budget. */
     'Only whoever connected this agent can give it full access.': 'Միայն նա, ով միացրել է այս գործակալին, կարող է նրան լիարժեք մուտք տալ։',

@@ -106,7 +106,7 @@ for (const t of OTHERS) {
 /* Brand and technical names that a language may keep in Latin letters,
    as the web's own words do. */
 const LATIN = new Set([
-  'Tuff',
+  'CrewMind',
   'Google',
   'Apple',
   'GitHub',

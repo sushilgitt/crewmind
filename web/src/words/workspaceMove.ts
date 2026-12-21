@@ -6,7 +6,7 @@ const andList = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${par
 /** Exporting the whole workspace, Settings › Export — `ui/WorkspaceExport.tsx`. */
 export const WORKSPACE_EXPORT = say('workspaceMove', 'WORKSPACE_EXPORT', {
   line: 'Export workspace',
-  hint: 'Download everything as one .zip file. Tuff can import it here or on your own server.',
+  hint: 'Download everything as one .zip file. CrewMind can import it here or on your own server.',
   exportEllipsis: 'Export…',
   title: 'Export workspace',
   what: (projects: number, people: number) =>
@@ -25,10 +25,10 @@ export const WORKSPACE_EXPORT = say('workspaceMove', 'WORKSPACE_EXPORT', {
   couldNotDownload: 'Couldn’t download the file. Try again.',
 })
 
-/** Importing another Tuff's export, Settings › Import › Tuff — `ui/import/Tuff.tsx`. */
+/** Importing another CrewMind's export, Settings › Import › CrewMind — `ui/import/Tuff.tsx`. */
 export const IMPORT_TUFF = say('workspaceMove', 'IMPORT_TUFF', {
-  title: 'Tuff export',
-  where: 'Choose the .zip file Tuff made when the workspace was exported. Nothing is imported until you press Import.',
+  title: 'CrewMind export',
+  where: 'Choose the .zip file CrewMind made when the workspace was exported. Nothing is imported until you press Import.',
   hint: 'Each project comes with its tasks, documents, files, events, announcements and chat, at the same addresses and numbers.',
   choose: 'Choose file',
   uploading: 'Uploading…',

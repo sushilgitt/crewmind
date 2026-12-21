@@ -9,7 +9,7 @@ export const FORGE: Words<typeof en.FORGE> = {
   tokenHintGitlab: '具有 Maintainer 角色和 api 範圍的專案存取權杖。',
   tokenHintGitea: '具有存放庫管理員權限和 write:repository 範圍的權杖。',
   connectHint:
-    'Tuff 會在存放庫新增一個 Webhook，並保存權杖以便日後移除。提及任務（如 RED-12）的合併請求和分支會顯示在該任務上，並推動它前進。',
+    'CrewMind 會在存放庫新增一個 Webhook，並保存權杖以便日後移除。提及任務（如 RED-12）的合併請求和分支會顯示在該任務上，並推動它前進。',
   connect: '連結',
   connecting: '正在連結…',
   linkedBy: (who: string) => `由 ${who} 連結。來自存放庫的變更會以對方的身分進行。`,

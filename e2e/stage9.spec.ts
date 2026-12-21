@@ -3918,7 +3918,7 @@ test('a person downloads their data, and deleting the account says what would go
   // This account runs the product and owns workspaces with people in them:
   // either is said, and nothing offers to delete.
   await page.getByTestId('data-delete').click()
-  await expect(page.getByTestId('data-delete-ask')).toContainText(/First give someone else|You run Tuff/, { timeout: 15_000 })
+  await expect(page.getByTestId('data-delete-ask')).toContainText(/First give someone else|You run CrewMind/, { timeout: 15_000 })
   await expect(page.getByTestId('data-delete-yes')).toHaveCount(0)
 })
 
@@ -13855,7 +13855,7 @@ test('an import from Jira asks for its site, email and token, and refuses a site
 /*
  * Files dropped on a task — `docs/specs/drop-files.md`: anywhere on the
  * screen lights it and goes in at the end of the description; on the words
- * it goes between the blocks where it was let go; a miss stays in Tuff.
+ * it goes between the blocks where it was let go; a miss stays in CrewMind.
  */
 test('a picture dropped anywhere on a task goes into its description, and a miss stays in the product', async ({ page }) => {
   await login(page)
@@ -13990,7 +13990,7 @@ test('back from connecting, the account says how it went and the address forgets
   await login(page)
   const ws = new URL(page.url()).pathname.split('/')[1]
   await page.goto(`/${ws}/account?ways=taken`)
-  await expect(page.getByTestId('ways-said')).toHaveText('That account already signs in to another Tuff account.')
+  await expect(page.getByTestId('ways-said')).toHaveText('That account already signs in to another CrewMind account.')
   /* The old address settles on the section the way back belongs to. */
   await expect(page).toHaveURL(new RegExp(`/${ws}/settings/security$`))
 })
@@ -14071,7 +14071,7 @@ test('an agent is connected from the plus in Members, opened beside the list, of
   const token = (await shown.getByTestId('agent-token').innerText()).trim()
   await expect(shown.getByTestId('agent-mcp-setup')).toContainText(`claude mcp add --transport http tuff-agent`)
   await expect(shown.getByTestId('agent-mcp-setup')).toContainText(token)
-  // And Tuff's plugin, the other way in for Claude Code, with its token and the steps' own switch.
+  // And CrewMind's plugin, the other way in for Claude Code, with its token and the steps' own switch.
   await expect(shown.getByTestId('agent-plugin-setup')).toContainText('claude plugin install tuff@tuff')
   await expect(shown.getByTestId('agent-plugin-setup')).toContainText(token)
   // Its token in a file only its person reads, not in every program's environment.
@@ -14080,7 +14080,7 @@ test('an agent is connected from the plus in Members, opened beside the list, of
   )
   await expect(shown.getByTestId('agent-plugin-setup')).not.toContainText('export TUFF_AGENT_TOKEN')
   await expect(shown.getByTestId('agent-steps-on')).toContainText('"send_steps": true')
-  // A second way in to the same Tuff is a second identity the model may pick: said beside the plugin.
+  // A second way in to the same CrewMind is a second identity the model may pick: said beside the plugin.
   await expect(shown.getByTestId('agent-plugin-alone')).toContainText('remove that connection first')
   await shown.locator('[data-agent-client="cursor"]').click()
   await expect(shown.getByTestId('agent-mcp-setup')).toContainText('"mcpServers"')

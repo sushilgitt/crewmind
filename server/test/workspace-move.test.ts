@@ -439,7 +439,7 @@ test('only the owner of the workspace it goes into may bring an archive', async 
   assert.equal((await upload(key, bytes)).status, 403)
 })
 
-test('what is not a Tuff archive is refused, and one from a newer Tuff by name', async () => {
+test('what is not a CrewMind archive is refused, and one from a newer CrewMind by name', async () => {
   const junk = await upload(b.token, new TextEncoder().encode('not a zip at all, just words'))
   assert.equal(junk.status, 400)
   const newer = join(dir, 'newer.zip')
@@ -451,7 +451,7 @@ test('what is not a Tuff archive is refused, and one from a newer Tuff by name',
   assert.match(((await r.json()) as { error: { message: string } }).error.message, /newer version/)
 })
 
-test('the worker’s doors take nothing but a running Tuff import’s token', async () => {
+test('the worker’s doors take nothing but a running CrewMind import’s token', async () => {
   for (const path of ['/import/tuff/tasks', '/import/tuff/project', '/import/tuff/messages', '/import/tuff/docs']) {
     assert.equal((await as(b.token, path, { method: 'POST', body: '{}' })).status, 403, path)
     const stray = await issueAccessToken({ sub: b.ctx.actorId, workspace_id: b.workspaceId, via: 'import', imp: uuidv7() })

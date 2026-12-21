@@ -3,14 +3,14 @@ import type { Words } from '../../data/words.js'
 import type { ReactNode } from 'react'
 
 export const CONNECT: Words<typeof en.CONNECT> = {
-  docTitle: 'エージェントを接続 — Tuff',
+  docTitle: 'エージェントを接続 — CrewMind',
   badLink: 'この接続リンクは無効です。エージェントからもう一度始めてください。',
   didntWork: 'うまくいきませんでした。もう一度お試しください。',
   connectAnAgent: 'エージェントを接続',
-  signInFirst: '先にTuffにログインしてください。そのあとここに戻って許可できます。',
+  signInFirst: '先にCrewMindにログインしてください。そのあとここに戻って許可できます。',
   signIn: 'ログイン',
   connectNamed: (agent: string) => `${agent}を接続`,
-  wants: (agent: ReactNode) => <>{agent}があなたとしてTuffで作業しようとしています。</>,
+  wants: (agent: ReactNode) => <>{agent}があなたとしてCrewMindで作業しようとしています。</>,
   goesTo: (host: ReactNode) => <>許可すると{host}に移動します。知らないアドレスならキャンセルしてください。</>,
   workspace: 'ワークスペース',
   canChange: 'あなたと同じように、プロジェクト、タスク、ドキュメント、チャットを読んだり変更したりできます。',
@@ -20,7 +20,7 @@ export const CONNECT: Words<typeof en.CONNECT> = {
   you: (name: string) => `${name}（あなた）`,
   wantsAs: (client: ReactNode, agent: ReactNode) => (
     <>
-      {client}が{agent}としてTuffで作業しようとしています。
+      {client}が{agent}としてCrewMindで作業しようとしています。
     </>
   ),
   agentCanChange: (agent: string) => `${agent}のプロジェクトでのみ、${agent}の権限で作業します。`,

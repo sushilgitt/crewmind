@@ -9,7 +9,7 @@ export const FORGE: Words<typeof en.FORGE> = {
   tokenHintGitlab: 'Um token de acesso de projeto com o papel Maintainer e o escopo api.',
   tokenHintGitea: 'Um token com direitos de administrador no repositório e o escopo write:repository.',
   connectHint:
-    'O Tuff adiciona um webhook ao repositório e guarda o token para removê-lo depois. Merge requests e branches que citam uma tarefa, como RED-12, aparecem nela e a fazem avançar.',
+    'O CrewMind adiciona um webhook ao repositório e guarda o token para removê-lo depois. Merge requests e branches que citam uma tarefa, como RED-12, aparecem nela e a fazem avançar.',
   connect: 'Conectar',
   connecting: 'Conectando…',
   linkedBy: (who: string) => `Conectado por ${who}. As alterações vindas do repositório são feitas em nome dessa pessoa.`,

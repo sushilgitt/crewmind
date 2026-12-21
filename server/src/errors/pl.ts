@@ -26,25 +26,25 @@ export const ERRORS_PL: ErrorWords = {
   exact: {
     /* A whole workspace moved. */
     'An export is already being made.': 'Eksport jest już w toku.',
-    'Choose the .zip Tuff made.': 'Wybierz plik .zip utworzony przez Tuff.',
-    'Couldn’t read that file. Choose the .zip Tuff made.': 'Nie udało się odczytać tego pliku. Wybierz plik .zip utworzony przez Tuff.',
+    'Choose the .zip CrewMind made.': 'Wybierz plik .zip utworzony przez CrewMind.',
+    'Couldn’t read that file. Choose the .zip CrewMind made.': 'Nie udało się odczytać tego pliku. Wybierz plik .zip utworzony przez CrewMind.',
     'Only the owner can export the workspace.': 'Tylko właściciel może wyeksportować przestrzeń roboczą.',
     'Part of the archive is missing.': 'Brakuje części archiwum.',
     'That archive is too large to import here.': 'To archiwum jest za duże, aby je tu zaimportować.',
-    'That isn’t a Tuff archive.': 'To nie jest archiwum Tuff.',
+    'That isn’t a CrewMind archive.': 'To nie jest archiwum CrewMind.',
     'The file is still being read. Try again in a moment.': 'Plik jest jeszcze odczytywany. Spróbuj ponownie za chwilę.',
     'There’s nothing in that archive to import.': 'W tym archiwum nie ma nic do zaimportowania.',
     'These people were already invited.': 'Te osoby zostały już zaproszone.',
-    'This archive is from a newer version of Tuff. Update this server and try again.':
-      'To archiwum pochodzi z nowszej wersji Tuff. Zaktualizuj ten serwer i spróbuj ponownie.',
+    'This archive is from a newer version of CrewMind. Update this server and try again.':
+      'To archiwum pochodzi z nowszej wersji CrewMind. Zaktualizuj ten serwer i spróbuj ponownie.',
     'You can export three times a day. Try again tomorrow.': 'Eksportować można trzy razy dziennie. Spróbuj ponownie jutro.',
     /* Mark all as read. */
     'One to five hundred room ids': 'Podaj od 1 do 500 identyfikatorów czatów.',
-    'A schedule’s time is set by a person, in Tuff.': 'Godzinę harmonogramu ustawia człowiek w Tuff.',
+    'A schedule’s time is set by a person, in CrewMind.': 'Godzinę harmonogramu ustawia człowiek w CrewMind.',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Hasła nie są tu używane. Zaloguj się kodem wysłanym na twój adres e-mail.',
-    'Open Tuff at usetuff.com to change this.': 'Aby to zmienić, otwórz Tuff na usetuff.com.',
+    'Open CrewMind at usetuff.com to change this.': 'Aby to zmienić, otwórz CrewMind na usetuff.com.',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'Ta strona nie istnieje.',
     'This page is paused. Try again later.': 'Ta strona jest wstrzymana. Spróbuj ponownie później.',
@@ -165,8 +165,8 @@ export const ERRORS_PL: ErrorWords = {
     /* Account: the name, the password, the address, the second factor, the data. */
     'Enter your name.': 'Wpisz imię.',
     'Connected tools can’t change your password.': 'Podłączone narzędzia nie mogą zmieniać twojego hasła.',
-    'You can only manage your calendar link from Tuff itself, signed in.':
-      'Linkiem do kalendarza możesz zarządzać tylko w samym Tuff, po zalogowaniu.',
+    'You can only manage your calendar link from CrewMind itself, signed in.':
+      'Linkiem do kalendarza możesz zarządzać tylko w samym CrewMind, po zalogowaniu.',
     'Fill in both passwords.': 'Wpisz oba hasła.',
     'Use at least 12 characters.': 'Użyj co najmniej 12 znaków.',
     'Your account doesn’t have a password yet.': 'Twoje konto nie ma jeszcze hasła.',
@@ -211,10 +211,10 @@ export const ERRORS_PL: ErrorWords = {
     'You are no longer in this workspace.': 'Nie należysz już do tej przestrzeni roboczej.',
     'Connected tools can’t change how you sign in.': 'Podłączone narzędzia nie mogą zmieniać sposobu logowania.',
     'This sign-in method isn’t set up.': 'Ten sposób logowania nie jest skonfigurowany.',
-    'Only the Tuff app can do this.': 'Może to zrobić tylko aplikacja Tuff.',
+    'Only the CrewMind app can do this.': 'Może to zrobić tylko aplikacja CrewMind.',
     'Start again.': 'Zacznij od nowa.',
     'This took too long. Try again.': 'Trwało to zbyt długo. Spróbuj ponownie.',
-    'That account already signs in to another Tuff account.': 'Tego konta używa się już do logowania na inne konto Tuff.',
+    'That account already signs in to another CrewMind account.': 'Tego konta używa się już do logowania na inne konto CrewMind.',
     'This is how you sign in. Set a password before removing it.': 'Tak się logujesz. Zanim usuniesz ten sposób, ustaw hasło.',
     'Enter a valid email address.': 'Wpisz prawidłowy adres e-mail.',
     'That’s already your email address.': 'To już jest twój adres e-mail.',
@@ -323,32 +323,32 @@ export const ERRORS_PL: ErrorWords = {
     'Slack isn’t set up on this server.': 'Slack nie jest skonfigurowany na tym serwerze.',
     'That link has run out. Connect Slack again.': 'Ten link wygasł. Podłącz Slack ponownie.',
     'Slack didn’t confirm it. Try again.': 'Slack nie potwierdził połączenia. Spróbuj ponownie.',
-    'That Slack workspace is connected to another Tuff workspace.':
-      'Ta przestrzeń robocza Slack jest połączona z inną przestrzenią roboczą Tuff.',
+    'That Slack workspace is connected to another CrewMind workspace.':
+      'Ta przestrzeń robocza Slack jest połączona z inną przestrzenią roboczą CrewMind.',
     'Slack didn’t answer. Try again in a moment.': 'Slack nie odpowiada. Spróbuj ponownie za chwilę.',
     'Connect Slack in the workspace’s settings first.': 'Najpierw podłącz Slack w ustawieniach przestrzeni roboczej.',
-    'Slack stopped accepting Tuff. The owner connects it again in Settings.':
-      'Slack przestał akceptować Tuff. Właściciel musi go ponownie podłączyć w ustawieniach.',
-    'Tuff can’t post in that channel. In a private channel, add the app first.':
-      'Tuff nie może publikować na tym kanale. Na kanale prywatnym najpierw dodaj aplikację.',
+    'Slack stopped accepting CrewMind. The owner connects it again in Settings.':
+      'Slack przestał akceptować CrewMind. Właściciel musi go ponownie podłączyć w ustawieniach.',
+    'CrewMind can’t post in that channel. In a private channel, add the app first.':
+      'CrewMind nie może publikować na tym kanale. Na kanale prywatnym najpierw dodaj aplikację.',
     'GitHub isn’t set up on this server.': 'GitHub nie jest skonfigurowany na tym serwerze.',
     'That link has run out. Connect GitHub again.': 'Ten link wygasł. Podłącz GitHub ponownie.',
     'That installation isn’t one this workspace started.': 'Ta instalacja nie została rozpoczęta w tej przestrzeni roboczej.',
     'That GitHub account is connected to another workspace.': 'To konto GitHub jest połączone z inną przestrzenią roboczą.',
     'Connect GitHub in the workspace’s settings first.': 'Najpierw podłącz GitHub w ustawieniach przestrzeni roboczej.',
-    'The Tuff app can’t see that repository.': 'Aplikacja Tuff nie ma dostępu do tego repozytorium.',
+    'The CrewMind app can’t see that repository.': 'Aplikacja CrewMind nie ma dostępu do tego repozytorium.',
     'Type the repository’s full name to confirm: it’s public, and so will everything synced to it be.':
       'Aby potwierdzić, wpisz pełną nazwę repozytorium: jest publiczne, więc wszystko, co się z nim synchronizuje, też będzie publiczne.',
     'GitHub didn’t confirm it. Try again.': 'GitHub nie potwierdził połączenia. Spróbuj ponownie.',
     'That GitHub account is linked to somebody else.': 'To konto GitHub jest powiązane z inną osobą.',
-    'Connect your own GitHub in Account settings first, so Tuff can see this installation is yours.':
-      'Najpierw podłącz własne konto GitHub w ustawieniach konta, aby Tuff widział, że ta instalacja jest twoja.',
+    'Connect your own GitHub in Account settings first, so CrewMind can see this installation is yours.':
+      'Najpierw podłącz własne konto GitHub w ustawieniach konta, aby CrewMind widział, że ta instalacja jest twoja.',
     'Connect your own GitHub with access to that repository to link it.':
       'Aby powiązać to repozytorium, podłącz własne konto GitHub z dostępem do niego.',
     'Waiting for GitHub. Try again in a moment.': 'Czekamy na GitHub. Spróbuj ponownie za chwilę.',
     /* `http/pullMerge.ts`: Approve & merge on a task's pull request. */
     'Only you can merge, signed in here.': 'Scalić możesz tylko ty, po zalogowaniu tutaj.',
-    'Connect your GitHub to merge from Tuff.': 'Aby scalać z poziomu Tuff, podłącz swoje konto GitHub.',
+    'Connect your GitHub to merge from CrewMind.': 'Aby scalać z poziomu CrewMind, podłącz swoje konto GitHub.',
     'Say merge: true, a method (squash, merge or rebase) and the head commit.':
       'Podaj merge: true, metodę (squash, merge lub rebase) i head commit.',
     'This can’t be merged now.': 'Nie można tego teraz scalić.',
@@ -381,7 +381,7 @@ export const ERRORS_PL: ErrorWords = {
       'Wybierz GitLab lub Gitea i podaj adres repozytorium oraz token dostępu.',
     'That isn’t a repository address. Use one like https://gitlab.com/group/project.':
       'To nie jest adres repozytorium. Użyj adresu w rodzaju https://gitlab.com/group/project.',
-    'Tuff can’t reach addresses on a private network from here.': 'Tuff nie może stąd łączyć się z adresami w sieci prywatnej.',
+    'CrewMind can’t reach addresses on a private network from here.': 'CrewMind nie może stąd łączyć się z adresami w sieci prywatnej.',
     'Use an https address.': 'Użyj adresu https.',
     'Couldn’t reach that server. Check the address and try again.':
       'Nie udało się połączyć z tym serwerem. Sprawdź adres i spróbuj ponownie.',
@@ -612,21 +612,21 @@ export const ERRORS_PL: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Ten serwer jest skonfigurowany dla innego adresu e-mail. Użyj adresu z OWNER_EMAIL.',
     'That’s the development account. Use your own email.': 'To konto deweloperskie. Użyj własnego adresu e-mail.',
-    'Write the sender as tuff@example.com or Tuff <tuff@example.com>.':
-      'Wpisz nadawcę w postaci tuff@example.com lub Tuff <tuff@example.com>.',
+    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
+      'Wpisz nadawcę w postaci tuff@example.com lub CrewMind <tuff@example.com>.',
     'That isn’t a Resend API key.': 'To nie jest klucz API Resend.',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'Wpisz serwer w postaci smtp.example.com, bez smtp:// i portu.',
     'Use port 465, 587, 25 or 2525.': 'Użyj portu 465, 587, 25 lub 2525.',
-    'Without TLS, Tuff only sends through a server on this machine or its own network, with no user or password.':
-      'Bez TLS Tuff wysyła pocztę tylko przez serwer na tym komputerze lub w jego sieci lokalnej, bez nazwy użytkownika i hasła.',
+    'Without TLS, CrewMind only sends through a server on this machine or its own network, with no user or password.':
+      'Bez TLS CrewMind wysyła pocztę tylko przez serwer na tym komputerze lub w jego sieci lokalnej, bez nazwy użytkownika i hasła.',
     'Mail is set by the server’s environment. Change SMTP_URL or RESEND_API_KEY there.':
       'Pocztę ustawia środowisko serwera. Zmień tam SMTP_URL lub RESEND_API_KEY.',
     'Enter the password. It’s asked again when the server or the user changes.':
       'Wpisz hasło. Trzeba je podać ponownie, gdy zmieni się serwer lub użytkownik.',
     'Enter the API key.': 'Wpisz klucz API.',
     'Couldn’t find that server. Check its name.': 'Nie znaleziono tego serwera. Sprawdź jego nazwę.',
-    'That server is on a private network. Tuff sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
-      'Ten serwer jest w sieci prywatnej. Tuff wysyła pocztę tylko do publicznych serwerów pocztowych, chyba że na serwerze ustawiono SMTP_ALLOW_PRIVATE=1.',
+    'That server is on a private network. CrewMind sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
+      'Ten serwer jest w sieci prywatnej. CrewMind wysyła pocztę tylko do publicznych serwerów pocztowych, chyba że na serwerze ustawiono SMTP_ALLOW_PRIVATE=1.',
     'Not allowed.': 'Niedozwolone.',
     /* Read only, and a project's AI budget. */
     'Only whoever connected this agent can give it full access.': 'Pełny dostęp może nadać temu agentowi tylko osoba, która go podłączyła.',

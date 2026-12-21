@@ -45,7 +45,7 @@ export const AUDIT: Words<typeof en.AUDIT> = {
   workspaceRestored: 'Przestrzeń robocza została przywrócona',
   exported: (who: string) => `${who} wyeksportował(a) przestrzeń roboczą`,
   exportDownloaded: (who: string) => `${who} pobrał(a) eksport przestrzeni roboczej`,
-  imported: (who: string, from: string) => (from ? `${who} zaimportował(a) eksport Tuff z ${from}` : `${who} zaimportował(a) eksport Tuff`),
+  imported: (who: string, from: string) => (from ? `${who} zaimportował(a) eksport CrewMind z ${from}` : `${who} zaimportował(a) eksport CrewMind`),
   connected: (who: string, what: string) => `${who} połączył(a) ${what}`,
   disconnected: (who: string, what: string) => `${who} odłączył(a) ${what}`,
   linkedAs: (who: string, client: string, agent: string) => `${who} połączył(a) ${client} jako ${agent}`,

@@ -480,7 +480,7 @@ test('an unverified address never takes an account, a verified one does, and no 
   }
   assert.equal((await owner`select 1 from auth_identity where actor_id = ${had.actor_id}`).length, 0)
   /* With it — true, or the string some providers send — the account is theirs. */
-  const lettersTo = () => outbox.filter((m) => m.to === email && /can now sign in to your Tuff account/.test(m.subject))
+  const lettersTo = () => outbox.filter((m) => m.to === email && /can now sign in to your CrewMind account/.test(m.subject))
   assert.equal(lettersTo().length, 0)
   const taken = await who(await signIn((n) => sign(claimsFor(n, { sub: `has-${s}`, email, email_verified: 'true' }))))
   assert.equal(taken?.actor_id, had.actor_id)
@@ -489,7 +489,7 @@ test('an unverified address never takes an account, a verified one does, and no 
      The letter is sent, not waited for: looked for until it is there. */
   for (let i = 0; i < 50 && lettersTo().length === 0; i++) await new Promise((r) => setTimeout(r, 20))
   assert.equal(lettersTo().length, 1)
-  assert.match(lettersTo()[0]!.subject, /^SSO can now sign in to your Tuff account$/)
+  assert.match(lettersTo()[0]!.subject, /^SSO can now sign in to your CrewMind account$/)
   assert.match(lettersTo()[0]!.text, new RegExp(`SSO \\(${email.replace(/\./g, '\\.')}\\) was added as a way to sign in`))
   await who(await signIn((n) => sign(claimsFor(n, { sub: `has-${s}`, email, email_verified: true }))))
   await new Promise((r) => setTimeout(r, 300))
@@ -689,13 +689,13 @@ test('it is added from Account with the password, signs in afterwards, and is re
   })
   assert.equal(linked.location, `/oidc-${s}/account?ways=added`)
   const told = [...outbox].reverse().find((m) => m.to === email)!
-  assert.match(told.subject, /SSO can now sign in to your Tuff account/)
+  assert.match(told.subject, /SSO can now sign in to your CrewMind account/)
   assert.equal((await who(await signIn((n) => sign(claimsFor(n, { sub, email: there })))))?.actor_id, me.actor_id)
 
   const ways = (await (await call('GET', '/api/me/ways-in', me.access_token)).json()) as { ways: { id: string; provider: string }[] }
   const way = ways.ways.find((w) => w.provider === 'oidc')!
   assert.equal((await call('DELETE', `/api/me/ways-in/${way.id}`, me.access_token, { password: PASSWORD })).status, 200)
-  assert.match([...outbox].reverse().find((m) => m.to === email)!.subject, /SSO was removed from your Tuff account/)
+  assert.match([...outbox].reverse().find((m) => m.to === email)!.subject, /SSO was removed from your CrewMind account/)
   /* Not them any more: that provider account is somebody new here now. */
   const after = await who(await signIn((n) => sign(claimsFor(n, { sub, email: there }))))
   assert.notEqual(after?.actor_id, me.actor_id)

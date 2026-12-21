@@ -112,7 +112,7 @@ async function asPerson<T>(token: string, path: string, opts: { method?: string;
       accept: 'application/vnd.github+json',
       authorization: `Bearer ${token}`,
       'x-github-api-version': '2022-11-28',
-      'user-agent': 'Tuff',
+      'user-agent': 'CrewMind',
       'content-type': 'application/json',
     },
     ...(opts.body === undefined ? {} : { body: JSON.stringify(opts.body) }),
@@ -206,7 +206,7 @@ async function fetchPicture(t: Target, url: string): Promise<{ bytes: ArrayBuffe
     const token = ours ? await installationTokenFor(t) : null
     const r = await fetch(u, {
       redirect: 'manual',
-      headers: { 'user-agent': 'Tuff', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      headers: { 'user-agent': 'CrewMind', ...(token ? { authorization: `Bearer ${token}` } : {}) },
       signal: AbortSignal.timeout(20_000),
     }).catch(() => null)
     if (!r) return null
@@ -894,7 +894,7 @@ export async function fromComment(project: string, p: Record<string, any>): Prom
   )
   /* A paired comment changes or goes here only when its own author did it
      there. Somebody else with the rights to edit it on GitHub — the app's
-     own "X on Tuff" comments included — is not who it says here, and their
+     own "X on CrewMind" comments included — is not who it says here, and their
      words are not put under the author's name. */
   if (
     mine &&
@@ -1280,7 +1280,7 @@ async function commentsOut(t: Target, project: string, taskId: string, number: n
       continue
     }
     if (c.deleted_at || c.origin === 'github') continue
-    const signed = `**${c.author_name}** on Tuff:\n\n${body}`
+    const signed = `**${c.author_name}** on CrewMind:\n\n${body}`
     const keep = (github: number | string, seen: string, by: number | null) =>
       withActor(
         t.linked_by,
@@ -1414,7 +1414,7 @@ async function closeAsGone(t: Target, taskId: string): Promise<void> {
     await withActor(t.linked_by, t.workspace_id, (tx) => tx`delete from github_issue where task_id = ${taskId}`)
     return
   }
-  await gh(t, `/repos/${t.repo_name}/issues/${pair.number}/comments`, { method: 'POST', body: { body: 'Deleted in Tuff.' } })
+  await gh(t, `/repos/${t.repo_name}/issues/${pair.number}/comments`, { method: 'POST', body: { body: 'Deleted in CrewMind.' } })
   await gh(t, `/repos/${t.repo_name}/issues/${pair.number}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'not_planned' } })
   await withActor(t.linked_by, t.workspace_id, (tx) => tx`delete from github_issue where task_id = ${taskId}`)
 }
@@ -1507,7 +1507,7 @@ async function heldElsewhere(t: Target, project: string, taskId: string, number:
  * about nesting, and nesting only GitHub has (an issue under another
  * repository's, or deeper than one level) is left alone there. From
  * GitHub, an event puts the task under its parent's task through the same
- * endpoint a person uses; what Tuff cannot hold is said on the task, once.
+ * endpoint a person uses; what CrewMind cannot hold is said on the task, once.
  */
 
 /* Whether an issue is in this link's repository, by the address it says it
@@ -1691,7 +1691,7 @@ async function order(t: Target, parent: string, taskId: string, number: number, 
 
 /**
  * A task put under another here because GitHub said so — or out from
- * under it — through the same endpoint a person uses. Tuff keeps subtasks
+ * under it — through the same endpoint a person uses. CrewMind keeps subtasks
  * one level deep; nesting it cannot hold is left as GitHub has it, and
  * said on the task.
  */
@@ -1720,8 +1720,8 @@ async function underHere(t: Target, pair: Pair, parent: Pair | null): Promise<vo
       pair,
       r.body?.error?.code === 'nested'
         ? r.body.error.message?.includes('with subtasks')
-          ? `On GitHub this issue is now under #${parent.number}. Here it has subtasks of its own, and Tuff keeps subtasks one level deep, so it stays where it was.`
-          : `On GitHub this issue is now under #${parent.number}. Tuff keeps subtasks one level deep, so here it stays where it was.`
+          ? `On GitHub this issue is now under #${parent.number}. Here it has subtasks of its own, and CrewMind keeps subtasks one level deep, so it stays where it was.`
+          : `On GitHub this issue is now under #${parent.number}. CrewMind keeps subtasks one level deep, so here it stays where it was.`
         : `On GitHub this issue is now under #${parent.number}, and here it couldn’t be made that task’s subtask${r.body?.error?.message ? ` (“${r.body.error.message}”)` : ''}.`,
     )
   }
@@ -1732,7 +1732,7 @@ async function underHere(t: Target, pair: Pair, parent: Pair | null): Promise<vo
  * every field: what GitHub changed since the last sync comes to
  * the task, and then what changed here goes to GitHub. Moved on GitHub —
  * its parent now is not the one it was last seen under — the task follows,
- * as far as Tuff can hold it; otherwise the task's nesting is sent as usual.
+ * as far as CrewMind can hold it; otherwise the task's nesting is sent as usual.
  */
 async function nestFromGithub(t: Target, project: string, pair: Pair): Promise<void> {
   const now = await githubParent(t, pair.number)

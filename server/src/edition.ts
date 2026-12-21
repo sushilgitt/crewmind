@@ -95,7 +95,7 @@ async function sayHowToClaim(sql: postgres.Sql): Promise<void> {
 }
 
 /*
- * CrewMind: Tuff's community edition, run as a service with plans.
+ * CrewMind: CrewMind's community edition, run as a service with plans.
  *
  * Everything a server of one's own has stays — an owner, Server settings,
  * its own mail — and what `crewmind/` holds is added: a workspace is on a
@@ -181,7 +181,7 @@ export const edition: Edition = {
   operatorRefusal: null,
   planMail: null,
   /* The worker saying it is alive, once a minute, for the owners' health
-     row — `instanceHealth.ts`. Nothing asks GitHub for Tuff's releases: a
+     row — `instanceHealth.ts`. Nothing asks GitHub for CrewMind's releases: a
      service with plans is updated by whoever runs it. */
   jobs: (w) => [workerBeat(w)],
 }

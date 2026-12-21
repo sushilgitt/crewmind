@@ -6,9 +6,9 @@ export const PUBLIC_DOC: Words<typeof en.PUBLIC_DOC> = {
   system: 'Systemowy',
   light: 'Jasny',
   dark: 'Ciemny',
-  notSharedTitle: 'Nieudostępniony — Tuff',
+  notSharedTitle: 'Nieudostępniony — CrewMind',
   notShared: 'Ten dokument nie jest udostępniony.',
   notSharedBody: 'Link mógł zostać wyłączony albo dokument usunięty.',
   updated: (date: string) => `Zaktualizowano ${date}`,
-  madeWith: 'Utworzono w Tuff',
+  madeWith: 'Utworzono w CrewMind',
 }

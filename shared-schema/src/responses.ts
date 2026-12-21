@@ -217,7 +217,7 @@ export const PersonInWorkspace = z.object({
    */
   may_give_work: z.boolean().optional(),
   /**
-   * Whether Tuff can start this agent when it is given work — true for one
+   * Whether CrewMind can start this agent when it is given work — true for one
    * reached by runner or webhook (a routine is a webhook), false for one
    * reached through MCP alone, which comes for its work when it next checks
    * its tasks. For agents only, in `/projects/:id/members`; the task's
@@ -719,7 +719,7 @@ export const MailSetup = z.object({
   user: z.string().nullable(),
   /** Whether a password (SMTP) or an API key (Resend) is set. */
   secret_set: z.boolean(),
-  /** Who letters are from: `tuff@example.com` or `Tuff <tuff@example.com>`. */
+  /** Who letters are from: `tuff@example.com` or `CrewMind <tuff@example.com>`. */
   sender: z.string().nullable(),
 })
 /** `GET /auth/setup`, behind the setup link: what the first screen opens with. */
@@ -743,7 +743,7 @@ export const InstanceOwner = z.object({
   added_at: z.string(),
 })
 /**
- * A release of Tuff for your own server, as the daily check last heard of
+ * A release of CrewMind for your own server, as the daily check last heard of
  * it.
  */
 export const ServerRelease = z.object({
@@ -922,7 +922,7 @@ export const MeActor = z.object({
   avatar_url: SignedLink.nullable().optional(),
 })
 /**
- * A workspace's own name and mark, worn in Tuff's place on what it shows to
+ * A workspace's own name and mark, worn in CrewMind's place on what it shows to
  * people. The server works it out from the
  * plan at every read; null wherever it is not worn, which on your own
  * server is everywhere. `mark_tint` is never null here: a colour nobody
@@ -1757,7 +1757,7 @@ export const RunnerPresence = z.object({
    * the CLI — names and where they come from, never their configuration.
    */
   skills: z.record(z.string(), z.array(z.object({ name: z.string(), source: z.string() }))).optional(),
-  /** To whoever manages it: the MCP servers each CLI has, keyed by the CLI; `ours` for one that reaches this Tuff, which a run turns off. */
+  /** To whoever manages it: the MCP servers each CLI has, keyed by the CLI; `ours` for one that reaches this CrewMind, which a run turns off. */
   mcp: z
     .record(z.string(), z.array(z.object({ name: z.string(), transport: z.string(), source: z.string(), ours: z.boolean() })))
     .optional(),
@@ -1997,9 +1997,9 @@ export const PullOnTask = z.object({
   merged_at: z.string().nullable().optional(),
   merged_by_name: z.string().nullable().optional(),
   merged_login: z.string().nullable().optional(),
-  /** Whether it is into the project's repository as linked now — a merge from Tuff needs it. */
+  /** Whether it is into the project's repository as linked now — a merge from CrewMind needs it. */
   linked: z.boolean().optional(),
-  /** Whose branch it is — GitHub's `owner:branch` — and whether a fork's, which is never merged from Tuff. */
+  /** Whose branch it is — GitHub's `owner:branch` — and whether a fork's, which is never merged from CrewMind. */
   head_label: z.string().nullable().optional(),
   from_fork: z.boolean().nullable().optional(),
   /**
@@ -3225,7 +3225,7 @@ export const ImportRun = WorkspaceImport.extend({
 export const ImportRuns = z.object({ imports: z.array(ImportRun) })
 
 /**
- * What another Tuff's archive would add, and whom it puts on which project
+ * What another CrewMind's archive would add, and whom it puts on which project
  * with which rights — shown before the press.
  */
 export const TuffPreview = z.object({
@@ -3261,7 +3261,7 @@ export const TuffPreview = z.object({
   left_behind: z.record(z.string(), z.number().int()),
 })
 /**
- * One of the person's imports of a Tuff archive — `GET /api/import/tuff`.
+ * One of the person's imports of a CrewMind archive — `GET /api/import/tuff`.
  * Its own door, so `ImportRun`'s sources and states stay what the apps decode.
  */
 export const TuffImport = z.object({
@@ -3387,7 +3387,7 @@ export const AgentRow = z.object({
       connected it was put out of the account. Its address is not said, and
       nothing is sent until its reach is set again, with a new secret. */
   webhook_stopped: z.boolean().optional(),
-  /** To whoever manages it: the connections Tuff's remote MCP connector
+  /** To whoever manages it: the connections CrewMind's remote MCP connector
       signed in as it, still alive — which client, when, by whom. */
   connections: z
     .array(z.object({ id: Uuid, client: z.string(), created_at: z.string(), linked_by_name: z.string() }))
@@ -4036,7 +4036,7 @@ export const FeedbackPublic = z.object({
   turnstile_site_key: z.string().nullable(),
   moved_to: z.string().optional(),
   /** The workspace's name and mark at the foot in place of "Made with
-      Tuff", where its plan wears them and the page is `available`; null,
+      CrewMind", where its plan wears them and the page is `available`; null,
       and nothing about the workspace, anywhere else. */
   brand: Brand.nullable().optional(),
 })

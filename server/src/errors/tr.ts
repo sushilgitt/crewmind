@@ -17,23 +17,23 @@ export const ERRORS_TR: ErrorWords = {
   exact: {
     /* A whole workspace moved. */
     'An export is already being made.': 'Zaten bir dışa aktarma hazırlanıyor.',
-    'Choose the .zip Tuff made.': 'Tuff’un oluşturduğu .zip dosyasını seçin.',
-    'Couldn’t read that file. Choose the .zip Tuff made.': 'Bu dosya okunamadı. Tuff’un oluşturduğu .zip dosyasını seçin.',
+    'Choose the .zip CrewMind made.': 'CrewMind’un oluşturduğu .zip dosyasını seçin.',
+    'Couldn’t read that file. Choose the .zip CrewMind made.': 'Bu dosya okunamadı. CrewMind’un oluşturduğu .zip dosyasını seçin.',
     'Only the owner can export the workspace.': 'Çalışma alanını yalnızca sahibi dışa aktarabilir.',
     'Part of the archive is missing.': 'Arşivin bir kısmı eksik.',
     'That archive is too large to import here.': 'Bu arşiv buraya içe aktarılamayacak kadar büyük.',
-    'That isn’t a Tuff archive.': 'Bu bir Tuff arşivi değil.',
+    'That isn’t a CrewMind archive.': 'Bu bir CrewMind arşivi değil.',
     'The file is still being read. Try again in a moment.': 'Dosya hâlâ okunuyor. Birazdan tekrar deneyin.',
     'There’s nothing in that archive to import.': 'Bu arşivde içe aktarılacak bir şey yok.',
     'These people were already invited.': 'Bu kişiler zaten davet edildi.',
-    'This archive is from a newer version of Tuff. Update this server and try again.':
-      'Bu arşiv Tuff’un daha yeni bir sürümünden. Bu sunucuyu güncelleyip tekrar deneyin.',
+    'This archive is from a newer version of CrewMind. Update this server and try again.':
+      'Bu arşiv CrewMind’un daha yeni bir sürümünden. Bu sunucuyu güncelleyip tekrar deneyin.',
     'You can export three times a day. Try again tomorrow.': 'Günde üç kez dışa aktarabilirsiniz. Yarın tekrar deneyin.',
     'One to five hundred room ids': '1 ile 500 arasında sohbet kimliği girin.',
-    'A schedule’s time is set by a person, in Tuff.': 'Bir zamanlamanın saatini Tuff’ta bir kişi belirler.',
+    'A schedule’s time is set by a person, in CrewMind.': 'Bir zamanlamanın saatini CrewMind’ta bir kişi belirler.',
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Burada şifre kullanılmaz. E-postanıza gönderilen bir kodla giriş yapın.',
-    'Open Tuff at usetuff.com to change this.': 'Bunu değiştirmek için Tuff’ı usetuff.com adresinde açın.',
+    'Open CrewMind at usetuff.com to change this.': 'Bunu değiştirmek için CrewMind’ı usetuff.com adresinde açın.',
     'This page doesn’t exist.': 'Bu sayfa yok.',
     'This page is paused. Try again later.': 'Bu sayfa duraklatıldı. Daha sonra tekrar deneyin.',
     'Send your request from the page.': 'İsteğinizi sayfadan gönderin.',
@@ -141,8 +141,8 @@ export const ERRORS_TR: ErrorWords = {
     'Connected tools can’t join workspaces.': 'Bağlı araçlar çalışma alanlarına katılamaz.',
     'Enter your name.': 'Adınızı girin.',
     'Connected tools can’t change your password.': 'Bağlı araçlar şifrenizi değiştiremez.',
-    'You can only manage your calendar link from Tuff itself, signed in.':
-      'Takvim bağlantınızı yalnızca Tuff’ın kendisinden, oturum açarak yönetebilirsiniz.',
+    'You can only manage your calendar link from CrewMind itself, signed in.':
+      'Takvim bağlantınızı yalnızca CrewMind’ın kendisinden, oturum açarak yönetebilirsiniz.',
     'Fill in both passwords.': 'İki şifreyi de girin.',
     'Use at least 12 characters.': 'En az 12 karakter kullanın.',
     'Your account doesn’t have a password yet.': 'Hesabınızın henüz şifresi yok.',
@@ -184,10 +184,10 @@ export const ERRORS_TR: ErrorWords = {
     'You are no longer in this workspace.': 'Artık bu çalışma alanında değilsiniz.',
     'Connected tools can’t change how you sign in.': 'Bağlı araçlar giriş yönteminizi değiştiremez.',
     'This sign-in method isn’t set up.': 'Bu giriş yöntemi ayarlanmamış.',
-    'Only the Tuff app can do this.': 'Bunu yalnızca Tuff uygulaması yapabilir.',
+    'Only the CrewMind app can do this.': 'Bunu yalnızca CrewMind uygulaması yapabilir.',
     'Start again.': 'Baştan başlayın.',
     'This took too long. Try again.': 'Çok uzun sürdü. Tekrar deneyin.',
-    'That account already signs in to another Tuff account.': 'Bu hesap zaten başka bir Tuff hesabına giriş yapıyor.',
+    'That account already signs in to another CrewMind account.': 'Bu hesap zaten başka bir CrewMind hesabına giriş yapıyor.',
     'This is how you sign in. Set a password before removing it.': 'Giriş yolunuz bu. Kaldırmadan önce bir şifre belirleyin.',
     'Enter a valid email address.': 'Geçerli bir e-posta adresi girin.',
     'That’s already your email address.': 'Bu zaten sizin e-posta adresiniz.',
@@ -289,30 +289,30 @@ export const ERRORS_TR: ErrorWords = {
     'Slack isn’t set up on this server.': 'Bu sunucuda Slack ayarlanmamış.',
     'That link has run out. Connect Slack again.': 'Bu bağlantının süresi doldu. Slack’i yeniden bağlayın.',
     'Slack didn’t confirm it. Try again.': 'Slack bunu onaylamadı. Tekrar deneyin.',
-    'That Slack workspace is connected to another Tuff workspace.': 'Bu Slack çalışma alanı başka bir Tuff çalışma alanına bağlı.',
+    'That Slack workspace is connected to another CrewMind workspace.': 'Bu Slack çalışma alanı başka bir CrewMind çalışma alanına bağlı.',
     'Slack didn’t answer. Try again in a moment.': 'Slack yanıt vermedi. Birazdan tekrar deneyin.',
     'Connect Slack in the workspace’s settings first.': 'Önce çalışma alanının ayarlarından Slack’i bağlayın.',
-    'Slack stopped accepting Tuff. The owner connects it again in Settings.':
-      'Slack, Tuff’ı kabul etmeyi bıraktı. Sahip, Ayarlar bölümünden yeniden bağlar.',
-    'Tuff can’t post in that channel. In a private channel, add the app first.':
-      'Tuff bu kanala gönderi yapamıyor. Özel bir kanalda önce uygulamayı ekleyin.',
+    'Slack stopped accepting CrewMind. The owner connects it again in Settings.':
+      'Slack, CrewMind’ı kabul etmeyi bıraktı. Sahip, Ayarlar bölümünden yeniden bağlar.',
+    'CrewMind can’t post in that channel. In a private channel, add the app first.':
+      'CrewMind bu kanala gönderi yapamıyor. Özel bir kanalda önce uygulamayı ekleyin.',
     'GitHub isn’t set up on this server.': 'Bu sunucuda GitHub ayarlanmamış.',
     'That link has run out. Connect GitHub again.': 'Bu bağlantının süresi doldu. GitHub’ı yeniden bağlayın.',
     'That installation isn’t one this workspace started.': 'Bu kurulum, bu çalışma alanının başlattığı bir kurulum değil.',
     'That GitHub account is connected to another workspace.': 'Bu GitHub hesabı başka bir çalışma alanına bağlı.',
     'Connect GitHub in the workspace’s settings first.': 'Önce çalışma alanının ayarlarından GitHub’ı bağlayın.',
-    'The Tuff app can’t see that repository.': 'Tuff uygulaması bu depoyu göremiyor.',
+    'The CrewMind app can’t see that repository.': 'CrewMind uygulaması bu depoyu göremiyor.',
     'Type the repository’s full name to confirm: it’s public, and so will everything synced to it be.':
       'Onaylamak için deponun tam adını yazın: depo herkese açık ve onunla eşitlenen her şey de herkese açık olacak.',
     'GitHub didn’t confirm it. Try again.': 'GitHub bunu onaylamadı. Tekrar deneyin.',
     'That GitHub account is linked to somebody else.': 'Bu GitHub hesabı başka birine bağlı.',
-    'Connect your own GitHub in Account settings first, so Tuff can see this installation is yours.':
-      'Tuff’ın bu kurulumun size ait olduğunu görebilmesi için önce Hesap ayarları bölümünden kendi GitHub hesabınızı bağlayın.',
+    'Connect your own GitHub in Account settings first, so CrewMind can see this installation is yours.':
+      'CrewMind’ın bu kurulumun size ait olduğunu görebilmesi için önce Hesap ayarları bölümünden kendi GitHub hesabınızı bağlayın.',
     'Connect your own GitHub with access to that repository to link it.':
       'Bağlamak için o depoya erişimi olan kendi GitHub hesabınızı bağlayın.',
     'Waiting for GitHub. Try again in a moment.': 'GitHub bekleniyor. Birazdan tekrar deneyin.',
     'Only you can merge, signed in here.': 'Birleştirmeyi yalnızca siz, burada giriş yapmışken yapabilirsiniz.',
-    'Connect your GitHub to merge from Tuff.': 'Tuff’tan birleştirmek için GitHub hesabınızı bağlayın.',
+    'Connect your GitHub to merge from CrewMind.': 'CrewMind’tan birleştirmek için GitHub hesabınızı bağlayın.',
     'Say merge: true, a method (squash, merge or rebase) and the head commit.':
       'merge: true, bir yöntem (squash, merge veya rebase) ve head commit’i belirtin.',
     'This can’t be merged now.': 'Bu şu anda birleştirilemez.',
@@ -345,7 +345,7 @@ export const ERRORS_TR: ErrorWords = {
       'GitLab veya Gitea’yı seçin, depo adresini ve bir erişim token’ı girin.',
     'That isn’t a repository address. Use one like https://gitlab.com/group/project.':
       'Bu bir depo adresi değil. https://gitlab.com/group/project gibi bir adres kullanın.',
-    'Tuff can’t reach addresses on a private network from here.': 'Tuff buradan özel ağdaki adreslere erişemez.',
+    'CrewMind can’t reach addresses on a private network from here.': 'CrewMind buradan özel ağdaki adreslere erişemez.',
     'Use an https address.': 'https ile başlayan bir adres kullanın.',
     'Couldn’t reach that server. Check the address and try again.': 'Bu sunucuya ulaşılamadı. Adresi kontrol edip yeniden deneyin.',
     'That token wasn’t accepted.': 'Bu token kabul edilmedi.',
@@ -540,22 +540,22 @@ export const ERRORS_TR: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Bu sunucu başka bir e-posta için ayarlanmış. OWNER_EMAIL’deki adresi kullanın.',
     'That’s the development account. Use your own email.': 'Bu geliştirme hesabı. Kendi e-postanızı kullanın.',
-    'Write the sender as tuff@example.com or Tuff <tuff@example.com>.':
-      'Göndereni tuff@example.com veya Tuff <tuff@example.com> biçiminde yazın.',
+    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
+      'Göndereni tuff@example.com veya CrewMind <tuff@example.com> biçiminde yazın.',
     'That isn’t a Resend API key.': 'Bu bir Resend API anahtarı değil.',
     'Write the server as smtp.example.com, without smtp:// or a port.':
       'Sunucuyu smtp:// ve bağlantı noktası olmadan smtp.example.com biçiminde yazın.',
     'Use port 465, 587, 25 or 2525.': '465, 587, 25 veya 2525 numaralı bağlantı noktasını kullanın.',
-    'Without TLS, Tuff only sends through a server on this machine or its own network, with no user or password.':
-      'TLS olmadan Tuff yalnızca bu makinedeki veya kendi ağındaki, kullanıcı adı ve şifresi olmayan bir sunucu üzerinden gönderir.',
+    'Without TLS, CrewMind only sends through a server on this machine or its own network, with no user or password.':
+      'TLS olmadan CrewMind yalnızca bu makinedeki veya kendi ağındaki, kullanıcı adı ve şifresi olmayan bir sunucu üzerinden gönderir.',
     'Mail is set by the server’s environment. Change SMTP_URL or RESEND_API_KEY there.':
       'E-posta, sunucunun ortam değişkenleriyle ayarlanır. SMTP_URL veya RESEND_API_KEY değerini orada değiştirin.',
     'Enter the password. It’s asked again when the server or the user changes.':
       'Şifreyi girin. Sunucu veya kullanıcı değiştiğinde yeniden istenir.',
     'Enter the API key.': 'API anahtarını girin.',
     'Couldn’t find that server. Check its name.': 'Bu sunucu bulunamadı. Adını kontrol edin.',
-    'That server is on a private network. Tuff sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
-      'Bu sunucu özel bir ağda. Sunucuda SMTP_ALLOW_PRIVATE=1 ayarlı değilse Tuff yalnızca herkese açık e-posta sunucularına gönderir.',
+    'That server is on a private network. CrewMind sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
+      'Bu sunucu özel bir ağda. Sunucuda SMTP_ALLOW_PRIVATE=1 ayarlı değilse CrewMind yalnızca herkese açık e-posta sunucularına gönderir.',
     'Not allowed.': 'İzin verilmiyor.',
     'Only whoever connected this agent can give it full access.': 'Tam erişimi yalnızca bu ajanı bağlayan kişi verebilir.',
     'This connection can only read. Whoever connected it can give it full access.':

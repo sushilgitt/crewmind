@@ -312,7 +312,7 @@ test('the subject: VAPID_SUBJECT, else an https APP_URL, else the address mail i
 
   /* Mail saved in Server settings: the address it is sent from. */
   await owner`insert into instance_mail (via, resend_key_enc, sender)
-              values ('resend', ${seal('mail', 're_test_0123456789')}, 'Tuff <tuff@example.org>')`
+              values ('resend', ${seal('mail', 're_test_0123456789')}, 'CrewMind <tuff@example.org>')`
   forgetSavedMail()
   forgetPushSubject()
   await freshPushKey()

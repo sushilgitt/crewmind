@@ -45,7 +45,7 @@ test('the community edition asks once, a week after this browser first opened th
 
   const card = page.getByTestId('star-card')
   await expect(card).toBeVisible()
-  await expect(card).toContainText('Tuff is open source. A star on GitHub helps others find it.')
+  await expect(card).toContainText('CrewMind is open source. A star on GitHub helps others find it.')
   const link = page.getByTestId('star-card-star')
   await expect(link).toHaveAttribute('href', 'https://github.com/usetuff/tuff')
   await expect(link).toHaveAttribute('target', '_blank')
@@ -148,7 +148,7 @@ test('the owner’s screen ends with the line and the link, and asks GitHub noth
   await page.getByTestId('nav-instance').click()
   await expect(page.getByTestId('instance-version')).toBeVisible({ timeout: 15_000 })
   const line = page.getByTestId('instance-star')
-  await expect(line).toContainText('Tuff is open source. A star on GitHub helps others find it.')
+  await expect(line).toContainText('CrewMind is open source. A star on GitHub helps others find it.')
   const link = page.getByTestId('instance-star-link')
   await expect(link).toHaveText('Star on GitHub')
   await expect(link).toHaveAttribute('href', 'https://github.com/usetuff/tuff')

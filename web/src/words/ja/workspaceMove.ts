@@ -4,7 +4,7 @@ import { andList, count } from './grammar.js'
 
 export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   line: 'ワークスペースをエクスポート',
-  hint: 'すべてを1つの.zipファイルでダウンロードします。Tuffはこれを、ここでもご自身のサーバーでもインポートできます。',
+  hint: 'すべてを1つの.zipファイルでダウンロードします。CrewMindはこれを、ここでもご自身のサーバーでもインポートできます。',
   exportEllipsis: 'エクスポート…',
   title: 'ワークスペースをエクスポート',
   what: (projects: number, people: number) =>
@@ -24,9 +24,9 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
 }
 
 export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
-  title: 'Tuffのエクスポート',
+  title: 'CrewMindのエクスポート',
   where:
-    'ワークスペースをエクスポートしたときにTuffが作成した.zipファイルを選んでください。「インポート」を押すまで何もインポートされません。',
+    'ワークスペースをエクスポートしたときにCrewMindが作成した.zipファイルを選んでください。「インポート」を押すまで何もインポートされません。',
   hint: '各プロジェクトは、タスク、ドキュメント、ファイル、予定、お知らせ、チャットとともに、同じアドレスと番号で取り込まれます。',
   choose: 'ファイルを選択',
   uploading: 'アップロード中…',

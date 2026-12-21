@@ -630,7 +630,7 @@ test('saving a time wakes nobody, and the next run said is the one that runs —
   assert.equal(ran.body.next_run_at, after.repeat_run_at!.toISOString())
 })
 
-test('the project’s members say whether Tuff can start each agent: a runner’s or a webhook’s can, one through MCP alone comes for its work', async () => {
+test('the project’s members say whether CrewMind can start each agent: a runner’s or a webhook’s can, one through MCP alone comes for its work', async () => {
   const { project, yuriT, agent } = await setUp()
   const mcp = await send('POST', '/api/agents', yuriT, { name: 'Checker', project_ids: [project], reach: 'mcp' })
   assert.equal(mcp.status, 201, JSON.stringify(mcp.body))

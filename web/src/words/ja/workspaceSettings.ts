@@ -14,7 +14,7 @@ export const WORKSPACE_SETTINGS: Words<typeof en.WORKSPACE_SETTINGS> = {
   symbol: '記号',
   firstLetter: '頭文字',
   colour: '色',
-  branded: '共有ドキュメント、フィードバックページ、メールには、Tuffの代わりにこの名前と画像が表示されます。',
+  branded: '共有ドキュメント、フィードバックページ、メールには、CrewMindの代わりにこの名前と画像が表示されます。',
   creatingProjects: 'プロジェクトの作成',
   creatingProjectsHint: 'プロジェクトを作成できる人。オーナーは常に作成でき、「メンバーとエージェント」で特定の人に許可できます。',
   invitingPeople: 'メンバーの招待',

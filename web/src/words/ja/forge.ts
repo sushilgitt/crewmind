@@ -9,7 +9,7 @@ export const FORGE: Words<typeof en.FORGE> = {
   tokenHintGitlab: 'Maintainerロールとapiスコープを持つプロジェクトアクセストークン。',
   tokenHintGitea: 'リポジトリの管理者権限とwrite:repositoryスコープを持つトークン。',
   connectHint:
-    'Tuffはリポジトリにwebhookを追加し、あとで削除できるようトークンを保管します。RED-12のようにタスクを含むマージリクエストとブランチは、そのタスクに表示され、タスクを進めます。',
+    'CrewMindはリポジトリにwebhookを追加し、あとで削除できるようトークンを保管します。RED-12のようにタスクを含むマージリクエストとブランチは、そのタスクに表示され、タスクを進めます。',
   connect: '接続',
   connecting: '接続中…',
   linkedBy: (who: string) => `${who}が接続しました。リポジトリからの変更はこの人として行われます。`,

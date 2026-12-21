@@ -33,7 +33,7 @@ const SAMPLES: Record<string, unknown[][]> = {
   'digest.subject': [[1], [2], [5], [21]],
   'digest.subjectBranded': [[1], [2], [5], [21]],
   'digest.more': [
-    [1, 'Tuff'],
+    [1, 'CrewMind'],
     [3, 'Acme'],
   ],
   'invite.project': [[['Alpha']], [['Alpha', 'Beta', 'Gamma']]],
@@ -197,7 +197,7 @@ function everyWord(l: Language): Record<string, unknown> {
   out['push.why'] = why(l)
   out['newSignIn.devices'] = [
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-    'Tuff/1.0 CFNetwork/1568 Darwin/24.0.0 iPhone',
+    'CrewMind/1.0 CFNetwork/1568 Darwin/24.0.0 iPhone',
     '',
     'curl/8.0',
   ].map((ua) => deviceName(ua, l))

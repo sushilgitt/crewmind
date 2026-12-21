@@ -124,7 +124,7 @@ test('an agent through MCP alone: the schedule says it runs when the agent next 
   const stamp = Date.now()
   const name = `Checker ${String(stamp).slice(-5)}`
 
-  /* An agent reached through MCP alone — nothing on its side for Tuff to start — given a task. */
+  /* An agent reached through MCP alone — nothing on its side for CrewMind to start — given a task. */
   const made = await page.evaluate(
     async ([n, who]) => {
       const s = JSON.parse(localStorage.getItem('session') ?? '{}') as { access_token?: string }

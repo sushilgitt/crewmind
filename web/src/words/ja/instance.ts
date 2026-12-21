@@ -35,7 +35,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   notThem: '一致しませんでした。もう一度お試しください。',
   version: 'バージョン',
   running: (v: string) => `バージョン${v}`,
-  checkOn: 'Tuffは1日1回、新しいバージョンを確認します。',
+  checkOn: 'CrewMindは1日1回、新しいバージョンを確認します。',
   checkOff: '新しいバージョンの確認はオフです。',
   unreleased: '開発ビルドです。新しいバージョンは確認しません。',
   isOut: (v: string) => `バージョン${v}が公開されました`,
@@ -73,7 +73,7 @@ export const INSTANCE: Words<typeof en.INSTANCE> = {
   storageRemove: 'テストファイルを削除できませんでした。ストレージで削除が許可されているか確認してください。',
   socket: 'リアルタイム更新',
   socketOk: '接続済みです。',
-  socketDown: '接続できませんでした。Tuffの前にプロキシがある場合は、WebSocket接続を通すよう設定してください。',
+  socketDown: '接続できませんでした。CrewMindの前にプロキシがある場合は、WebSocket接続を通すよう設定してください。',
   address: 'サーバーのアドレス',
   addressOk: 'APP_URLはこのアドレスと一致しています。',
   addressOther: (here: string) =>

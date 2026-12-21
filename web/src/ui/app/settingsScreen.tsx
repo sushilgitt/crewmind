@@ -99,7 +99,7 @@ const finds = (s: SettingsSection): string[] => {
     case 'integrations':
       return ['GitHub', 'Slack', HEADS.webhooks]
     case 'import':
-      return [IMPORT_FROM.head, 'Linear', 'Jira', 'Asana', 'ClickUp', 'Trello', 'Plane', 'Tuff']
+      return [IMPORT_FROM.head, 'Linear', 'Jira', 'Asana', 'ClickUp', 'Trello', 'Plane', 'CrewMind']
     case 'export':
       return [WORKSPACE_EXPORT.line, '.zip']
     case 'audit':

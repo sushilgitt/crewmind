@@ -1,6 +1,6 @@
 import type { Sent } from './en.js'
 
-/** What Tuff sends out, in Japanese — the English's keys, `en.ts`. */
+/** What CrewMind sends out, in Japanese — the English's keys, `en.ts`. */
 export const SENT_JA: Sent = {
   letter: {
     colon: '：',
@@ -8,21 +8,21 @@ export const SENT_JA: Sent = {
     fallback: 'ボタンが使えない場合は、このリンクを開いてください：',
   },
   mailCode: {
-    subject: (code: string) => `Tuffのコード：${code}`,
+    subject: (code: string) => `CrewMindのコード：${code}`,
     code: (code: string) => `コードは${code}です。10分間有効です。`,
     whoTwofaOff:
-      'Tuffアカウントにログインしている誰かが、2要素認証をオフにするよう求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
+      'CrewMindアカウントにログインしている誰かが、2要素認証をオフにするよう求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
     whoTwofa:
-      'Tuffアカウントにログインしている誰かが、2要素認証をオンにするよう求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
+      'CrewMindアカウントにログインしている誰かが、2要素認証をオンにするよう求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
     whoWays:
-      'Tuffアカウントにログインしている誰かが、ログイン方法の追加または削除を求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
+      'CrewMindアカウントにログインしている誰かが、ログイン方法の追加または削除を求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
     whoMail:
-      'Tuffアカウントにログインしている誰かが、このサーバーのメール送信方法の変更を求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
+      'CrewMindアカウントにログインしている誰かが、このサーバーのメール送信方法の変更を求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
     whoLeave:
-      'Tuffアカウントにログインしている誰かが、アカウントの削除またはワークスペースの引き継ぎを求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
+      'CrewMindアカウントにログインしている誰かが、アカウントの削除またはワークスペースの引き継ぎを求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
     whoExport:
-      'Tuffアカウントにログインしている誰かが、あなたがオーナーのワークスペース全体のエクスポートを求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
-    open: 'Tuffを開く',
+      'CrewMindアカウントにログインしている誰かが、あなたがオーナーのワークスペース全体のエクスポートを求めました。心当たりがない場合は、コードを誰にも教えず、アカウントからほかのデバイスをログアウトしてください。',
+    open: 'CrewMindを開く',
   },
   /* A whole workspace's archive is ready — `workspaceExport.ts`. */
   exportReady: {
@@ -32,112 +32,112 @@ export const SENT_JA: Sent = {
     open: '設定を開く',
   },
   factorOn: {
-    subject: 'Tuffアカウントの2要素認証がオンになりました',
-    what: 'Tuffアカウントへのログイン時に、認証アプリのコードが求められるようになりました。',
+    subject: 'CrewMindアカウントの2要素認証がオンになりました',
+    what: 'CrewMindアカウントへのログイン時に、認証アプリのコードが求められるようになりました。',
     then: '心当たりがない場合は、7日以内にログインページからパスワードをリセットしてください。2要素認証がオフになり、全員がログアウトされます。',
-    open: 'Tuffを開く',
+    open: 'CrewMindを開く',
   },
   wayIn: {
-    addedSubject: (name: string) => `Tuffアカウントに${name}でログインできるようになりました`,
-    removedSubject: (name: string) => `Tuffアカウントから${name}が削除されました`,
-    added: (who: string) => `Tuffアカウントのログイン方法に${who}が追加されました。`,
-    removed: (who: string) => `${who}ではTuffアカウントにログインできなくなりました。`,
+    addedSubject: (name: string) => `CrewMindアカウントに${name}でログインできるようになりました`,
+    removedSubject: (name: string) => `CrewMindアカウントから${name}が削除されました`,
+    added: (who: string) => `CrewMindアカウントのログイン方法に${who}が追加されました。`,
+    removed: (who: string) => `${who}ではCrewMindアカウントにログインできなくなりました。`,
     then: '心当たりがない場合は、アカウント設定でパスワードを変更し、ほかのデバイスをログアウトしてください。',
-    open: 'Tuffを開く',
+    open: 'CrewMindを開く',
   },
   emailTaken: {
-    subject: '誰かがこのメールアドレスを別のTuffアカウントに使おうとしました',
-    what: '誰かがTuffアカウントのメールアドレスをこのアドレスに変更するよう求めました。このアドレスにはすでにアカウントがあるため、何も変更されていません。',
+    subject: '誰かがこのメールアドレスを別のCrewMindアカウントに使おうとしました',
+    what: '誰かがCrewMindアカウントのメールアドレスをこのアドレスに変更するよう求めました。このアドレスにはすでにアカウントがあるため、何も変更されていません。',
     then: 'このアドレスを使うつもりだった場合は、代わりにこのアドレスでログインしてください。心当たりがない場合は、何もする必要はありません。',
     signIn: 'ログイン',
   },
   emailConfirm: {
-    subject: 'Tuffの新しいメールアドレスを確認してください',
-    what: '誰かがTuffアカウントのメールアドレスをこのアドレスに変更するよう求めました。',
+    subject: 'CrewMindの新しいメールアドレスを確認してください',
+    what: '誰かがCrewMindアカウントのメールアドレスをこのアドレスに変更するよう求めました。',
     then: '変更を確認すると、今後はこのアドレスでログインします。リンクは24時間で期限切れになります。心当たりがない場合は、このメールを無視してください。何も変更されません。',
     forward: 'このメールを誰にも転送しないでください。',
     confirm: '新しいメールアドレスを確認',
   },
   emailApprove: {
-    subject: 'Tuffアカウントの新しいメールアドレスを承認してください',
-    what: (to: string) => `Tuffアカウントにログインしている誰かが、メールアドレスを${to}に変更するよう求めました。`,
+    subject: 'CrewMindアカウントの新しいメールアドレスを承認してください',
+    what: (to: string) => `CrewMindアカウントにログインしている誰かが、メールアドレスを${to}に変更するよう求めました。`,
     then: 'ご自身による変更の場合は承認してください。新しいアドレスにリンクを送り、変更を完了します。心当たりがない場合は、このメールを無視してください。何も変更されません。そのうえで、アカウントから自分のものではないデバイスをログアウトしてください。',
     approve: '変更を承認',
   },
   emailChanged: {
-    subject: 'Tuffのメールアドレスが変更されました',
-    what: (masked: string) => `Tuffアカウントのメールアドレスが${masked}に変更されました。`,
+    subject: 'CrewMindのメールアドレスが変更されました',
+    what: (masked: string) => `CrewMindアカウントのメールアドレスが${masked}に変更されました。`,
     thenSupport: (support: string) =>
       `ご自身による変更の場合は、何もする必要はありません。心当たりがない場合は、このアドレスから${support}にメールしてください。元に戻します。`,
     thenOwner: 'ご自身による変更の場合は、何もする必要はありません。心当たりがない場合は、このサーバーのオーナーに知らせてください。',
     signIn: 'ログイン',
   },
   emailNowSignsIn: {
-    subject: 'このメールアドレスでTuffアカウントにログインできるようになりました',
-    what: (name: string) => `このアドレスでTuffアカウント${name}にログインできるようになりました。`,
+    subject: 'このメールアドレスでCrewMindアカウントにログインできるようになりました',
+    what: (name: string) => `このアドレスでCrewMindアカウント${name}にログインできるようになりました。`,
     thenSupport: (support: string) => `心当たりがない場合は、そのアカウントを使わず、このアドレスから${support}にメールしてください。`,
     thenOwner: '心当たりがない場合は、そのアカウントを使わず、このサーバーのオーナーに知らせてください。',
     signIn: 'ログイン',
   },
   passwordChanged: {
-    subject: 'Tuffのパスワードが変更されました',
-    what: 'Tuffアカウントのパスワードが変更され、ほかのデバイスはログアウトされました。',
+    subject: 'CrewMindのパスワードが変更されました',
+    what: 'CrewMindアカウントのパスワードが変更され、ほかのデバイスはログアウトされました。',
     then: '心当たりがない場合は、今すぐパスワードをリセットし、アカウントでデバイスを確認してください。',
     reset: 'パスワードをリセット',
   },
   alreadyHere: {
-    subject: 'Tuffアカウントはすでにあります',
-    what: '誰かがこのメールアドレスでTuffに登録しようとしましたが、このアドレスにはすでにアカウントがあります。',
+    subject: 'CrewMindアカウントはすでにあります',
+    what: '誰かがこのメールアドレスでCrewMindに登録しようとしましたが、このアドレスにはすでにアカウントがあります。',
     how: (origin: string) =>
       `このアドレスでログインしてください。パスワードをお忘れの場合は、${origin}/forgotで新しいパスワードを設定できます。`,
     then: '心当たりがない場合も、何も変更されていないため、何もする必要はありません。',
     signIn: 'ログイン',
   },
   choosePassword: {
-    subject: 'Tuffのメールアドレスを確認してください',
-    what: 'Tuffへようこそ。メールアドレスを確認し、パスワードを決めて登録を完了してください。',
-    then: 'リンクは24時間で期限切れになります。Tuffに登録した覚えがない場合は、このメールを無視してください。リンクを使うまでは何も起こりません。',
+    subject: 'CrewMindのメールアドレスを確認してください',
+    what: 'CrewMindへようこそ。メールアドレスを確認し、パスワードを決めて登録を完了してください。',
+    then: 'リンクは24時間で期限切れになります。CrewMindに登録した覚えがない場合は、このメールを無視してください。リンクを使うまでは何も起こりません。',
     confirm: 'パスワードを設定',
   },
   resetLink: {
-    subject: 'Tuffの新しいパスワードを設定してください',
-    what: '誰かがTuffアカウントの新しいパスワードの設定を求めました。',
+    subject: 'CrewMindの新しいパスワードを設定してください',
+    what: '誰かがCrewMindアカウントの新しいパスワードの設定を求めました。',
     then: 'リンクは1時間で期限切れになり、一度しか使えません。心当たりがない場合は、このメールを無視してください。何も変更されません。',
     set: '新しいパスワードを設定',
   },
   passwordReset: {
-    subject: 'Tuffのパスワードがリセットされました',
-    reset: 'Tuffアカウントのパスワードがリセットされました。すべてのデバイスがログアウトされ、連携ツールのトークンは無効になりました。',
-    set: 'Tuffアカウントにパスワードが設定されました。すべてのデバイスがログアウトされました。',
+    subject: 'CrewMindのパスワードがリセットされました',
+    reset: 'CrewMindアカウントのパスワードがリセットされました。すべてのデバイスがログアウトされ、連携ツールのトークンは無効になりました。',
+    set: 'CrewMindアカウントにパスワードが設定されました。すべてのデバイスがログアウトされました。',
     thenSupport: (support: string) => `心当たりがない場合は、もう一度パスワードをリセットし、${support}にメールしてください。`,
     thenOwner: '心当たりがない場合は、もう一度パスワードをリセットし、このサーバーのオーナーに知らせてください。',
     again: 'パスワードをリセット',
   },
   setupTest: {
-    subject: 'Tuffからのテストメール',
-    line: 'Tuffサーバーのメールは正常に動いています。セットアップ画面から送信したメールです。',
-    open: 'Tuffを開く',
+    subject: 'CrewMindからのテストメール',
+    line: 'CrewMindサーバーのメールは正常に動いています。セットアップ画面から送信したメールです。',
+    open: 'CrewMindを開く',
   },
   instanceTest: {
-    subject: 'Tuffからのテストメール',
-    line: 'Tuffサーバーのメールは正常に動いています。サーバー設定からリクエストしたメールです。',
-    open: 'Tuffを開く',
+    subject: 'CrewMindからのテストメール',
+    line: 'CrewMindサーバーのメールは正常に動いています。サーバー設定からリクエストしたメールです。',
+    open: 'CrewMindを開く',
   },
   handOver: {
-    open: 'Tuffを開く',
+    open: 'CrewMindを開く',
     yours: 'あなたのワークスペース',
     them: '相手',
-    gaveSubject: 'Tuffのワークスペースを引き継ぎました',
+    gaveSubject: 'CrewMindのワークスペースを引き継ぎました',
     gave: (who: string, where: string) =>
       `${who}を「${where}」のオーナーにしました。あなたはメンバーになり、開けていたすべてのプロジェクトにそのまま参加しています。`,
     gaveThen: '心当たりがない場合は、相手に元に戻すよう頼み、パスワードを変更してください。',
-    tookSubject: 'Tuffのワークスペースのオーナーになりました',
+    tookSubject: 'CrewMindのワークスペースのオーナーになりました',
     took: (where: string) => `「${where}」のオーナーになりました。メンバーとすべてのプロジェクトを受け持ちます。`,
   },
   workspaceDeleted: {
-    open: 'Tuffを開く',
-    subject: 'Tuffのワークスペースが削除されました',
-    mineSubject: 'Tuffのワークスペースを削除しました',
+    open: 'CrewMindを開く',
+    subject: 'CrewMindのワークスペースが削除されました',
+    mineSubject: 'CrewMindのワークスペースを削除しました',
     gone: (place: string, by: string | null) =>
       by
         ? `${by}がワークスペース「${place}」を削除しました。プロジェクト、タスク、チャット、ファイルもすべて削除されました。`
@@ -227,10 +227,10 @@ export const SENT_JA: Sent = {
   signIn: {
     newSignIn: '新しいログイン',
     unknownDevice: '不明なデバイス',
-    app: 'Tuffアプリ',
+    app: 'CrewMindアプリ',
     on: (browser: string, system: string) => `${system}の${browser}`,
-    subject: 'Tuffアカウントに新しいログインがありました',
-    what: (where: string, when: string) => `${when}、${where}からTuffアカウントにログインがありました。`,
+    subject: 'CrewMindアカウントに新しいログインがありました',
+    what: (where: string, when: string) => `${when}、${where}からCrewMindアカウントにログインがありました。`,
     then: 'ご自身の場合は、何もする必要はありません。心当たりがない場合は、アカウントでそのデバイスをログアウトし、パスワードを変更してください。',
     review: 'デバイスを確認',
   },
@@ -238,19 +238,19 @@ export const SENT_JA: Sent = {
     madeLine: 'あなたのタスクと予定の非公開リンクが作成されました。心当たりがない場合は、設定 › カレンダーでオフにしてください。',
     unreadLine: '90日間どのカレンダーからも読み込まれなかったため、オフになりました。設定 › カレンダーで新しいリンクを取得してください。',
     signedOutLine: 'すべてのデバイスからログアウトしたため、オフになりました。設定 › カレンダーで新しいリンクを取得してください。',
-    madeSubject: 'Tuffアカウントのカレンダーリンクが作成されました',
-    madeWhat: 'Tuffのタスクと予定の非公開カレンダーリンクが作成されました。リンクを知っている人は誰でも、タイトルと日付を見られます。',
+    madeSubject: 'CrewMindアカウントのカレンダーリンクが作成されました',
+    madeWhat: 'CrewMindのタスクと予定の非公開カレンダーリンクが作成されました。リンクを知っている人は誰でも、タイトルと日付を見られます。',
     madeThen: '心当たりがない場合は、設定 › カレンダーでオフにし、ほかのデバイスからログアウトしてください。',
-    stoppedSubject: 'Tuffのカレンダーリンクが停止しました',
+    stoppedSubject: 'CrewMindのカレンダーリンクが停止しました',
     stoppedUnread:
-      '90日間どのカレンダーもTuffのカレンダーリンクを読み込まなかったため、リンクはオフになりました。カレンダーアプリには、このリンクから新しいタスクや予定が届かなくなります。',
+      '90日間どのカレンダーもCrewMindのカレンダーリンクを読み込まなかったため、リンクはオフになりました。カレンダーアプリには、このリンクから新しいタスクや予定が届かなくなります。',
     stoppedSignedOut:
-      'すべてのデバイスからログアウトしたため、Tuffのカレンダーリンクもオフになりました。カレンダーアプリには、このリンクから新しいタスクや予定が届かなくなります。',
+      'すべてのデバイスからログアウトしたため、CrewMindのカレンダーリンクもオフになりました。カレンダーアプリには、このリンクから新しいタスクや予定が届かなくなります。',
     stoppedThen: 'もう一度カレンダーに表示するには、設定 › カレンダーで新しいリンクを取得して登録してください。',
     open: 'カレンダー設定を開く',
   },
   digest: {
-    subject: (n: number) => `Tuffで${n}件の未読があります`,
+    subject: (n: number) => `CrewMindで${n}件の未読があります`,
     subjectBranded: (n: number) => `${n}件の未読があります`,
     hi: (name: string) => `${name}さん、まだ読んでいない内容です。`,
     more: (n: number, where: string) => `${where}にあと${n}件あります。`,
@@ -259,11 +259,11 @@ export const SENT_JA: Sent = {
     daily: '未読の内容を1日1回メールでお送りします。',
   },
   invite: {
-    subject: 'Tuffのワークスペースへの招待',
+    subject: 'CrewMindのワークスペースへの招待',
     subjectBranded: 'ワークスペースへの招待',
     someone: '誰か',
     theirs: '招待者のワークスペース',
-    invited: (sender: string, ws: string) => `${sender}があなたをTuffのワークスペース「${ws}」に招待しました。`,
+    invited: (sender: string, ws: string) => `${sender}があなたをCrewMindのワークスペース「${ws}」に招待しました。`,
     invitedBranded: (sender: string, ws: string) => `${sender}があなたをワークスペース「${ws}」に招待しました。`,
     project: (names: string[]) =>
       names.length === 1
@@ -271,7 +271,7 @@ export const SENT_JA: Sent = {
         : `次のプロジェクトにアクセスできるようになります：${names.map((n) => `「${n}」`).join('、')}。`,
     expires: (n: number) => `招待は${n}日後に期限切れになります。`,
     join: '招待を承諾',
-    sentWith: 'Tuffから送信されました。',
+    sentWith: 'CrewMindから送信されました。',
   },
   feedback: {
     subject: 'リクエストを確認してください',

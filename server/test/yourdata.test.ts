@@ -28,7 +28,7 @@ async function call(path: string, token: string, init: { method?: string; body?:
   return { status: r.status, headers: r.headers, body: (await r.json().catch(() => ({}))) as Record<string, unknown> }
 }
 
-test('a copy of what Tuff keeps is the person’s own, across their workspaces', async () => {
+test('a copy of what CrewMind keeps is the person’s own, across their workspaces', async () => {
   const { ctx, workspaceId, token } = await makeOwner()
   const p = await makeProject(ctx, workspaceId, 'Acme')
   const sam = await addPerson(ctx, workspaceId, 'member', [p])

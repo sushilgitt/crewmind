@@ -17,25 +17,25 @@ export const ERRORS_JA: ErrorWords = {
   exact: {
     /* A whole workspace moved. */
     'An export is already being made.': 'エクスポートはすでに作成中です。',
-    'Choose the .zip Tuff made.': 'Tuffで作成した.zipファイルを選んでください。',
-    'Couldn’t read that file. Choose the .zip Tuff made.': 'ファイルを読み込めませんでした。Tuffで作成した.zipファイルを選んでください。',
+    'Choose the .zip CrewMind made.': 'CrewMindで作成した.zipファイルを選んでください。',
+    'Couldn’t read that file. Choose the .zip CrewMind made.': 'ファイルを読み込めませんでした。CrewMindで作成した.zipファイルを選んでください。',
     'Only the owner can export the workspace.': 'ワークスペースをエクスポートできるのはオーナーだけです。',
     'Part of the archive is missing.': 'アーカイブの一部が見つかりません。',
     'That archive is too large to import here.': 'アーカイブが大きすぎるため、ここにはインポートできません。',
-    'That isn’t a Tuff archive.': 'Tuffのアーカイブではありません。',
+    'That isn’t a CrewMind archive.': 'CrewMindのアーカイブではありません。',
     'The file is still being read. Try again in a moment.': 'ファイルをまだ読み込んでいます。しばらくしてからもう一度お試しください。',
     'There’s nothing in that archive to import.': 'このアーカイブにはインポートするものがありません。',
     'These people were already invited.': 'この人たちはすでに招待されています。',
-    'This archive is from a newer version of Tuff. Update this server and try again.':
-      'このアーカイブは新しいバージョンのTuffで作成されています。このサーバーを更新してから、もう一度お試しください。',
+    'This archive is from a newer version of CrewMind. Update this server and try again.':
+      'このアーカイブは新しいバージョンのCrewMindで作成されています。このサーバーを更新してから、もう一度お試しください。',
     'You can export three times a day. Try again tomorrow.': 'エクスポートは1日3回までです。明日もう一度お試しください。',
     /* Mark all as read. */
     'One to five hundred room ids': 'チャットIDを1〜500個指定してください。',
-    'A schedule’s time is set by a person, in Tuff.': '予約の時刻は、人がTuffで設定します。',
+    'A schedule’s time is set by a person, in CrewMind.': '予約の時刻は、人がCrewMindで設定します。',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'ここではパスワードを使いません。メールで届いたコードでログインしてください。',
-    'Open Tuff at usetuff.com to change this.': 'これを変更するには、usetuff.comでTuffを開いてください。',
+    'Open CrewMind at usetuff.com to change this.': 'これを変更するには、usetuff.comでCrewMindを開いてください。',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'このページは存在しません。',
     'This page is paused. Try again later.': 'このページは一時停止中です。あとでもう一度お試しください。',
@@ -160,8 +160,8 @@ export const ERRORS_JA: ErrorWords = {
     /* Account: the name, the password, the address, the second factor, the data. */
     'Enter your name.': '名前を入力してください。',
     'Connected tools can’t change your password.': '連携ツールはパスワードを変更できません。',
-    'You can only manage your calendar link from Tuff itself, signed in.':
-      'カレンダーのリンクは、Tuffにログインした状態でのみ管理できます。',
+    'You can only manage your calendar link from CrewMind itself, signed in.':
+      'カレンダーのリンクは、CrewMindにログインした状態でのみ管理できます。',
     'Fill in both passwords.': '両方のパスワードを入力してください。',
     'Use at least 12 characters.': '12文字以上にしてください。',
     'Your account doesn’t have a password yet.': 'アカウントにはまだパスワードがありません。',
@@ -205,10 +205,10 @@ export const ERRORS_JA: ErrorWords = {
     'You are no longer in this workspace.': 'あなたはもうこのワークスペースにいません。',
     'Connected tools can’t change how you sign in.': '連携ツールはログイン方法を変更できません。',
     'This sign-in method isn’t set up.': 'このログイン方法は設定されていません。',
-    'Only the Tuff app can do this.': 'これはTuffアプリでのみ行えます。',
+    'Only the CrewMind app can do this.': 'これはCrewMindアプリでのみ行えます。',
     'Start again.': '最初からやり直してください。',
     'This took too long. Try again.': '時間がかかりすぎました。もう一度お試しください。',
-    'That account already signs in to another Tuff account.': 'このアカウントはすでに別のTuffアカウントのログインに使われています。',
+    'That account already signs in to another CrewMind account.': 'このアカウントはすでに別のCrewMindアカウントのログインに使われています。',
     'This is how you sign in. Set a password before removing it.':
       '今使っているログイン方法です。削除する前にパスワードを設定してください。',
     'Enter a valid email address.': '正しいメールアドレスを入力してください。',
@@ -316,31 +316,31 @@ export const ERRORS_JA: ErrorWords = {
     'Slack isn’t set up on this server.': 'このサーバーではSlackが設定されていません。',
     'That link has run out. Connect Slack again.': 'リンクの期限が切れました。もう一度Slackを接続してください。',
     'Slack didn’t confirm it. Try again.': 'Slackで確認できませんでした。もう一度お試しください。',
-    'That Slack workspace is connected to another Tuff workspace.': 'このSlackワークスペースは別のTuffワークスペースに接続されています。',
+    'That Slack workspace is connected to another CrewMind workspace.': 'このSlackワークスペースは別のCrewMindワークスペースに接続されています。',
     'Slack didn’t answer. Try again in a moment.': 'Slackから応答がありません。しばらくしてからもう一度お試しください。',
     'Connect Slack in the workspace’s settings first.': '先にワークスペースの設定でSlackを接続してください。',
-    'Slack stopped accepting Tuff. The owner connects it again in Settings.':
-      'SlackがTuffを受け付けなくなりました。オーナーが設定でもう一度接続してください。',
-    'Tuff can’t post in that channel. In a private channel, add the app first.':
-      'Tuffはこのチャンネルに投稿できません。プライベートチャンネルの場合は、先にアプリを追加してください。',
+    'Slack stopped accepting CrewMind. The owner connects it again in Settings.':
+      'SlackがCrewMindを受け付けなくなりました。オーナーが設定でもう一度接続してください。',
+    'CrewMind can’t post in that channel. In a private channel, add the app first.':
+      'CrewMindはこのチャンネルに投稿できません。プライベートチャンネルの場合は、先にアプリを追加してください。',
     'GitHub isn’t set up on this server.': 'このサーバーではGitHubが設定されていません。',
     'That link has run out. Connect GitHub again.': 'リンクの期限が切れました。もう一度GitHubを接続してください。',
     'That installation isn’t one this workspace started.': 'このワークスペースが始めたインストールではありません。',
     'That GitHub account is connected to another workspace.': 'このGitHubアカウントは別のワークスペースに接続されています。',
     'Connect GitHub in the workspace’s settings first.': '先にワークスペースの設定でGitHubを接続してください。',
-    'The Tuff app can’t see that repository.': 'Tuffアプリからこのリポジトリが見えません。',
+    'The CrewMind app can’t see that repository.': 'CrewMindアプリからこのリポジトリが見えません。',
     'Type the repository’s full name to confirm: it’s public, and so will everything synced to it be.':
       '確認のため、リポジトリのフルネームを入力してください。公開リポジトリなので、同期されるものもすべて公開されます。',
     'GitHub didn’t confirm it. Try again.': 'GitHubで確認できませんでした。もう一度お試しください。',
     'That GitHub account is linked to somebody else.': 'このGitHubアカウントは別の人に紐付いています。',
-    'Connect your own GitHub in Account settings first, so Tuff can see this installation is yours.':
-      'このインストールがあなたのものだとTuffが確認できるよう、先にアカウント設定であなたのGitHubを接続してください。',
+    'Connect your own GitHub in Account settings first, so CrewMind can see this installation is yours.':
+      'このインストールがあなたのものだとCrewMindが確認できるよう、先にアカウント設定であなたのGitHubを接続してください。',
     'Connect your own GitHub with access to that repository to link it.':
       '紐付けるには、このリポジトリにアクセスできるあなたのGitHubを接続してください。',
     'Waiting for GitHub. Try again in a moment.': 'GitHubを待っています。しばらくしてからもう一度お試しください。',
     /* `http/pullMerge.ts`: Approve & merge on a task's pull request. */
     'Only you can merge, signed in here.': 'マージできるのは、ここにログインしているご本人だけです。',
-    'Connect your GitHub to merge from Tuff.': 'TuffからマージするにはGitHubを接続してください。',
+    'Connect your GitHub to merge from CrewMind.': 'CrewMindからマージするにはGitHubを接続してください。',
     'Say merge: true, a method (squash, merge or rebase) and the head commit.':
       'merge: true、方法（squash、merge、rebase）、headのコミットを指定してください。',
     'This can’t be merged now.': '今はマージできません。',
@@ -374,7 +374,7 @@ export const ERRORS_JA: ErrorWords = {
       'GitLabかGiteaを選び、リポジトリのアドレスとアクセストークンを入力してください。',
     'That isn’t a repository address. Use one like https://gitlab.com/group/project.':
       'リポジトリのアドレスではありません。https://gitlab.com/group/projectのようなアドレスを使ってください。',
-    'Tuff can’t reach addresses on a private network from here.': 'Tuffはここからプライベートネットワーク上のアドレスに接続できません。',
+    'CrewMind can’t reach addresses on a private network from here.': 'CrewMindはここからプライベートネットワーク上のアドレスに接続できません。',
     'Use an https address.': 'httpsのアドレスを使ってください。',
     'Couldn’t reach that server. Check the address and try again.':
       'サーバーに接続できませんでした。アドレスを確認して、もう一度お試しください。',
@@ -605,22 +605,22 @@ export const ERRORS_JA: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'このサーバーは別のメールアドレスで設定されています。OWNER_EMAILのメールアドレスを使ってください。',
     'That’s the development account. Use your own email.': '開発用のアカウントです。ご自身のメールアドレスを使ってください。',
-    'Write the sender as tuff@example.com or Tuff <tuff@example.com>.':
-      '送信者はtuff@example.comかTuff <tuff@example.com>の形式で入力してください。',
+    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
+      '送信者はtuff@example.comかCrewMind <tuff@example.com>の形式で入力してください。',
     'That isn’t a Resend API key.': 'ResendのAPIキーではありません。',
     'Write the server as smtp.example.com, without smtp:// or a port.':
       'サーバーはsmtp://やポートを付けずに、smtp.example.comの形式で入力してください。',
     'Use port 465, 587, 25 or 2525.': 'ポートは465、587、25、2525のいずれかを使ってください。',
-    'Without TLS, Tuff only sends through a server on this machine or its own network, with no user or password.':
-      'TLSなしの場合、Tuffはユーザー名とパスワードなしで、このマシンか同じネットワーク上のサーバーからのみ送信します。',
+    'Without TLS, CrewMind only sends through a server on this machine or its own network, with no user or password.':
+      'TLSなしの場合、CrewMindはユーザー名とパスワードなしで、このマシンか同じネットワーク上のサーバーからのみ送信します。',
     'Mail is set by the server’s environment. Change SMTP_URL or RESEND_API_KEY there.':
       'メールはサーバーの環境変数で設定されています。そこでSMTP_URLかRESEND_API_KEYを変更してください。',
     'Enter the password. It’s asked again when the server or the user changes.':
       'パスワードを入力してください。サーバーかユーザーが変わると、もう一度入力が必要です。',
     'Enter the API key.': 'APIキーを入力してください。',
     'Couldn’t find that server. Check its name.': 'サーバーが見つかりませんでした。名前を確認してください。',
-    'That server is on a private network. Tuff sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
-      'このサーバーはプライベートネットワーク上にあります。サーバーでSMTP_ALLOW_PRIVATE=1が設定されていない限り、Tuffは公開メールサーバーにのみ送信します。',
+    'That server is on a private network. CrewMind sends only to public mail servers unless SMTP_ALLOW_PRIVATE=1 is set on the server.':
+      'このサーバーはプライベートネットワーク上にあります。サーバーでSMTP_ALLOW_PRIVATE=1が設定されていない限り、CrewMindは公開メールサーバーにのみ送信します。',
     'Not allowed.': '許可されていません。',
     /* Read only, and a project's AI budget. */
     'Only whoever connected this agent can give it full access.': 'フルアクセスを与えられるのは、このエージェントを接続した人だけです。',

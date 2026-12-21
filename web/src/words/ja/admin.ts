@@ -2,7 +2,7 @@ import type * as en from '../admin.js'
 import type { Words } from '../../data/words.js'
 
 export const ADMIN: Words<typeof en.ADMIN> = {
-  webhooksHint: 'ワークスペースのすべての変更をURLに送信します。送信ごとに署名が付くので、受け取る側はTuffから届いたものか確認できます。',
+  webhooksHint: 'ワークスペースのすべての変更をURLに送信します。送信ごとに署名が付くので、受け取る側はCrewMindから届いたものか確認できます。',
   lastResponse: (status: number) => `最後の応答：${status}`,
   noDeliveries: 'まだ送信はありません',
   off: 'オフ',

@@ -8,7 +8,7 @@ import { planNamed } from './crewmind/plans.js'
 const PlanScreen = lazy(() => import('./crewmind/Plan.jsx').then((m) => ({ default: m.Plan })))
 
 /*
- * CrewMind: Tuff's community edition with plans.
+ * CrewMind: CrewMind's community edition with plans.
  *
  * What `crewmind/` holds is drawn through this file and nowhere else: the
  * workspace's plan in its settings, with the press that moves it up or

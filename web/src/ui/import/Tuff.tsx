@@ -8,7 +8,7 @@ import { Button, Hairline } from '../kit.jsx'
 import type { PanelProps } from './KeyImport.jsx'
 
 /**
- * Another Tuff's export brought in whole.
+ * Another CrewMind's export brought in whole.
  *
  * The file is uploaded as it is and checked; the worker reads it through
  * for what it would add, and this shows that — each project with its
@@ -103,7 +103,7 @@ export function tuffReport(r: Record<string, number>): { came: string | null; le
   return { came: came.length ? F.broughtAll(came) : null, left }
 }
 
-export function Tuff({ onStarted }: PanelProps) {
+export function CrewMind({ onStarted }: PanelProps) {
   const input = useRef<HTMLInputElement>(null)
   const [runs, setRuns] = useState<Run[]>(() => known<{ imports: Run[] }>(TUFF_IMPORTS)?.imports ?? [])
   const [busy, setBusy] = useState<'uploading' | 'starting' | 'inviting' | null>(null)

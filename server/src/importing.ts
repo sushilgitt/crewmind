@@ -4,7 +4,7 @@
 
 /* All eight at once, so no two builders edit them (`more-imports.md`,
    "Base A"); a source is here before it can be started. */
-/* And `tuff`: another Tuff's archive of a whole workspace, read by the
+/* And `tuff`: another CrewMind's archive of a whole workspace, read by the
    worker from the upload it keeps. */
 export type Source = 'linear' | 'jira' | 'asana' | 'plane' | 'clickup' | 'trello' | 'notion' | 'confluence' | 'tuff'
 export const NAME: Record<Source, string> = {
@@ -16,7 +16,7 @@ export const NAME: Record<Source, string> = {
   trello: 'Trello',
   notion: 'Notion',
   confluence: 'Confluence',
-  tuff: 'Tuff',
+  tuff: 'CrewMind',
 }
 /** Read in the browser from an export the person chose: no key, no worker. */
 export const FROM_FILE: readonly Source[] = ['trello', 'notion']
