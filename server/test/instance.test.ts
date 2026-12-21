@@ -1682,3 +1682,100 @@ test('owners read whether the server is working; a member, another workspace and
     await owner`delete from instance_owner where actor_id = ${mine.actor_id}`.catch(() => {})
   }
 })
+
+test('an upgrade is asked for, and the server’s owner approves or declines it', async () => {
+  asCommunity()
+  const [first] = await owners()
+  const ownerToken = await bearerOf(first!)
+  const was = process.env.BILLING_MODE
+  process.env.BILLING_MODE = 'approval'
+  const s = uid()
+  const made: string[] = []
+  try {
+    /* Somebody who signed up: their own workspace, on Free, and no owner of the server. */
+    const them = await registerUser({
+      email: `asks${s}@example.com`,
+      password: 'correct-horse-battery-staple',
+      name: `Asks ${s.slice(0, 4)}`,
+      workspace_name: `Asking ${s.slice(0, 4)}`,
+      workspace_slug: `asking-${s}`,
+    })
+    made.push(`asking-${s}`)
+    const theirs = them.access_token
+    const planOf = async () => (await owner<{ plan: string }[]>`select plan from workspace where id = ${them.workspace_id}`)[0]!.plan
+    assert.equal(await planOf(), 'solo')
+
+    const read = await call('/api/billing', { token: theirs })
+    assert.equal(read.status, 200, JSON.stringify(read.body))
+    assert.equal(read.body.mode, 'approval')
+    assert.equal(read.body.request, null)
+    assert.equal(read.body.requests, null, 'the server’s requests are its owners’ to read')
+
+    /* Up is a request: nothing moves. */
+    const asked = await call('/api/billing/plan', { token: theirs, body: { plan: 'team', period: 'month' } })
+    assert.equal(asked.status, 202, JSON.stringify(asked.body))
+    assert.deepEqual(asked.body.requested, { plan: 'team', period: 'month' })
+    assert.equal(await planOf(), 'solo')
+    assert.equal((await call('/api/billing', { token: theirs })).body.request?.plan, 'team')
+    assert.equal((await call('/api/me', { token: theirs })).body.plan, 'solo')
+
+    /* Asking again changes what is asked for; one waits. */
+    assert.equal((await call('/api/billing/plan', { token: theirs, body: { plan: 'company', period: 'year' } })).status, 202)
+    const [n] = await owner<{ n: number }[]>`select count(*)::int as n from plan_request where workspace_id = ${them.workspace_id} and status = 'pending'`
+    assert.equal(n!.n, 1)
+
+    /* The server's owner reads it, from their own workspace; the asker cannot answer it. */
+    const list = await call('/api/billing', { token: ownerToken })
+    assert.equal(list.status, 200, JSON.stringify(list.body))
+    assert.equal(list.body.mode, 'test', 'the server’s owner changes plans with a press')
+    const mine = (list.body.requests as { id: string; plan: string; period: string; workspace: { slug: string; plan: string } }[]).find(
+      (r) => r.workspace.slug === `asking-${s}`,
+    )
+    assert.ok(mine, 'the request is in the owner’s list')
+    assert.equal(mine.plan, 'company')
+    assert.equal(mine.period, 'year')
+    assert.equal(mine.workspace.plan, 'solo')
+    assert.equal((await call(`/api/billing/requests/${mine.id}`, { token: theirs, body: { approve: true } })).status, 403)
+    assert.equal(await planOf(), 'solo')
+
+    /* Declined: it stays, and nothing waits. */
+    const no = await call(`/api/billing/requests/${mine.id}`, { token: ownerToken, body: { approve: false } })
+    assert.equal(no.status, 200, JSON.stringify(no.body))
+    assert.equal(await planOf(), 'solo')
+    assert.equal((await call('/api/billing', { token: theirs })).body.request, null)
+    /* And is not answered twice. */
+    assert.equal((await call(`/api/billing/requests/${mine.id}`, { token: ownerToken, body: { approve: true } })).status, 404)
+    assert.equal(await planOf(), 'solo')
+
+    /* Asked again and withdrawn. */
+    assert.equal((await call('/api/billing/plan', { token: theirs, body: { plan: 'team' } })).status, 202)
+    assert.equal((await call('/api/billing/request', { method: 'DELETE', token: theirs })).status, 200)
+    assert.equal((await call('/api/billing', { token: theirs })).body.request, null)
+
+    /* Asked again and approved: the plan and what it holds are on. */
+    assert.equal((await call('/api/billing/plan', { token: theirs, body: { plan: 'team' } })).status, 202)
+    const again = ((await call('/api/billing', { token: ownerToken })).body.requests as { id: string; workspace: { slug: string } }[]).find(
+      (r) => r.workspace.slug === `asking-${s}`,
+    )
+    const yes = await call(`/api/billing/requests/${again!.id}`, { token: ownerToken, body: { approve: true } })
+    assert.equal(yes.status, 200, JSON.stringify(yes.body))
+    assert.equal(yes.body.plan, 'team')
+    assert.equal(await planOf(), 'team')
+    const now = await call('/api/billing', { token: theirs })
+    assert.equal(now.body.plan, 'team')
+    assert.equal(now.body.request, null)
+    assert.equal(now.body.subscription?.plan, 'team')
+    assert.equal(now.body.usage.people_max, 25)
+    assert.ok(((await call('/api/me', { token: theirs })).body.can as string[]).includes('agent.use'))
+
+    /* Down needs nobody's leave. */
+    const down = await call('/api/billing/plan', { token: theirs, body: { plan: 'solo' } })
+    assert.equal(down.status, 200, JSON.stringify(down.body))
+    assert.equal(await planOf(), 'solo')
+  } finally {
+    if (was === undefined) delete process.env.BILLING_MODE
+    else process.env.BILLING_MODE = was
+    asCommunity()
+    if (made.length) await owner`update workspace set deleted_at = now() where slug = any(${made})`
+  }
+})

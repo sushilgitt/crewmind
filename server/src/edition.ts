@@ -168,8 +168,10 @@ export const edition: Edition = {
     await sayHowToClaim(sql)
     if (billingMode() === 'test') {
       console.log('[billing] Test mode: a workspace’s owner changes its plan with a press and nobody is charged.')
+    } else if (billingMode() === 'approval') {
+      console.log('[billing] Upgrades are asked for: a workspace’s owner requests a plan and the server’s owner approves it in Settings → Plan.')
     } else {
-      console.log('[billing] No payment provider is set up: plans cannot be changed. BILLING_MODE=test turns on test mode.')
+      console.log('[billing] Plans cannot be changed (BILLING_MODE=off), except by the server’s owner.')
     }
   },
   /* Nothing counted, nothing kept, nothing sent: whoever runs it can read

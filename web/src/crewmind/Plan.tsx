@@ -11,10 +11,26 @@ import { PLANS, planNamed, priceOf, rankOf, type Period, type PlanKey } from './
  * with the press that moves to each: up, down, or back to Free. The server
  * decides (`crewmind/billing.ts`): it refuses a plan that holds fewer
  * people than the workspace has, and says so in words shown here.
+ *
+ * Where upgrades are asked for (`mode: 'approval'`), the press up leaves a
+ * request and the row says it is waiting; down is still a press. To one of
+ * the server's owners the screen also lists every request on the server,
+ * with the two answers.
  */
 type Billing = {
   plan: string
-  mode: 'test' | 'off'
+  mode: 'test' | 'approval' | 'off'
+  request: { plan: string; period: Period; asked_at: string } | null
+  requests:
+    | {
+        id: string
+        workspace: { name: string; slug: string; plan: string; people: number }
+        plan: string
+        period: Period
+        asked_at: string
+        asked_by: { name: string | null; email: string | null }
+      }[]
+    | null
   usage: { people: number; held: number; people_max: number | null; bytes: number; bytes_max: number | null }
   subscription: { plan: string; period: Period; status: string; renews_at: string | null; cancel_at_period_end: boolean } | null
 }
@@ -56,6 +72,8 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
   /* A move down, asked about before it is made. */
   const [asking, setAsking] = useState<PlanKey | null>(null)
   const [said, setSaid] = useState<string | null>(null)
+  /* The request being answered or withdrawn, while the server answers. */
+  const [answering, setAnswering] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -90,6 +108,35 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
     }
   }
 
+  async function withdraw() {
+    setAnswering('mine')
+    setSaid(null)
+    try {
+      await api('/billing/request', { method: 'DELETE' })
+      await load()
+    } catch (e) {
+      setSaid(e instanceof Refused && e.message ? e.message : 'The request couldn’t be cancelled. Try again.')
+    } finally {
+      setAnswering(null)
+    }
+  }
+
+  async function answer(id: string, approve: boolean) {
+    setAnswering(id)
+    setSaid(null)
+    try {
+      await api(`/billing/requests/${id}`, { method: 'POST', body: JSON.stringify({ approve }) })
+      await load()
+      /* It may have been this very workspace's. */
+      await onChanged?.()
+    } catch (e) {
+      setSaid(e instanceof Refused && e.message ? e.message : 'The request couldn’t be answered. Try again.')
+      await load()
+    } finally {
+      setAnswering(null)
+    }
+  }
+
   if (failed && !billing) {
     return (
       <section className="mt-9 flex flex-col gap-3">
@@ -109,6 +156,9 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
   const current = planNamed(billing.plan)
   const sub = billing.subscription
   const off = billing.mode === 'off'
+  const asks = billing.mode === 'approval'
+  const waiting = billing.request
+  const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })
   const renews = sub?.renews_at
     ? new Date(sub.renews_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
     : null
@@ -155,6 +205,55 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
         </Panel>
       </section>
 
+      {billing.requests && (
+        <section className="mt-9 flex flex-col gap-3" data-testid="plan-requests">
+          <SectionHead>Upgrade requests</SectionHead>
+          <p className="text-sm leading-[1.5] text-ink-3">
+            You own this server, so workspaces’ requests for a higher plan come to you. Approving one moves that workspace to the plan at
+            once.
+          </p>
+          <Panel>
+            {billing.requests.length === 0 && <Line testId="plan-requests-none" label="No requests are waiting" />}
+            {billing.requests.map((r, i) => (
+              <div key={r.id} className="contents" data-testid={`plan-request-${r.workspace.slug}`}>
+                {i > 0 && <Hairline inset={16} />}
+                <Line
+                  label={
+                    <span className="flex flex-wrap items-baseline gap-2">
+                      <span className="font-medium">{r.workspace.name}</span>
+                      <span className="text-ink-2">
+                        {planNamed(r.workspace.plan)?.name ?? r.workspace.plan} → {planNamed(r.plan)?.name ?? r.plan},{' '}
+                        {r.period === 'year' ? 'yearly' : 'monthly'}
+                      </span>
+                    </span>
+                  }
+                  hint={`Asked by ${r.asked_by.name ?? 'somebody'}${r.asked_by.email ? ` (${r.asked_by.email})` : ''} on ${day(r.asked_at)} · ${r.workspace.people} ${r.workspace.people === 1 ? 'person' : 'people'}`}
+                >
+                  <button
+                    data-testid={`plan-decline-${r.workspace.slug}`}
+                    disabled={answering !== null}
+                    className={pill}
+                    style={quietLook}
+                    onClick={() => void answer(r.id, false)}
+                  >
+                    Decline
+                  </button>
+                  <button
+                    data-testid={`plan-approve-${r.workspace.slug}`}
+                    disabled={answering !== null}
+                    className={pill}
+                    style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
+                    onClick={() => void answer(r.id, true)}
+                  >
+                    {answering === r.id ? 'Saving…' : 'Approve'}
+                  </button>
+                </Line>
+              </div>
+            ))}
+          </Panel>
+        </section>
+      )}
+
       <section className="mt-9 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <SectionHead>Change plan</SectionHead>
@@ -176,7 +275,16 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
         </div>
         {billing.mode === 'test' && (
           <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-test-mode">
-            Billing is in test mode: changing the plan takes effect at once and nobody is charged.
+            {billing.requests
+              ? 'You own this server, so changing this workspace’s plan takes effect at once and nobody is charged.'
+              : 'Billing is in test mode: changing the plan takes effect at once and nobody is charged.'}
+          </p>
+        )}
+        {asks && (
+          <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-approval">
+            {waiting
+              ? `You asked for ${planNamed(waiting.plan)?.name ?? waiting.plan} on ${day(waiting.asked_at)}. It is waiting for approval, and you’ll get an email when it is answered.`
+              : 'Upgrades are approved by CrewMind: request a plan and you’ll get an email when it is on. Moving down takes effect at once.'}
           </p>
         )}
         {off && (
@@ -210,6 +318,21 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                     <span className="text-sm text-ink-3" data-testid="plan-here">
                       Current plan
                     </span>
+                  ) : asks && waiting?.plan === p.key ? (
+                    <>
+                      <span className="text-sm text-ink-2" data-testid="plan-waiting">
+                        Waiting for approval
+                      </span>
+                      <button
+                        data-testid="plan-withdraw"
+                        disabled={answering !== null}
+                        className={pill}
+                        style={quietLook}
+                        onClick={() => void withdraw()}
+                      >
+                        Cancel request
+                      </button>
+                    </>
                   ) : asking === p.key ? (
                     <>
                       <span className="text-sm text-ink-2">Move down to {p.name}?</span>
@@ -234,11 +357,15 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                       onClick={() => (up || otherPeriod ? void move(p.key) : setAsking(p.key))}
                     >
                       {busy
-                        ? 'Changing…'
+                        ? asks && up
+                          ? 'Sending…'
+                          : 'Changing…'
                         : otherPeriod
                           ? `Switch to ${period === 'year' ? 'yearly' : 'monthly'}`
                           : up
-                            ? 'Upgrade'
+                            ? asks
+                              ? 'Request upgrade'
+                              : 'Upgrade'
                             : 'Downgrade'}
                     </button>
                   )}

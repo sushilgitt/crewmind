@@ -9,7 +9,11 @@ const HOLDS =
   /^That plan holds (\d+) people and this workspace has (\d+), counting invitations that are waiting\. Remove people or cancel invitations first\.$/
 
 export const ERRORS_FR: Record<string, string> = {
-  'Only the workspace’s owner can see or change its plan.': 'Seul le propriétaire de l’espace de travail peut voir ou modifier son forfait.',
+  'Only the server’s owner can answer a plan request.': 'Seul le propriétaire du serveur peut répondre à une demande de forfait.',
+  'Say whether to approve the request.': 'Indiquez s’il faut approuver la demande.',
+  'That request isn’t waiting any more.': 'Cette demande n’est plus en attente.',
+  'Only the workspace’s owner can see or change its plan.':
+    'Seul le propriétaire de l’espace de travail peut voir ou modifier son forfait.',
   'Choose one of the plans.': 'Choisissez l’un des forfaits.',
   'Billing isn’t set up yet, so plans can’t be changed here. Write to us and we’ll help.':
     'La facturation n’est pas encore configurée, le forfait ne peut donc pas être modifié ici. Écrivez-nous et nous vous aiderons.',
@@ -34,6 +38,9 @@ export const ERRORS_FR_LIKE: Like = [
 ]
 
 export const ERRORS_PT: Record<string, string> = {
+  'Only the server’s owner can answer a plan request.': 'Só o proprietário do servidor pode responder a um pedido de plano.',
+  'Say whether to approve the request.': 'Diga se o pedido deve ser aprovado.',
+  'That request isn’t waiting any more.': 'Esse pedido já não está à espera.',
   'Only the workspace’s owner can see or change its plan.': 'Só o proprietário do espaço de trabalho pode ver ou alterar o plano.',
   'Choose one of the plans.': 'Escolha um dos planos.',
   'Billing isn’t set up yet, so plans can’t be changed here. Write to us and we’ll help.':
