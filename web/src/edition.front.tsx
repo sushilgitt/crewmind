@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import type { WebFront } from './editionShape.js'
+import { SIZES, shot } from './crewmind/shots.js'
 
 /*
  * CrewMind's public pages, in front of the app: the front page at `/` for
@@ -25,6 +26,21 @@ export const front: WebFront = {
     if (at === '/privacy') return <Privacy signedIn={signedIn} />
     return null
   },
-  boot: () => {},
+  /* Somebody arriving at the front page: its code and its first picture
+     asked for now, beside each other, rather than one after the other once
+     the page has been drawn. */
+  boot(path, signedIn) {
+    if (path !== '/' || signedIn) return
+    void import('./crewmind/Landing.jsx')
+    const first = shot('board')
+    const link = document.createElement('link')
+    link.rel = 'preload'
+    link.as = 'image'
+    link.href = first.src
+    link.imageSrcset = first.srcSet
+    link.imageSizes = SIZES.wide
+    link.fetchPriority = 'high'
+    document.head.append(link)
+  },
   away: () => null,
 }

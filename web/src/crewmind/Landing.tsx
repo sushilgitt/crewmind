@@ -1,6 +1,7 @@
 import { Site } from './Site.jsx'
 import { DETAILS } from './details.js'
 import { PlanCards } from './PlanCards.jsx'
+import { SIZES, shot, type ShotName } from './shots.js'
 
 /*
  * CrewMind's front page — `/`, for somebody with no session: what the app
@@ -8,12 +9,12 @@ import { PlanCards } from './PlanCards.jsx'
  * `/` is their workspace.
  *
  * The pictures are the app itself, in its dark theme, on the sample
- * workspace (`web/public/landing/shots`), so nothing here shows a screen
+ * workspace (`shots/`, by way of `shots.ts`), so nothing here shows a screen
  * the app does not have. The plans' limits are `/pricing`'s to say.
  */
 const SHOT = { width: 2160, height: 1350 }
 
-const TOUR: { tag: string; name: string; about: string; points: string[]; shot: string; alt: string }[] = [
+const TOUR: { tag: string; name: string; about: string; points: string[]; shot: ShotName; alt: string }[] = [
   {
     tag: 'Timeline',
     name: 'See the whole plan on one screen',
@@ -81,7 +82,8 @@ const SHINE = {
 } as const
 
 /** A screen of the app, in a window's frame. */
-function Shot({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
+function Shot({ name, alt, eager = false }: { name: ShotName; alt: string; eager?: boolean }) {
+  const picture = shot(name)
   return (
     <div
       className="overflow-hidden rounded-[14px] bg-surface"
@@ -93,7 +95,10 @@ function Shot({ name, alt, eager = false }: { name: string; alt: string; eager?:
         ))}
       </div>
       <img
-        src={`/landing/shots/${name}.jpg`}
+        src={picture.src}
+        srcSet={picture.srcSet}
+        sizes={eager ? SIZES.wide : SIZES.beside}
+        fetchPriority={eager ? 'high' : 'auto'}
         alt={alt}
         width={SHOT.width}
         height={SHOT.height}
@@ -127,7 +132,6 @@ export function Landing() {
             className="mx-auto h-full w-[1100px] max-w-full"
             style={{
               background: 'radial-gradient(closest-side, rgb(0 122 255 / 0.28), rgb(124 58 237 / 0.12) 55%, transparent 75%)',
-              filter: 'blur(20px)',
             }}
           />
         </div>
