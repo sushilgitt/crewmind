@@ -1,6 +1,6 @@
 import { Site } from './Site.jsx'
 import { DETAILS } from './details.js'
-import { PLANS, priceOf } from './plans.js'
+import { PlanCards } from './PlanCards.jsx'
 
 /*
  * CrewMind's front page — `/`, for somebody with no session: what the app
@@ -239,24 +239,8 @@ export function Landing() {
           </h2>
           <p className="text-lg leading-[1.5] text-ink-2">Not per person. Start free, and move up or down whenever you like.</p>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PLANS.map((p) => (
-            <a
-              key={p.key}
-              href="/pricing"
-              className="flex flex-col gap-2 rounded-[16px] bg-surface p-6"
-              style={{ boxShadow: p.key === 'team' ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px var(--line)' }}
-            >
-              <span className="text-xl font-semibold">{p.name}</span>
-              <span className="flex items-baseline gap-2">
-                <span className="text-display font-semibold" style={tight}>
-                  {priceOf(p, 'month')}
-                </span>
-                {p.month > 0 && <span className="text-sm text-ink-3">a month</span>}
-              </span>
-              <span className="text-base text-ink-2">{p.people}</span>
-            </a>
-          ))}
+        <div className="mt-8">
+          <PlanCards signedIn={false} />
         </div>
       </section>
 
