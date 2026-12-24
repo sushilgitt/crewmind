@@ -1,11 +1,8 @@
 /*
  * Who CrewMind is, for the pages that have to say so — the terms, the
- * privacy policy and the foot of the site.
- *
- * Anything left in [square brackets] is still to be filled in, and is shown
- * on the public pages exactly as written here.
+ * privacy policy, the refund policy and the foot of the site.
  */
-const email = ''
+const email = 'hello@crewmind.us'
 const phone = '+1 (659) 229-0232'
 
 export const DETAILS = {
@@ -24,8 +21,12 @@ export const DETAILS = {
   /** How the documents say to reach us: “… : {reach}.” and “To use any of these, {ask}.” */
   reach: email ? `${email}, or Customer Care on ${phone}` : `Customer Care on ${phone}`,
   ask: email ? `write to ${email} or call Customer Care on ${phone}` : `call Customer Care on ${phone}`,
-  /** Whose law the terms are read under, and where a dispute is heard. */
-  law: '[state or country of governing law]',
+  /** The US state whose law the terms are read under: the one the LLC is registered in. Empty until it is known: the terms then name none. */
+  state: '',
+  /** The open-source project this is a changed version of, and where the source of the version we run is, as its license asks. */
+  basedOn: 'Tuff',
+  original: 'https://github.com/usetuff/tuff',
+  source: 'https://github.com/sushilgitt/crewmind',
   /** The day these documents last changed. */
-  updated: '21 December 2026',
+  updated: '24 December 2026',
 }

@@ -1,15 +1,24 @@
+import type { ReactNode } from 'react'
 import { Site } from './Site.jsx'
 import { DETAILS as D } from './details.js'
 
 /*
- * The terms of service and the privacy policy — `/terms` and `/privacy`,
- * read by anybody.
+ * The terms of service, the privacy policy and the refund policy —
+ * `/terms`, `/privacy` and `/refunds`, read by anybody.
  *
  * A DRAFT, not legal advice: standard terms for software sold as a
  * service, written to match what CrewMind does, with the company's own
  * details read from `details.ts`. Have them reviewed before launch.
  */
-type Part = { head: string; body: (string | string[])[] }
+type Part = { head: string; body: (ReactNode | string[])[] }
+
+function To({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className="underline underline-offset-4">
+      {children}
+    </a>
+  )
+}
 
 function Document({ title, signedIn, intro, parts }: { title: string; signedIn: boolean; intro: string; parts: Part[] }) {
   return (
@@ -28,16 +37,16 @@ function Document({ title, signedIn, intro, parts }: { title: string; signedIn: 
               {i + 1}. {part.head}
             </h2>
             {part.body.map((b, j) =>
-              typeof b === 'string' ? (
-                <p key={j} className="text-md leading-[1.7] text-ink-2">
-                  {b}
-                </p>
-              ) : (
+              Array.isArray(b) ? (
                 <ul key={j} className="flex list-disc flex-col gap-2 pl-6 text-md leading-[1.7] text-ink-2">
-                  {b.map((line) => (
+                  {b.map((line: string) => (
                     <li key={line}>{line}</li>
                   ))}
                 </ul>
+              ) : (
+                <p key={j} className="text-md leading-[1.7] text-ink-2">
+                  {b}
+                </p>
               ),
             )}
           </section>
@@ -75,7 +84,11 @@ const TERMS: Part[] = [
       `${D.product} has a free plan and paid plans, described on the pricing page. Each plan holds a workspace to a number of people and an amount of storage, and the free plan does not include AI agents, API tokens or a feedback page.`,
       'A paid plan is charged in advance for each month or year, in US dollars, and renews for the same period until it is cancelled. Prices do not include taxes we are required to collect, which are added where they apply.',
       'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a plan that holds fewer people than it has. Files above a lower plan’s storage are kept, and the workspace takes no new files until it is under the limit.',
-      'Except where the law requires otherwise, payments are not refunded for a period that has already begun.',
+      <>
+        If you ask within 7 days of your first payment, we will refund it in full. Later payments are not refunded for a period that has
+        already begun, except where the law requires it. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>. If you see a
+        charge you do not recognize, contact {D.email} and we will look into it.
+      </>,
       'We may change prices or what a plan includes. We will tell the owner by email at least 30 days before a change that affects a plan they pay for, and it takes effect at the next renewal.',
     ],
   },
@@ -108,7 +121,11 @@ const TERMS: Part[] = [
   {
     head: 'The software',
     body: [
-      `${D.product} is built on CrewMind, open-source software released under the GNU Affero General Public License, version 3. That license, and not these terms, governs the source code; these terms govern the service we run with it.`,
+      <>
+        {D.product} is based on <To href={D.original}>{D.basedOn}</To>, open-source software released under the GNU Affero General Public
+        License, version 3. The source code of the version we run is available at <To href={D.source}>{D.source}</To>. That license, and not
+        these terms, governs the source code; these terms govern the service we run with it.
+      </>,
     ],
   },
   {
@@ -139,7 +156,11 @@ const TERMS: Part[] = [
   {
     head: 'Law and contact',
     body: [
-      `These terms are governed by the laws of ${D.law}, and its courts hear any dispute about them, unless the law where you live says otherwise.`,
+      ...(D.state
+        ? [
+            `These terms are governed by the laws of the State of ${D.state}, USA, and its courts hear any dispute about them, unless the law where you live says otherwise.`,
+          ]
+        : []),
       `Questions about these terms: ${D.reach}.`,
     ],
   },
@@ -232,6 +253,45 @@ const PRIVACY: Part[] = [
     ],
   },
 ]
+
+const REFUNDS: Part[] = [
+  {
+    head: 'Renewal',
+    body: ['A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it.'],
+  },
+  {
+    head: 'Cancelling',
+    body: [
+      'You can cancel a paid plan at any time in Settings → Plan. Your plan stays active until the end of the paid period, and you will not be charged again.',
+    ],
+  },
+  {
+    head: 'Refunds',
+    body: [
+      'If you ask within 7 days of your first payment, we will refund it in full. Later payments are not refunded for a period that has already begun, except where the law requires it.',
+    ],
+  },
+  {
+    head: 'How to ask',
+    body: [
+      <>
+        For a refund or a billing problem, email <To href={`mailto:${D.email}`}>{D.email}</To>. We reply within 2 business days. Approved
+        refunds go to the original payment method, usually within 5–10 business days.
+      </>,
+    ],
+  },
+]
+
+export function Refunds({ signedIn }: { signedIn: boolean }) {
+  return (
+    <Document
+      title="Refund & Cancellation Policy"
+      signedIn={signedIn}
+      intro={`How paid ${D.product} plans renew, how to cancel one, and when we give money back.`}
+      parts={REFUNDS}
+    />
+  )
+}
 
 export function Terms({ signedIn }: { signedIn: boolean }) {
   return (

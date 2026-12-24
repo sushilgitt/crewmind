@@ -28,9 +28,13 @@ export function Pricing({ signedIn }: { signedIn: boolean }) {
 
       <p className="mx-auto mt-10 max-w-[640px] text-center text-sm leading-[1.6] text-ink-3">
         Prices are in US dollars, for a whole workspace rather than for each person. Every account starts on Free; a workspace’s owner
-        changes its plan in Settings → Plan. See the{' '}
+        changes its plan in Settings → Plan. Paid plans renew automatically every month or year until cancelled. See the{' '}
         <a href="/terms" className="underline underline-offset-4">
           terms
+        </a>
+        , the{' '}
+        <a href="/refunds" className="underline underline-offset-4">
+          refund policy
         </a>{' '}
         and the{' '}
         <a href="/privacy" className="underline underline-offset-4">

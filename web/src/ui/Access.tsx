@@ -68,6 +68,9 @@ export function AuthShell({ title, children, mark }: { title: string; children: 
           <a href="/privacy" className="hover:text-ink-2">
             Privacy
           </a>
+          <a href="/refunds" className="hover:text-ink-2">
+            Refunds
+          </a>
         </nav>
       )}
     </div>

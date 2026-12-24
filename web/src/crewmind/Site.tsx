@@ -3,8 +3,8 @@ import { DETAILS } from './details.js'
 
 /*
  * The frame of CrewMind's public pages — pricing, the terms, the privacy
- * policy: a bar with the name and the ways in, the page, and a foot that
- * links the three. Read by anybody, signed in or not; nothing here asks the
+ * policy, the refund policy: a bar with the name and the ways in, the page,
+ * and a foot that links them. Read by anybody, signed in or not; nothing here asks the
  * server anything.
  */
 const link = 'text-base text-ink-2 hover:text-ink'
@@ -63,6 +63,14 @@ export function Site({ title, signedIn, children }: { title: string; signedIn: b
             <a href={`tel:${DETAILS.dial}`} className="hover:text-ink-2">
               {DETAILS.phone}
             </a>
+            {DETAILS.email && (
+              <>
+                {' · '}
+                <a href={`mailto:${DETAILS.email}`} className="hover:text-ink-2">
+                  {DETAILS.email}
+                </a>
+              </>
+            )}
           </span>
         </span>
         <span className="ml-auto flex flex-wrap gap-x-6 gap-y-2">
@@ -74,6 +82,9 @@ export function Site({ title, signedIn, children }: { title: string; signedIn: b
           </a>
           <a href="/privacy" className="hover:text-ink-2">
             Privacy
+          </a>
+          <a href="/refunds" className="hover:text-ink-2">
+            Refunds
           </a>
         </span>
       </footer>
