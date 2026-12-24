@@ -1,3 +1,4 @@
+import { isIP } from 'node:net'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { withActor, type Tx } from '../db.js'
@@ -5,6 +6,8 @@ import { allow, type AuthContext } from '../auth/context.js'
 import { FREE } from './ceilings.js'
 import { letter, mailOn, send } from '../mail.js'
 import { env } from '../env.js'
+import { clientOf } from '../http/limits.js'
+import * as polar from './polar.js'
 
 /*
  * A workspace's plan, and its owner moving it up or down.
@@ -16,17 +19,22 @@ import { env } from '../env.js'
  * called by a provider behind the `Provider` shape below, so whichever one
  * takes the money, the plan changes one way.
  *
- * Only the test provider exists so far. It charges nobody: a press changes
- * the plan at once. It is on outside production, and in production only
- * when `BILLING_MODE=test` says so; otherwise nothing changes a plan until a
- * real provider is written, and the screen says billing is not set up.
+ * `polar` is the one that takes money (`polar.ts`): a workspace with no
+ * subscription is sent to Polar's checkout, and one with a subscription is
+ * moved there. The plan follows what Polar then says. On only when
+ * `BILLING_MODE=polar` says so.
+ *
+ * The test provider charges nobody: a press changes the plan at once. It
+ * is on outside production, and in production only when `BILLING_MODE=test`
+ * says so.
  *
  * The server's own owners are the exception: they change the plan of a
  * workspace they own whatever the mode, with no charge. Whoever runs the
  * server is not its customer, and would otherwise be held to the free plan
- * on their own machine with no way off it.
+ * on their own machine with no way off it. A subscription they pay for at
+ * Polar is still moved there, or it would go on charging.
  *
- * In production, until a provider takes the money, the mode is `approval`:
+ * In production, until `BILLING_MODE` says otherwise, the mode is `approval`:
  * a workspace's owner asking for a dearer plan leaves a request
  * (`plan_request`, migration 509) that one of the server's owners approves
  * or declines, in Settings → Plan. Approved, the plan moves as a press
@@ -41,24 +49,21 @@ const PLANS = [FREE, ...PAID] as const
 type Paid = (typeof PAID)[number]
 type Period = 'month' | 'year'
 
-export type BillingMode = 'test' | 'approval' | 'off'
+export type BillingMode = 'polar' | 'test' | 'approval' | 'off'
 
 /** How plans are paid for on this deployment. */
 export function billingMode(): BillingMode {
   const said = (process.env.BILLING_MODE ?? '').trim().toLowerCase()
+  if (said === 'polar') return polar.polarToken() ? 'polar' : 'off'
   if (said === 'test') return 'test'
   if (said === 'off') return 'off'
   if (said === 'approval') return 'approval'
   return process.env.NODE_ENV === 'production' ? 'approval' : 'test'
 }
 
-/**
- * Whoever takes the money. `change` leaves the workspace on the plan asked
- * for, or answers where the owner's browser goes to pay (`checkout`), and
- * the plan follows once the provider says it was paid.
- */
+/** A change nobody is charged for: `change` leaves the workspace on the plan asked for. */
 type Provider = {
-  change(ask: { ctx: AuthContext; plan: Paid; period: Period }): Promise<{ plan: string } | { checkout: string }>
+  change(ask: { ctx: AuthContext; plan: Paid; period: Period }): Promise<{ plan: string }>
   /** Back to the free plan. */
   cancel(ask: { ctx: AuthContext; current: string }): Promise<{ plan: string }>
 }
@@ -113,8 +118,23 @@ const testProvider: Provider = {
 /** Who takes this person's press: the test provider where it is on, and always for the server's owners. */
 const providerFor = (ctx: AuthContext): Provider | null => (billingMode() === 'test' || allow(ctx, 'instance') ? testProvider : null)
 
-/** What the screen is told: a press changes the plan (`test`), an upgrade is asked for (`approval`), or nothing does (`off`). */
-const modeFor = (ctx: AuthContext): BillingMode => (providerFor(ctx) ? 'test' : billingMode())
+/** What the screen is told: a press changes the plan (`test`), it is paid for (`polar`), an upgrade is asked for (`approval`), or nothing does (`off`). */
+const modeFor = (ctx: AuthContext, sub?: Sub): BillingMode => (paidFor(sub) ? 'polar' : providerFor(ctx) ? 'test' : billingMode())
+
+type Sub = {
+  id: string
+  customer_id: string
+  payer_id: string | null
+  plan: string
+  period: Period
+  status: string
+  current_period_end: Date | null
+  cancel_at_period_end: boolean
+  live: boolean
+}
+
+/** Whether this is a subscription somebody is being charged for at Polar. */
+const paidFor = (sub: Sub | undefined): sub is Sub & { live: true } => !!sub && sub.live && polar.isPolars(sub.id)
 
 const rank = (plan: string) => (PLANS as readonly string[]).indexOf(plan)
 const NAMES: Record<string, string> = { solo: 'Free', team: 'Team', company: 'Company', unlimited: 'Unlimited' }
@@ -164,19 +184,64 @@ const facts = (ctx: AuthContext) =>
              plan_people(w.plan) as people_max,
              workspace_storage_bytes(w.id)::text as bytes, plan_bytes(w.plan)::text as bytes_max
       from workspace w where w.id = ${ctx.workspaceId}`
-    const [sub] = await tx<
-      { plan: string; period: Period; status: string; current_period_end: Date | null; cancel_at_period_end: boolean; live: boolean }[]
-    >`select b.plan, b.period, b.status, b.current_period_end, b.cancel_at_period_end, billing_live(b.status) as live
+    const [sub] = await tx<Sub[]>`
+      select b.id, b.customer_id, b.payer_id, b.plan, b.period, b.status, b.current_period_end, b.cancel_at_period_end,
+             billing_live(b.status) as live
       from billing_of(${ctx.workspaceId}::uuid) b`
     const [request] = await tx<{ id: string; plan: string; period: Period; asked_at: Date }[]>`select * from plan_request_of()`
     return { w, sub, request: request ?? null }
   })
 
+const NOT_PAYER = {
+  error: { code: 'not_payer', message: 'Somebody else pays for this plan, so only they can change it. You can cancel it here.' },
+} as const
+
+/* Polar said no, or nothing: logged with its reason, and told in words. */
+const refused = (e: unknown) => {
+  if (!(e instanceof polar.PolarError)) throw e
+  console.error('[billing]', e.message)
+  return e.status === 402 || /payment/i.test(e.code)
+    ? ({
+        error: {
+          code: 'payment_failed',
+          message: 'The payment didn’t go through, so the plan is as it was. Check your card in Manage billing.',
+        },
+      } as const)
+    : ({
+        error: { code: 'billing', message: 'The payment service didn’t answer as expected. Nothing was changed. Try again in a minute.' },
+      } as const)
+}
+
+/** Where the owner comes back to: the plan's own screen. */
+async function planScreen(ctx: AuthContext): Promise<string> {
+  const [w] = await withActor(
+    ctx.actorId,
+    ctx.workspaceId,
+    (tx) => tx<{ slug: string }[]>`select slug::text as slug from workspace where id = ${ctx.workspaceId}`,
+  )
+  return `${env.appUrl}/${w?.slug ?? ''}/settings/plan`
+}
+
 /** The workspace's plan, what it holds of it, and what it pays. Its owner's. */
 billing.get('/billing', async (c) => {
   const ctx = c.get('ctx')
   if (!mayBill(ctx)) return c.json(ownersOnly, 403)
-  const { w, sub, request } = await facts(ctx)
+  let now = await facts(ctx)
+  if (!now.w) return c.json({ error: { code: 'not_found' } }, 404)
+  /* What is paid for, as Polar has it now: a move down that waits is only
+     known there, and a webhook that never came is made good here. The
+     screen is drawn from what is kept when Polar does not answer. */
+  let next: { plan: string; period: Period } | null = null
+  if (paidFor(now.sub) && polar.polarToken()) {
+    try {
+      next = await polar.waitingFor(await polar.read(now.sub.id))
+      now = await facts(ctx)
+    } catch (e) {
+      if (!(e instanceof polar.PolarError)) throw e
+      console.error('[billing]', e.message)
+    }
+  }
+  const { w, sub, request } = now
   if (!w) return c.json({ error: { code: 'not_found' } }, 404)
   /* To the server's owners, in whichever workspace they are looking from. */
   const waiting = allow(ctx, 'instance')
@@ -184,7 +249,9 @@ billing.get('/billing', async (c) => {
     : null
   return c.json({
     plan: w.plan,
-    mode: modeFor(ctx),
+    mode: modeFor(ctx, sub),
+    /* Polar's sandbox: a test card pays and no money moves. */
+    sandbox: modeFor(ctx, sub) === 'polar' && polar.polarIsSandbox(),
     /* What this workspace asked for and is waiting to hear about. */
     request: request ? { plan: request.plan, period: request.period, asked_at: request.asked_at.toISOString() } : null,
     /* Every request on the server, for its owners to answer; null to anybody else. */
@@ -214,6 +281,10 @@ billing.get('/billing', async (c) => {
             status: sub.status,
             renews_at: sub.current_period_end ? sub.current_period_end.toISOString() : null,
             cancel_at_period_end: sub.cancel_at_period_end,
+            /* A move down waiting for the renewal. */
+            next,
+            /* Whether there is a card and invoices to open, and they are this person's. */
+            manage: polar.isPolars(sub.id) && (sub.payer_id === null || sub.payer_id === ctx.actorId),
           }
         : null,
   })
@@ -225,7 +296,8 @@ billing.get('/billing', async (c) => {
  * Down is refused where the plan asked for holds fewer people than the
  * workspace has, invitations waiting counted: nobody is removed by a press
  * on a price. Storage over the new line is kept, and the workspace takes no
- * more until it is under it.
+ * more until it is under it. A plan being paid for can always be cancelled,
+ * however many people there are: nobody is charged because of who is here.
  */
 billing.post('/billing/plan', async (c) => {
   const ctx = c.get('ctx')
@@ -236,20 +308,30 @@ billing.post('/billing/plan', async (c) => {
   if (!body.success) return c.json({ error: { code: 'invalid', message: 'Choose one of the plans.' } }, 400)
   const { plan, period } = body.data
 
-  const mode = modeFor(ctx)
+  const { w, sub } = await facts(ctx)
+  if (!w) return c.json({ error: { code: 'not_found' } }, 404)
+
+  if (paidFor(sub) && plan === FREE) {
+    try {
+      const s = await polar.cancel(sub.id)
+      return c.json({ plan: w.plan, ends_at: s.current_period_end })
+    } catch (e) {
+      return c.json(refused(e), 502)
+    }
+  }
+
+  const mode = modeFor(ctx, sub)
   /* Asked for, where upgrades wait for the server's owner: up is a request,
      down and the other period of the same plan are a press. */
   const asks = mode === 'approval'
   const takes = asks ? testProvider : providerFor(ctx)
-  if (!takes) {
+  if (!takes && mode !== 'polar') {
     return c.json(
       { error: { code: 'billing_off', message: 'Billing isn’t set up yet, so plans can’t be changed here. Write to us and we’ll help.' } },
       503,
     )
   }
 
-  const { w, sub } = await facts(ctx)
-  if (!w) return c.json({ error: { code: 'not_found' } }, 404)
   const samePeriod = plan === FREE || !sub?.live || sub.period === period
   if (w.plan === plan && samePeriod) return c.json({ plan: w.plan })
 
@@ -265,6 +347,43 @@ billing.post('/billing/plan', async (c) => {
       409,
     )
   }
+
+  if (mode === 'polar' && plan !== FREE) {
+    try {
+      if (paidFor(sub)) {
+        if (sub.payer_id && sub.payer_id !== ctx.actorId) return c.json(NOT_PAYER, 403)
+        const ask = { id: sub.id, plan: sub.plan, period: sub.period, ending: sub.cancel_at_period_end }
+        await polar.move(ask, { plan, period })
+        const now = await facts(ctx)
+        return c.json({ plan: now.w?.plan ?? w.plan })
+      }
+      /* Paid for already and not heard of yet: never sold a second time. */
+      if ((await polar.sync(ctx.workspaceId)).length) {
+        const now = await facts(ctx)
+        return c.json({ plan: now.w?.plan ?? w.plan })
+      }
+      const [me] = await withActor(
+        ctx.actorId,
+        ctx.workspaceId,
+        (tx) => tx<{ name: string | null; email: string | null }[]>`
+          select a.name, u.email::text as email from actor a join app_user u on u.actor_id = a.id where a.id = ${ctx.actorId}`,
+      )
+      const url = await polar.checkout({
+        workspaceId: ctx.workspaceId,
+        payer: { id: ctx.actorId, email: me?.email ?? null, name: me?.name ?? null },
+        plan,
+        period,
+        given: !!sub?.live,
+        ip: isIP(clientOf(c)) ? clientOf(c) : null,
+        back: await planScreen(ctx),
+      })
+      return c.json({ plan: w.plan, checkout: url })
+    } catch (e) {
+      return c.json(refused(e), 502)
+    }
+  }
+  /* Free, from a plan that was given: nothing to stop at Polar. */
+  const press = takes ?? testProvider
 
   if (asks && rank(plan) > rank(w.plan)) {
     const id = await withActor(ctx.actorId, ctx.workspaceId, async (tx) => {
@@ -292,8 +411,49 @@ billing.post('/billing/plan', async (c) => {
     return c.json({ plan: w.plan, requested: { plan, period } }, 202)
   }
 
-  const done = plan === FREE ? await takes.cancel({ ctx, current: w.plan }) : await takes.change({ ctx, plan: plan as Paid, period })
+  const done = plan === FREE ? await press.cancel({ ctx, current: w.plan }) : await press.change({ ctx, plan: plan as Paid, period })
   return c.json(done)
+})
+
+/** Back from paying: asks Polar what was paid for, rather than waiting on its webhook. */
+billing.post('/billing/sync', async (c) => {
+  const ctx = c.get('ctx')
+  if (!mayBill(ctx)) return c.json(ownersOnly, 403)
+  if (billingMode() !== 'polar') return c.json({ paid: false })
+  try {
+    return c.json({ paid: (await polar.sync(ctx.workspaceId)).some((s) => s.status !== 'past_due') })
+  } catch (e) {
+    return c.json(refused(e), 502)
+  }
+})
+
+/** Keeping the plan as it is: a cancellation or a move down taken back before it happens. The payer's, since it charges them again. */
+billing.post('/billing/keep', async (c) => {
+  const ctx = c.get('ctx')
+  if (!mayBill(ctx)) return c.json(ownersOnly, 403)
+  const { sub } = await facts(ctx)
+  if (!paidFor(sub)) return c.json({ error: { code: 'not_found', message: 'There’s no paid plan to keep.' } }, 404)
+  if (sub.payer_id && sub.payer_id !== ctx.actorId) return c.json(NOT_PAYER, 403)
+  try {
+    await polar.keep(sub.id)
+    return c.json({ ok: true })
+  } catch (e) {
+    return c.json(refused(e), 502)
+  }
+})
+
+/** Polar's page for the card, the invoices and the receipts. Whoever pays, and nobody else. */
+billing.post('/billing/portal', async (c) => {
+  const ctx = c.get('ctx')
+  if (!mayBill(ctx)) return c.json(ownersOnly, 403)
+  const { sub } = await facts(ctx)
+  if (!sub || !polar.isPolars(sub.id)) return c.json({ error: { code: 'not_found', message: 'There’s no paid plan to keep.' } }, 404)
+  if (sub.payer_id && sub.payer_id !== ctx.actorId) return c.json(NOT_PAYER, 403)
+  try {
+    return c.json({ url: await polar.portal(sub.customer_id, await planScreen(ctx)) })
+  } catch (e) {
+    return c.json(refused(e), 502)
+  }
 })
 
 /** The owner thinking better of what they asked for. */

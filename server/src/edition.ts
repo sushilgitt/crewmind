@@ -1,3 +1,4 @@
+import { bodyLimit } from 'hono/body-limit'
 import type postgres from 'postgres'
 import type { Edition } from './editionShape.js'
 import { env } from './env.js'
@@ -8,6 +9,7 @@ import { workerBeat } from './instanceHealth.js'
 import { sayDatabaseRights } from './db/rights.js'
 import { ceilings } from './crewmind/ceilings.js'
 import { billing, billingMode } from './crewmind/billing.js'
+import { mountPolar, polarIsSandbox, stopPaying } from './crewmind/polar.js'
 import { ERRORS_FR, ERRORS_FR_LIKE, ERRORS_PT, ERRORS_PT_LIKE } from './crewmind/words.js'
 
 /* How the machine names an owner — `instanceOwner.ts`. The image has no
@@ -137,14 +139,20 @@ export const edition: Edition = {
   vendor: null,
 
   headers() {},
-  early() {},
+  /* What Polar sends is small, and read whole before its signature is. */
+  early(app) {
+    app.use('/hooks/polar', bodyLimit({ maxSize: 1024 * 1024 }))
+  },
   open() {},
   openApi: () => false,
   /* The owner's plan and the press that changes it. */
   api(app) {
     app.route('/api', billing)
   },
-  outside() {},
+  /* Polar saying what became of a paid plan — `crewmind/polar.ts`. */
+  outside(app) {
+    mountPolar(app)
+  },
   sockets() {},
   site() {},
   starting() {},
@@ -169,7 +177,13 @@ export const edition: Edition = {
     if (billingMode() === 'test') {
       console.log('[billing] Test mode: a workspace’s owner changes its plan with a press and nobody is charged.')
     } else if (billingMode() === 'approval') {
-      console.log('[billing] Upgrades are asked for: a workspace’s owner requests a plan and the server’s owner approves it in Settings → Plan.')
+      console.log(
+        '[billing] Upgrades are asked for: a workspace’s owner requests a plan and the server’s owner approves it in Settings → Plan.',
+      )
+    } else if (billingMode() === 'polar') {
+      console.log(
+        `[billing] Plans are paid for through Polar${polarIsSandbox() ? '’s sandbox: test cards only, and no money moves' : ''}.${process.env.POLAR_WEBHOOK_SECRET ? '' : ' POLAR_WEBHOOK_SECRET is not set, so renewals and cancellations are only heard of when an owner opens Settings → Plan.'}`,
+      )
     } else {
       console.log('[billing] Plans cannot be changed (BILLING_MODE=off), except by the server’s owner.')
     }
@@ -178,8 +192,8 @@ export const edition: Edition = {
      their own database. */
   used() {},
   usedFlush: async () => {},
-  /* Nobody pays and nobody runs the deployment but its owners. */
-  cancelSubscriptions: async () => null,
+  /* A plan being paid for is stopped at Polar before what it is for is deleted. */
+  cancelSubscriptions: stopPaying,
   operatorRefusal: null,
   planMail: null,
   /* The worker saying it is alive, once a minute, for the owners' health

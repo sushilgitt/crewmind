@@ -405,6 +405,7 @@ Everything else goes out only once you set it up:
 | Where | When | What goes there |
 | ----- | ---- | --------------- |
 | `api.resend.com` | `RESEND_API_KEY` is set | The emails Tuff sends. With `SMTP_URL`, they go to your SMTP server instead. |
+| `api.polar.sh`, `sandbox-api.polar.sh` | `BILLING_MODE=polar` | Selling paid plans: the paying owner's name, email address, network address and ids, their workspace's id, and the plan. Cards are typed on Polar's own page. |
 | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Google sign-in is set up | Signing in, and fetching Google's keys to check it. |
 | `appleid.apple.com` | Apple sign-in is set up | Signing in, and fetching Apple's keys to check it. |
 | `github.com`, `api.github.com` | GitHub sign-in or the GitHub App is set up | Signing in, and a linked repository's issues and pull requests. |

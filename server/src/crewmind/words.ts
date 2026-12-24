@@ -15,6 +15,15 @@ export const ERRORS_FR: Record<string, string> = {
   'Only the workspace’s owner can see or change its plan.':
     'Seul le propriétaire de l’espace de travail peut voir ou modifier son forfait.',
   'Choose one of the plans.': 'Choisissez l’un des forfaits.',
+  'Somebody else pays for this plan, so only they can change it. You can cancel it here.':
+    'Quelqu’un d’autre paie ce forfait, et lui seul peut le modifier. Vous pouvez l’annuler ici.',
+  'The payment didn’t go through, so the plan is as it was. Check your card in Manage billing.':
+    'Le paiement n’a pas abouti, le forfait reste donc inchangé. Vérifiez votre carte dans la gestion de la facturation.',
+  'The payment service didn’t answer as expected. Nothing was changed. Try again in a minute.':
+    'Le service de paiement n’a pas répondu comme prévu. Rien n’a été modifié. Réessayez dans une minute.',
+  'There’s no paid plan to keep.': 'Il n’y a pas de forfait payant à conserver.',
+  'The paid plan couldn’t be stopped, so nothing was deleted. Try again, or write to us.':
+    'Le forfait payant n’a pas pu être arrêté, rien n’a donc été supprimé. Réessayez ou écrivez-nous.',
   'Billing isn’t set up yet, so plans can’t be changed here. Write to us and we’ll help.':
     'La facturation n’est pas encore configurée, le forfait ne peut donc pas être modifié ici. Écrivez-nous et nous vous aiderons.',
   'AI agents, tokens and connections need a paid plan. Upgrade the plan in Settings.':
@@ -43,6 +52,15 @@ export const ERRORS_PT: Record<string, string> = {
   'That request isn’t waiting any more.': 'Esse pedido já não está à espera.',
   'Only the workspace’s owner can see or change its plan.': 'Só o proprietário do espaço de trabalho pode ver ou alterar o plano.',
   'Choose one of the plans.': 'Escolha um dos planos.',
+  'Somebody else pays for this plan, so only they can change it. You can cancel it here.':
+    'Outra pessoa paga este plano, então só ela pode alterá-lo. Você pode cancelá-lo aqui.',
+  'The payment didn’t go through, so the plan is as it was. Check your card in Manage billing.':
+    'O pagamento não foi concluído, então o plano continua como estava. Verifique seu cartão na gestão da cobrança.',
+  'The payment service didn’t answer as expected. Nothing was changed. Try again in a minute.':
+    'O serviço de pagamento não respondeu como esperado. Nada foi alterado. Tente de novo em um minuto.',
+  'There’s no paid plan to keep.': 'Não há plano pago para manter.',
+  'The paid plan couldn’t be stopped, so nothing was deleted. Try again, or write to us.':
+    'O plano pago não pôde ser interrompido, então nada foi excluído. Tente de novo ou escreva para nós.',
   'Billing isn’t set up yet, so plans can’t be changed here. Write to us and we’ll help.':
     'A cobrança ainda não está configurada, então o plano não pode ser alterado aqui. Escreva para nós e ajudaremos.',
   'AI agents, tokens and connections need a paid plan. Upgrade the plan in Settings.':

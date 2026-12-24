@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, Refused } from '../data/api.js'
 import { Hairline, Panel, SectionHead, quietLook } from '../ui/kit.jsx'
 import { Line } from '../ui/WorkspaceSettings.jsx'
@@ -16,10 +16,16 @@ import { PLANS, planNamed, priceOf, rankOf, type Period, type PlanKey } from './
  * request and the row says it is waiting; down is still a press. To one of
  * the server's owners the screen also lists every request on the server,
  * with the two answers.
+ *
+ * Where plans are paid for (`mode: 'polar'`), the first press up goes to
+ * Polar's checkout and comes back here with `?paid=1`; after that a press
+ * moves the subscription. Dearer is charged for at once, cheaper and Free
+ * wait for the end of what was paid for, and can be taken back until then.
  */
 type Billing = {
   plan: string
-  mode: 'test' | 'approval' | 'off'
+  mode: 'polar' | 'test' | 'approval' | 'off'
+  sandbox: boolean
   request: { plan: string; period: Period; asked_at: string } | null
   requests:
     | {
@@ -32,7 +38,15 @@ type Billing = {
       }[]
     | null
   usage: { people: number; held: number; people_max: number | null; bytes: number; bytes_max: number | null }
-  subscription: { plan: string; period: Period; status: string; renews_at: string | null; cancel_at_period_end: boolean } | null
+  subscription: {
+    plan: string
+    period: Period
+    status: string
+    renews_at: string | null
+    cancel_at_period_end: boolean
+    next: { plan: string; period: Period } | null
+    manage: boolean
+  } | null
 }
 
 const pill =
@@ -74,6 +88,9 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
   const [said, setSaid] = useState<string | null>(null)
   /* The request being answered or withdrawn, while the server answers. */
   const [answering, setAnswering] = useState<string | null>(null)
+  /* Back from the checkout, until the payment is heard of. */
+  const [cameBack] = useState(() => new URLSearchParams(location.search).has('paid'))
+  const [paying, setPaying] = useState<'waiting' | 'done' | 'late' | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -92,12 +109,62 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
     })
   }, [load])
 
+  /* The address says somebody has just paid. It is only a reason to ask:
+     what the plan is, the server says. A payment can take a few seconds to
+     be a subscription, so it is asked for a little while. */
+  const changed = useRef(onChanged)
+  changed.current = onChanged
+  useEffect(() => {
+    if (!cameBack) return
+    history.replaceState(history.state, '', location.pathname)
+    let gone = false
+    void (async () => {
+      setPaying('waiting')
+      for (let i = 0; i < 12 && !gone; i++) {
+        const r = await api<{ paid: boolean }>('/billing/sync', { method: 'POST' }).catch(() => ({ paid: false }))
+        if (r.paid) {
+          const b = await load()
+          if (b?.subscription) setPeriod(b.subscription.period)
+          await changed.current?.()
+          setPaying('done')
+          return
+        }
+        await new Promise((go) => setTimeout(go, 2500))
+      }
+      if (!gone) setPaying('late')
+    })()
+    return () => {
+      gone = true
+    }
+  }, [load, cameBack])
+
+  /* Something of the subscription's, with one press: keeping it, or Polar's page for the card. */
+  async function press(which: 'keep' | 'portal') {
+    setAnswering(which)
+    setSaid(null)
+    try {
+      const r = await api<{ url?: string }>(`/billing/${which}`, { method: 'POST' })
+      if (r.url) {
+        location.assign(r.url)
+        return
+      }
+      await load()
+    } catch (e) {
+      setSaid(e instanceof Refused && e.message ? e.message : 'That didn’t work. Try again.')
+    }
+    setAnswering(null)
+  }
+
   async function move(to: PlanKey) {
     setMoving(to)
     setAsking(null)
     setSaid(null)
     try {
-      await api('/billing/plan', { method: 'POST', body: JSON.stringify({ plan: to, period }) })
+      const r = await api<{ checkout?: string }>('/billing/plan', { method: 'POST', body: JSON.stringify({ plan: to, period }) })
+      if (r.checkout) {
+        location.assign(r.checkout)
+        return
+      }
       await load()
       /* What the plan allows changed: the shell reads who may do what again. */
       await onChanged?.()
@@ -157,6 +224,9 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
   const sub = billing.subscription
   const off = billing.mode === 'off'
   const asks = billing.mode === 'approval'
+  const pays = billing.mode === 'polar'
+  const ending = pays && !!sub?.cancel_at_period_end
+  const next = pays && !ending ? (sub?.next ?? null) : null
   const waiting = billing.request
   const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })
   const renews = sub?.renews_at
@@ -165,6 +235,15 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
 
   return (
     <div data-testid="plan-settings">
+      {paying && (
+        <p role="status" className="mt-9 text-sm leading-[1.5] text-ink-2" data-testid="plan-paying" data-state={paying}>
+          {paying === 'waiting'
+            ? 'Confirming your payment…'
+            : paying === 'done'
+              ? `Thank you. This workspace is on the ${current?.name ?? billing.plan} plan.`
+              : 'Your payment hasn’t been confirmed yet. If you paid, the plan changes by itself within a few minutes.'}
+        </p>
+      )}
       <section className="mt-9 flex flex-col gap-3">
         <SectionHead>Current plan</SectionHead>
         <Panel>
@@ -173,12 +252,60 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
             label={<span className="font-medium">{current?.name ?? billing.plan}</span>}
             hint={
               sub
-                ? `${priceOf(current ?? PLANS[0]!, sub.period)} a ${sub.period}${renews ? ` · renews ${renews}` : ''}`
+                ? `${priceOf(current ?? PLANS[0]!, sub.period)} a ${sub.period}${renews ? (ending ? ` · cancelled, ends ${renews}` : ` · renews ${renews}`) : ''}`
                 : (current?.month ?? 0) === 0
                   ? 'No charge.'
                   : 'No charge: this workspace was given this plan.'
             }
-          />
+          >
+            {pays && sub?.manage && (
+              <button
+                data-testid="plan-manage"
+                disabled={answering !== null}
+                className={pill}
+                style={quietLook}
+                onClick={() => void press('portal')}
+              >
+                {answering === 'portal' ? 'Opening…' : 'Manage billing'}
+              </button>
+            )}
+          </Line>
+          {sub?.status === 'past_due' && (
+            <>
+              <Hairline inset={16} />
+              <Line
+                testId="plan-past-due"
+                label={<span className="text-danger">The last payment didn’t go through</span>}
+                hint="It will be tried again. Update your card in Manage billing to keep the plan."
+              />
+            </>
+          )}
+          {(ending || next) && (
+            <>
+              <Hairline inset={16} />
+              <Line
+                testId="plan-ending"
+                label={
+                  ending
+                    ? `Moves to Free${renews ? ` on ${renews}` : ''}`
+                    : `Moves to ${planNamed(next!.plan)?.name ?? next!.plan}, ${next!.period === 'year' ? 'yearly' : 'monthly'}${renews ? `, on ${renews}` : ''}`
+                }
+                hint={`Until then everything in ${current?.name ?? billing.plan} stays on.`}
+              >
+                {sub?.manage && (
+                  <button
+                    data-testid="plan-keep"
+                    disabled={answering !== null}
+                    className={pill}
+                    style={quietLook}
+                    onClick={() => void press('keep')}
+                  >
+                    {answering === 'keep' ? 'Saving…' : `Keep ${current?.name ?? 'this plan'}`}
+                  </button>
+                )}
+              </Line>
+            </>
+          )}
           <Hairline inset={16} />
           <Line
             label="People"
@@ -287,6 +414,13 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
               : 'Upgrades are approved by CrewMind: request a plan and you’ll get an email when it is on. Moving down takes effect at once.'}
           </p>
         )}
+        {pays && (
+          <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-polar">
+            {billing.sandbox && <strong className="font-medium text-ink-2">Test payments: no real money moves. </strong>}
+            Payments are taken by Polar, our reseller, and any sales tax is added at checkout. A higher plan starts at once and only the
+            difference is charged. A lower plan, or cancelling, takes effect when the period you paid for ends.
+          </p>
+        )}
         {off && (
           <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-billing-off">
             Billing isn’t set up yet, so the plan can’t be changed here.
@@ -314,7 +448,11 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                   }
                   hint={`${p.people} · ${p.storage}${p.key === 'solo' ? ' · no AI agents' : ' · AI agents'}`}
                 >
-                  {here && !otherPeriod ? (
+                  {(ending && p.key === 'solo') || (next && next.plan === p.key && next.period === (p.month > 0 ? period : next.period)) ? (
+                    <span className="text-sm text-ink-2" data-testid="plan-next">
+                      From {renews ?? 'the next renewal'}
+                    </span>
+                  ) : here && !otherPeriod ? (
                     <span className="text-sm text-ink-3" data-testid="plan-here">
                       Current plan
                     </span>
@@ -335,9 +473,15 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                     </>
                   ) : asking === p.key ? (
                     <>
-                      <span className="text-sm text-ink-2">Move down to {p.name}?</span>
+                      <span className="text-sm text-ink-2">
+                        {pays && sub?.renews_at
+                          ? p.key === 'solo'
+                            ? `Cancel? ${current?.name ?? 'Your plan'} stays until ${renews}.`
+                            : `Move to ${p.name} on ${renews}?`
+                          : `Move down to ${p.name}?`}
+                      </span>
                       <button className={pill} style={quietLook} onClick={() => setAsking(null)}>
-                        Cancel
+                        {pays ? 'Go back' : 'Cancel'}
                       </button>
                       <button
                         data-testid={`plan-confirm-${p.key}`}
@@ -345,7 +489,7 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                         style={{ ...quietLook, color: 'var(--danger)' }}
                         onClick={() => void move(p.key)}
                       >
-                        Downgrade
+                        {pays && sub && p.key === 'solo' ? 'Cancel plan' : 'Downgrade'}
                       </button>
                     </>
                   ) : (
@@ -359,14 +503,18 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                       {busy
                         ? asks && up
                           ? 'Sending…'
-                          : 'Changing…'
+                          : pays && !sub
+                            ? 'Opening checkout…'
+                            : 'Changing…'
                         : otherPeriod
                           ? `Switch to ${period === 'year' ? 'yearly' : 'monthly'}`
                           : up
                             ? asks
                               ? 'Request upgrade'
                               : 'Upgrade'
-                            : 'Downgrade'}
+                            : pays && sub && p.key === 'solo'
+                              ? 'Cancel plan'
+                              : 'Downgrade'}
                     </button>
                   )}
                 </Line>
@@ -380,8 +528,9 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
           </p>
         )}
         <p className="text-sm leading-[1.5] text-ink-3">
-          Moving down keeps everything you have. A plan that holds fewer people than the workspace has is refused, and files over a lower
-          plan’s storage stay, with no new ones taken until the workspace is under it. See{' '}
+          Moving down keeps everything you have. A plan that holds fewer people than the workspace has is refused
+          {pays ? ', though you can always cancel' : ''}, and files over a lower plan’s storage stay, with no new ones taken until the
+          workspace is under it. See{' '}
           <a href="/pricing" target="_blank" rel="noreferrer" className="underline underline-offset-4">
             pricing
           </a>

@@ -82,12 +82,22 @@ const TERMS: Part[] = [
     head: 'Plans, payment and changes',
     body: [
       `${D.product} has a free plan and paid plans, described on the pricing page. Each plan holds a workspace to a number of people and an amount of storage, and the free plan does not include AI agents, API tokens or a feedback page.`,
-      'A paid plan is charged in advance for each month or year, in US dollars, and renews for the same period until it is cancelled. Prices do not include taxes we are required to collect, which are added where they apply.',
-      'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a plan that holds fewer people than it has. Files above a lower plan’s storage are kept, and the workspace takes no new files until it is under the limit.',
       <>
-        If you ask within 7 days of your first payment, we will refund it in full. Later payments are not refunded for a period that has
-        already begun, except where the law requires it. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>. If you see a
-        charge you do not recognize, contact {D.email} and we will look into it.
+        Paid plans are sold by an online reseller, which is the merchant of record for your order: either Polar Software, Inc. (“Polar”) or
+        Paddle.com Market Limited or Paddle.com Inc. (“Paddle”). The one selling to you is named at checkout and on your receipt; these
+        terms call it the seller. It takes the payment, collects any sales tax or VAT, sends the invoice and issues refunds. Its buyer terms
+        (<To href="https://polar.sh/legal/checkout-buyer-terms">Polar</To>, <To href="https://www.paddle.com/legal/buyer-terms">Paddle</To>)
+        apply to the payment as well as these terms, and its name may appear on your card statement.
+      </>,
+      'A paid plan is charged in advance for each month or year, in US dollars, and renews for the same period until it is cancelled. Prices do not include taxes, which are added at checkout where they apply.',
+      'Moving to a higher plan takes effect at once, and you are charged the difference for the rest of the period. Moving to a lower plan, or cancelling, takes effect at the end of the period you have paid for.',
+      'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a lower paid plan that holds fewer people than it has, but the owner can always cancel. A workspace that is over a plan’s limits after that keeps its people and files, and can add no more until it is under them.',
+      'If a renewal payment fails, the seller may try the card again over the following days or weeks and will tell the owner by email. The plan stays on while it is tried; if no payment succeeds, the paid plan ends and the workspace moves to the free plan.',
+      <>
+        If you ask within 7 days of your first payment, we will approve a full refund and ask the seller to issue it. The seller makes the
+        final decision under its own refund policy. Later payments are not refunded for a period that has already begun, unless the law
+        requires it or the seller decides to. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>. If you see a charge you do
+        not recognize, contact {D.email} and we will look into it.
       </>,
       'We may change prices or what a plan includes. We will tell the owner by email at least 30 days before a change that affects a plan they pay for, and it takes effect at the next renewal.',
     ],
@@ -143,7 +153,7 @@ const TERMS: Part[] = [
   {
     head: 'Ending this agreement',
     body: [
-      'You can stop at any time: the owner deletes the workspace in its settings, and anybody deletes their own account in theirs. A paid plan stops being charged when it is cancelled or its workspace is deleted.',
+      'You can stop at any time: the owner deletes the workspace in its settings, and anybody deletes their own account in theirs. A paid plan stops being charged when it is cancelled or its workspace is deleted. Deleting a workspace ends its paid plan at once.',
       'We may end the agreement if you seriously or repeatedly break these terms, or if we stop offering the service, with reasonable notice where we can give it.',
     ],
   },
@@ -182,7 +192,7 @@ const PRIVACY: Part[] = [
         'What you put in: tasks, comments, messages, documents and files, and who they are shared with.',
         'How you sign in: the browsers and devices you are signed in on, with their IP address and when they were last used, so you can see and end them and so we can warn you about a new sign-in.',
         'Workspace records: who is in a workspace, what they may do, and a log of administrative changes for its owner.',
-        'Billing: which plan a workspace is on and its payment status. Card details are handled by our payment provider and never reach our servers.',
+        'Billing: which plan a workspace is on and its payment status. Card details are given to the reseller that sells our paid plans, and never reach our servers.',
         'Notifications: your notification settings and, if you turn on push notifications, the address your browser gives us to send them to.',
       ],
     ],
@@ -202,7 +212,7 @@ const PRIVACY: Part[] = [
   {
     head: 'Cookies and storage in your browser',
     body: [
-      'We keep your session and a few preferences, such as your theme and language, in your browser’s storage so that you stay signed in. We do not use advertising or cross-site tracking cookies.',
+      'We keep your session and a few preferences, such as your theme and language, in your browser’s storage so that you stay signed in. We also set a few cookies the service needs to work: one, lasting up to 7 days, lets your browser open your workspace’s files, and short-lived ones keep signing in secure. We do not use advertising or cross-site tracking cookies.',
     ],
   },
   {
@@ -211,9 +221,16 @@ const PRIVACY: Part[] = [
       'We use other companies to run the service, and they handle personal data only on our instructions:',
       [
         'a hosting provider, for the servers, the database and file storage;',
-        'an email provider, to send account and notification emails;',
-        'a payment provider, to take payment for paid plans.',
+        'an email provider, to send account and notification emails.',
       ],
+      <>
+        Paid plans are sold by an online reseller, the merchant of record: Polar Software, Inc. or Paddle (Paddle.com Market Limited or
+        Paddle.com Inc.), whichever is named at checkout. When an owner goes to pay, we give that seller, and not the other, their name,
+        email address and IP address, and which workspace and plan the payment is for. The seller collects the card and billing details
+        itself, tells us whether the plan is paid for, and handles this data in its own right, under its own privacy policy (
+        <To href="https://polar.sh/legal/privacy-policy">Polar</To>, <To href="https://www.paddle.com/legal/privacy">Paddle</To>).
+      </>,
+      'If you turn on push notifications, they are delivered through the push service of your browser or device.',
       'If you connect an AI agent or another tool to a workspace, the content you give it access to is sent to it. That is your choice and is governed by that provider’s own terms.',
       'We disclose personal data to authorities only when the law requires it.',
     ],
@@ -221,7 +238,7 @@ const PRIVACY: Part[] = [
   {
     head: 'Where it is kept and for how long',
     body: [
-      'Data is stored on servers operated by our hosting provider and may be processed in countries other than yours. We keep it for as long as the account or workspace exists. When a workspace or an account is deleted, its data is deleted from the live service, and from backups as they expire. We keep billing records for as long as tax and accounting law requires.',
+      'Data is stored on servers operated by our hosting provider and may be processed in countries other than yours. We keep it for as long as the account or workspace exists. A deleted workspace is removed from the live service for good after about 30 days, and from backups as they expire. When you delete your account, your sign-in details and profile are removed at once, along with any workspace only you were in. What you wrote in other people’s workspaces stays there under the name “Deleted account”. We keep billing records for as long as tax and accounting law requires.',
     ],
   },
   {
@@ -257,26 +274,38 @@ const PRIVACY: Part[] = [
 const REFUNDS: Part[] = [
   {
     head: 'Renewal',
-    body: ['A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it.'],
+    body: [
+      'A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, Polar or Paddle, whichever is named at checkout and on your receipt. It is the merchant of record, and its name may appear on your card statement.',
+    ],
   },
   {
     head: 'Cancelling',
     body: [
       'You can cancel a paid plan at any time in Settings → Plan. Your plan stays active until the end of the paid period, and you will not be charged again.',
+      'Until that date you can change your mind on the same screen. Moving to a lower plan works the same way: it starts when the paid period ends.',
+      'Deleting a workspace is different: its paid plan ends at once, and the rest of the period is not refunded except as set out below.',
     ],
   },
   {
     head: 'Refunds',
     body: [
-      'If you ask within 7 days of your first payment, we will refund it in full. Later payments are not refunded for a period that has already begun, except where the law requires it.',
+      'If you ask within 7 days of your first payment, we will approve a full refund and ask the reseller to issue it.',
+      <>
+        The reseller is the seller of your plan, so it makes the final decision under its own terms (
+        <To href="https://polar.sh/legal/checkout-buyer-terms">Polar’s buyer terms</To>,{' '}
+        <To href="https://www.paddle.com/legal/refund-policy">Paddle’s refund policy</To>).
+      </>,
+      'Later payments are not refunded for a period that has already begun, unless the law requires it or the reseller decides to. Nothing here limits a right to a refund that the law where you live gives you.',
+      'A refund may end your paid plan at once, and the workspace then moves to the free plan. If you do not want the plan to renew, cancel it as well.',
     ],
   },
   {
     head: 'How to ask',
     body: [
       <>
-        For a refund or a billing problem, email <To href={`mailto:${D.email}`}>{D.email}</To>. We reply within 2 business days. Approved
-        refunds go to the original payment method, usually within 5–10 business days.
+        For a refund or a billing problem, email <To href={`mailto:${D.email}`}>{D.email}</To> with the email address you paid with. We
+        reply within 2 business days. You can also ask the reseller directly, using the contact details on your receipt. Approved refunds go
+        back to the original payment method, usually within 14 days of approval.
       </>,
     ],
   },
