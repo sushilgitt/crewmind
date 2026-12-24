@@ -82,13 +82,7 @@ const TERMS: Part[] = [
     head: 'Plans, payment and changes',
     body: [
       `${D.product} has a free plan and paid plans, described on the pricing page. Each plan holds a workspace to a number of people and an amount of storage, and the free plan does not include AI agents, API tokens or a feedback page.`,
-      <>
-        Paid plans are sold by an online reseller, which is the merchant of record for your order: either Polar Software, Inc. (“Polar”) or
-        Paddle.com Market Limited or Paddle.com Inc. (“Paddle”). The one selling to you is named at checkout and on your receipt; these
-        terms call it the seller. It takes the payment, collects any sales tax or VAT, sends the invoice and issues refunds. Its buyer terms
-        (<To href="https://polar.sh/legal/checkout-buyer-terms">Polar</To>, <To href="https://www.paddle.com/legal/buyer-terms">Paddle</To>)
-        apply to the payment as well as these terms, and its name may appear on your card statement.
-      </>,
+      'Paid plans are sold by an online reseller, which is the merchant of record for your order. It is named at checkout and on your receipt; these terms call it the seller. It takes the payment, collects any sales tax or VAT, sends the invoice and issues refunds. Its own buyer terms apply to the payment as well as these terms, and its name may appear on your card statement.',
       'A paid plan is charged in advance for each month or year, in US dollars, and renews for the same period until it is cancelled. Prices do not include taxes, which are added at checkout where they apply.',
       'Moving to a higher plan takes effect at once, and you are charged the difference for the rest of the period. Moving to a lower plan, or cancelling, takes effect at the end of the period you have paid for.',
       'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a lower paid plan that holds fewer people than it has, but the owner can always cancel. A workspace that is over a plan’s limits after that keeps its people and files, and can add no more until it is under them.',
@@ -224,11 +218,11 @@ const PRIVACY: Part[] = [
         'an email provider, to send account and notification emails.',
       ],
       <>
-        Paid plans are sold by an online reseller, the merchant of record: Polar Software, Inc. or Paddle (Paddle.com Market Limited or
-        Paddle.com Inc.), whichever is named at checkout. When an owner goes to pay, we give that seller, and not the other, their name,
-        email address and IP address, and which workspace and plan the payment is for. The seller collects the card and billing details
-        itself, tells us whether the plan is paid for, and handles this data in its own right, under its own privacy policy (
-        <To href="https://polar.sh/legal/privacy-policy">Polar</To>, <To href="https://www.paddle.com/legal/privacy">Paddle</To>).
+        Paid plans are sold by an online reseller, the merchant of record, which is named at checkout. When an owner goes to pay, we give
+        that seller their name, email address and IP address, and which workspace and plan the payment is for. The seller, and the payment
+        processors it uses, may collect and store information related to the payment, such as your name, phone number, billing address,
+        email address, IP address, browser information, the last 4 digits of your card, and other information that depends on the provider.
+        It tells us whether the plan is paid for, and handles this data in its own right, under its own privacy policy.
       </>,
       'If you turn on push notifications, they are delivered through the push service of your browser or device.',
       'If you connect an AI agent or another tool to a workspace, the content you give it access to is sent to it. That is your choice and is governed by that provider’s own terms.',
@@ -275,7 +269,7 @@ const REFUNDS: Part[] = [
   {
     head: 'Renewal',
     body: [
-      'A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, Polar or Paddle, whichever is named at checkout and on your receipt. It is the merchant of record, and its name may appear on your card statement.',
+      'A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, which is named at checkout and on your receipt. It is the merchant of record, and its name may appear on your card statement.',
     ],
   },
   {
@@ -290,11 +284,7 @@ const REFUNDS: Part[] = [
     head: 'Refunds',
     body: [
       'If you ask within 7 days of your first payment, we will approve a full refund and ask the reseller to issue it.',
-      <>
-        The reseller is the seller of your plan, so it makes the final decision under its own terms (
-        <To href="https://polar.sh/legal/checkout-buyer-terms">Polar’s buyer terms</To>,{' '}
-        <To href="https://www.paddle.com/legal/refund-policy">Paddle’s refund policy</To>).
-      </>,
+      'The reseller is the seller of your plan, so it makes the final decision under its own terms.',
       'Later payments are not refunded for a period that has already begun, unless the law requires it or the reseller decides to. Nothing here limits a right to a refund that the law where you live gives you.',
       'A refund may end your paid plan at once, and the workspace then moves to the free plan. If you do not want the plan to renew, cancel it as well.',
     ],

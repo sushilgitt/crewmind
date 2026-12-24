@@ -59,8 +59,6 @@ const NAMED: Record<string, string> = {
   'id.atlassian.com': "a link to where Atlassian's API token is made, beside Jira's import",
   'developers.plane.so': "a link to Plane's reference, which says where its key is made, beside the import",
   'apps.apple.com': 'a link to the iPhone app',
-  'polar.sh': 'links to its buyer terms and privacy policy, on the terms, privacy and refund pages',
-  'www.paddle.com': 'links to its buyer terms, refund policy and privacy policy, on the same pages',
   'mail.google.com': 'a button that opens your inbox',
   'mail.yahoo.com': 'a button that opens your inbox',
   'outlook.live.com': 'a button that opens your inbox',

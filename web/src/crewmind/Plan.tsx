@@ -417,7 +417,7 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
         {pays && (
           <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-polar">
             {billing.sandbox && <strong className="font-medium text-ink-2">Test payments: no real money moves. </strong>}
-            Payments are taken by Polar, our reseller, and any sales tax is added at checkout. A higher plan starts at once and only the
+            Payments are taken by our online reseller, and any sales tax is added at checkout. A higher plan starts at once and only the
             difference is charged. A lower plan, or cancelling, takes effect when the period you paid for ends.
           </p>
         )}
