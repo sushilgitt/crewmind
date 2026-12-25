@@ -61,6 +61,7 @@ const TERMS: Part[] = [
     body: [
       `${D.product} is a project tracker for teams and the AI agents they work with, offered at ${D.site} by ${D.company}, ${D.address} (“we”, “us”).`,
       `These terms are the agreement between you and us for using ${D.product}. By creating an account or using the service you agree to them. If you use it for a company or another organization, you agree on its behalf and confirm you are allowed to.`,
+      `The ${D.product} name, logo and hosted service belong to ${D.company}.`,
     ],
   },
   {
@@ -91,10 +92,10 @@ const TERMS: Part[] = [
       'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a lower paid plan that holds fewer people than it has, but the owner can always cancel. A workspace that is over a plan’s limits after that keeps its people and files, and can add no more until it is under them.',
       'If a renewal payment fails, Paddle may try the card again over the following days or weeks and will tell the owner by email. The plan stays on while it is tried; if no payment succeeds, the paid plan ends and the workspace moves to the free plan.',
       <>
-        If you ask within 14 days of your first payment, you get a full refund, whatever the reason. We approve it and Paddle issues it.
-        Later payments are not refunded for a period that has already begun, unless the law requires it or Paddle grants a refund under its
-        own policy. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>. If you see a charge you do not recognize, contact{' '}
-        {D.email} and we will look into it.
+        If you ask within 14 days of your first payment, you get a full refund, whatever the reason. We approve it and Paddle issues it. For
+        later payments, contact us or Paddle at <To href={PADDLE.help}>paddle.net</To>. Refunds are handled under Paddle’s{' '}
+        <To href={PADDLE.refunds}>refund policy</To> and applicable law. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>.
+        If you see a charge you do not recognize, contact {D.email} and we will look into it.
       </>,
       'We may change prices or what a plan includes. We will tell the owner by email at least 30 days before a change that affects a plan they pay for, and it takes effect at the next renewal.',
     ],
@@ -117,18 +118,21 @@ const TERMS: Part[] = [
     body: [
       [
         'Break the law, or infringe or violate anybody else’s rights.',
+        'Commit fraud, or send spam or unsolicited messages.',
         'Upload malware, or content that is unlawful, abusive or deceptive.',
         'Try to get into accounts, workspaces or systems that are not yours, or test the service’s security without our written permission.',
         'Disrupt the service or put an unreasonable load on it, or get around a plan’s limits.',
         'Resell the service or offer it as your own without our written agreement.',
       ],
       'We may suspend an account or a workspace that does any of this, after telling you where that is reasonable and at once where it is not.',
+      'We may also end access to paid features for non-payment, and suspend or end access to the service for a security or fraud risk, or for serious or repeated breaches of these terms.',
     ],
   },
   {
     head: 'Availability and changes to the service',
     body: [
       'We work to keep the service running and your data safe, and we may change, add or remove features. The service is provided as it is and as it is available: to the extent the law allows, we give no warranties, express or implied, including of fitness for a particular purpose.',
+      'We do not guarantee that the service will be uninterrupted or error-free.',
     ],
   },
   {
@@ -275,7 +279,7 @@ const REFUNDS: Part[] = [
     body: [
       'You can cancel a paid plan at any time in Settings → Plan. Your plan stays active until the end of the paid period, and you will not be charged again.',
       'Until that date you can change your mind on the same screen. Moving to a lower plan works the same way: it starts when the paid period ends.',
-      'Deleting a workspace is different: its paid plan ends at once, and the rest of the period is not refunded except as set out below.',
+      'Deleting a workspace is different: its paid plan ends at once. Refunds are covered below.',
     ],
   },
   {
@@ -283,8 +287,9 @@ const REFUNDS: Part[] = [
     body: [
       'If you ask within 14 days of your first payment, you get a full refund, whatever the reason. We approve it and Paddle issues it.',
       <>
-        Later payments are not refunded for a period that has already begun, unless the law requires it or Paddle grants a refund under its
-        own <To href={PADDLE.refunds}>refund policy</To>. Nothing here limits a right to a refund that the law where you live gives you.
+        For later payments, contact us or Paddle at <To href={PADDLE.help}>paddle.net</To>. Refunds are handled under Paddle’s{' '}
+        <To href={PADDLE.refunds}>refund policy</To> and applicable law. Nothing here limits a right to a refund that the law where you live
+        gives you.
       </>,
       'A refund may end your paid plan at once, and the workspace then moves to the free plan. If you do not want the plan to renew, cancel it as well.',
     ],
