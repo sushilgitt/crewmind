@@ -22,7 +22,7 @@ export const DETAILS = {
   reach: email ? `${email}, or Customer Care on ${phone}` : `Customer Care on ${phone}`,
   ask: email ? `write to ${email} or call Customer Care on ${phone}` : `call Customer Care on ${phone}`,
   /** The US state whose law the terms are read under: the one the LLC is registered in. Empty until it is known: the terms then name none. */
-  state: '',
+  state: 'Wyoming',
   /** Where the source of the version we run is. Its license (LICENSE, section 13) has us offer it to whoever uses the site: the licenses page links it, and the foot of the site links that page. */
   source: '',
   /** The day these documents last changed. */
