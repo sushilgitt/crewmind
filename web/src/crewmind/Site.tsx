@@ -86,6 +86,9 @@ export function Site({ title, signedIn, children }: { title: string; signedIn: b
           <a href="/refunds" className="hover:text-ink-2">
             Refunds
           </a>
+          <a href={DETAILS.source} className="hover:text-ink-2">
+            Source code
+          </a>
         </span>
       </footer>
     </div>

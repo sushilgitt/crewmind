@@ -123,16 +123,6 @@ const TERMS: Part[] = [
     ],
   },
   {
-    head: 'The software',
-    body: [
-      <>
-        {D.product} is based on <To href={D.original}>{D.basedOn}</To>, open-source software released under the GNU Affero General Public
-        License, version 3. The source code of the version we run is available at <To href={D.source}>{D.source}</To>. That license, and not
-        these terms, governs the source code; these terms govern the service we run with it.
-      </>,
-    ],
-  },
-  {
     head: 'Availability and changes to the service',
     body: [
       'We work to keep the service running and your data safe, and we may change, add or remove features. The service is provided as it is and as it is available: to the extent the law allows, we give no warranties, express or implied, including of fitness for a particular purpose.',
@@ -217,13 +207,6 @@ const PRIVACY: Part[] = [
         'a hosting provider, for the servers, the database and file storage;',
         'an email provider, to send account and notification emails.',
       ],
-      <>
-        Paid plans are sold by an online reseller, the merchant of record, which is named at checkout. When an owner goes to pay, we give
-        that seller their name, email address and IP address, and which workspace and plan the payment is for. The seller, and the payment
-        processors it uses, may collect and store information related to the payment, such as your name, phone number, billing address,
-        email address, IP address, browser information, the last 4 digits of your card, and other information that depends on the provider.
-        It tells us whether the plan is paid for, and handles this data in its own right, under its own privacy policy.
-      </>,
       'If you turn on push notifications, they are delivered through the push service of your browser or device.',
       'If you connect an AI agent or another tool to a workspace, the content you give it access to is sent to it. That is your choice and is governed by that provider’s own terms.',
       'We disclose personal data to authorities only when the law requires it.',
