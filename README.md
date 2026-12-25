@@ -95,8 +95,4 @@ them.
 Questions go to hello@crewmind.us. Report security problems privately, as
 [SECURITY.md](SECURITY.md) says.
 
-## License
 
-[AGPL-3.0-only](LICENSE). CrewMind is a modified version of
-[Tuff](https://github.com/usetuff/tuff), changed since December 2026, and
-is not made or endorsed by Tuff's authors.
