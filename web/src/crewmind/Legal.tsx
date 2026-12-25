@@ -105,6 +105,7 @@ const TERMS: Part[] = [
     body: [
       'What you and your team put into the service — tasks, messages, documents, files — is yours. You give us only the permission we need to store it, show it to the people you share it with, back it up and otherwise run the service for you.',
       'You are responsible for having the right to put it there, and for keeping copies of anything you cannot afford to lose. The owner can export a workspace from its settings.',
+      `${D.company} and its licensors own ${D.product}, including its software, design and brand. These terms give you a right to use the service, not ownership of it. Open-source parts of the software stay under their own licenses.`,
     ],
   },
   {
@@ -119,6 +120,7 @@ const TERMS: Part[] = [
       [
         'Break the law, or infringe or violate anybody else’s rights.',
         'Commit fraud, or send spam or unsolicited messages.',
+        'Scrape the service, or collect data from it in bulk other than through the exports and API we provide.',
         'Upload malware, or content that is unlawful, abusive or deceptive.',
         'Try to get into accounts, workspaces or systems that are not yours, or test the service’s security without our written permission.',
         'Disrupt the service or put an unreasonable load on it, or get around a plan’s limits.',
