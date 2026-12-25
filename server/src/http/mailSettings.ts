@@ -81,7 +81,7 @@ export function refusalBody(r: MailRefusal) {
 /** What is wrong with it, in a sentence a person reads, or null. */
 export function mailRefusal(input: MailInput): MailRefusal | null {
   if (!readMailFrom(input.sender)) {
-    return refuse('bad_sender', 'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.')
+    return refuse('bad_sender', 'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.')
   }
   if (input.via === 'resend') {
     if (input.key && !/^[A-Za-z0-9_.-]{8,256}$/.test(input.key)) return refuse('bad_key', 'That isn’t a Resend API key.')

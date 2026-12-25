@@ -31,9 +31,9 @@ test('the API catalog lists the REST API and the MCP server, as RFC 9727 says', 
   const api = linkset.find((l) => l.anchor === `${at}/api`)!
   assert.equal(
     (api['service-desc'] as Link[])[0]!.href,
-    'https://raw.githubusercontent.com/usetuff/tuff/main/shared-schema/generated/api.schema.json',
+    'https://raw.githubusercontent.com/sushilgitt/crewmind/main/shared-schema/generated/api.schema.json',
   )
-  assert.equal((api['service-doc'] as Link[])[0]!.href, 'https://github.com/usetuff/tuff/blob/main/docs/api.md')
+  assert.equal((api['service-doc'] as Link[])[0]!.href, 'https://github.com/sushilgitt/crewmind/blob/main/docs/api.md')
   assert.equal((api.status as Link[])[0]!.href, `${at}/health`)
   const mcp = linkset.find((l) => l.anchor === `${at}/mcp`)!
   assert.ok(

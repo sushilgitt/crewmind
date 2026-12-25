@@ -36,7 +36,7 @@ export const ERRORS_HY: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Այստեղ գաղտնաբառեր չեն օգտագործվում։ Մուտք գործեք Ձեր էլ. փոստին ուղարկված կոդով։',
-    'Open CrewMind at usetuff.com to change this.': 'Բացեք CrewMind-ը usetuff.com-ում՝ սա փոխելու համար։',
+    'Open CrewMind at crewmind.us to change this.': 'Բացեք CrewMind-ը crewmind.us-ում՝ սա փոխելու համար։',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'Այս էջը գոյություն չունի։',
     'This page is paused. Try again later.': 'Այս էջը դադարեցված է։ Նորից փորձեք ավելի ուշ։',
@@ -57,7 +57,7 @@ export const ERRORS_HY: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': 'Օգտագործեք 3-ից 40 փոքրատառ, թվեր և գծիկներ։',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': 'Մուտքագրեք կոդ Ձեր նույնականացման հավելվածից։',
-    'That didn’t send. Write to hello@usetuff.com.': 'Չուղարկվեց։ Գրեք hello@usetuff.com հասցեին։',
+    'That didn’t send. Write to hello@crewmind.us.': 'Չուղարկվեց։ Գրեք hello@crewmind.us հասցեին։',
     'Connected tools can’t import.': 'Միացված գործիքները չեն կարող ներմուծել։',
     'That doesn’t look like a Linear API key.': 'Սա Linear-ի API բանալու նման չէ։',
     'Linear didn’t accept that key.': 'Linear-ը չընդունեց այդ բանալին։',
@@ -600,8 +600,8 @@ export const ERRORS_HY: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Այս սերվերը կարգավորված է այլ էլ. հասցեի համար։ Օգտագործեք OWNER_EMAIL-ում նշվածը։',
     'That’s the development account. Use your own email.': 'Սա մշակման հաշիվն է։ Օգտագործեք Ձեր սեփական էլ. հասցեն։',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      'Գրեք ուղարկողին որպես tuff@example.com կամ CrewMind <tuff@example.com>։',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      'Գրեք ուղարկողին որպես crewmind@example.com կամ CrewMind <crewmind@example.com>։',
     'That isn’t a Resend API key.': 'Սա Resend-ի API բանալի չէ։',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'Գրեք սերվերը որպես smtp.example.com՝ առանց smtp://-ի կամ պորտի։',
     'Use port 465, 587, 25 or 2525.': 'Օգտագործեք 465, 587, 25 կամ 2525 պորտը։',

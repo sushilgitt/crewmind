@@ -3,8 +3,8 @@ import { Site } from './Site.jsx'
 import { DETAILS as D } from './details.js'
 
 /*
- * The terms of service, the privacy policy and the refund policy —
- * `/terms`, `/privacy` and `/refunds`, read by anybody.
+ * The terms of service, the privacy policy, the refund policy and the
+ * licenses — `/terms`, `/privacy`, `/refunds` and `/licenses`, read by anybody.
  *
  * A DRAFT, not legal advice: standard terms for software sold as a
  * service, written to match what CrewMind does, with the company's own
@@ -283,6 +283,39 @@ const REFUNDS: Part[] = [
     ],
   },
 ]
+
+const LICENSES: Part[] = [
+  {
+    head: 'License',
+    body: [
+      <>
+        {D.product} is a modified version of free software, licensed under the{' '}
+        <To href={`${D.source}/blob/main/LICENSE`}>GNU Affero General Public License, version 3</To>. It comes with no warranty, to the
+        extent the law allows.
+      </>,
+    ],
+  },
+  {
+    head: 'Getting the source',
+    body: [
+      <>
+        Anybody using {D.product} can get the source code of the version we run, at no charge, <To href={D.source}>here</To>. You may use,
+        change and share it under the terms of that license.
+      </>,
+    ],
+  },
+]
+
+export function Licenses({ signedIn }: { signedIn: boolean }) {
+  return (
+    <Document
+      title="Licenses"
+      signedIn={signedIn}
+      intro={`The license of the software ${D.product} runs on, and where to get its source.`}
+      parts={LICENSES}
+    />
+  )
+}
 
 export function Refunds({ signedIn }: { signedIn: boolean }) {
   return (

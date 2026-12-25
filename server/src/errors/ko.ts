@@ -35,7 +35,7 @@ export const ERRORS_KO: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       '여기서는 비밀번호를 사용하지 않아요. 이메일로 받은 코드로 로그인하세요.',
-    'Open CrewMind at usetuff.com to change this.': '이 항목을 바꾸려면 usetuff.com에서 CrewMind를 여세요.',
+    'Open CrewMind at crewmind.us to change this.': '이 항목을 바꾸려면 crewmind.us에서 CrewMind를 여세요.',
     /* A project's feedback page. */
     'This page doesn’t exist.': '이 페이지는 없어요.',
     'This page is paused. Try again later.': '이 페이지는 일시 중지되었어요. 나중에 다시 시도해 주세요.',
@@ -55,7 +55,7 @@ export const ERRORS_KO: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': '영문 소문자, 숫자, 하이픈으로 3~40자를 입력하세요.',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': '인증 앱의 코드를 입력하세요.',
-    'That didn’t send. Write to hello@usetuff.com.': '보내지 못했어요. hello@usetuff.com으로 연락해 주세요.',
+    'That didn’t send. Write to hello@crewmind.us.': '보내지 못했어요. hello@crewmind.us으로 연락해 주세요.',
     'Connected tools can’t import.': '연결된 도구는 가져오기를 할 수 없어요.',
     'That doesn’t look like a Linear API key.': 'Linear API 키가 아닌 것 같아요.',
     'Linear didn’t accept that key.': 'Linear에서 이 키를 받아들이지 않았어요.',
@@ -580,8 +580,8 @@ export const ERRORS_KO: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       '이 서버는 다른 이메일로 설정되어 있어요. OWNER_EMAIL에 있는 이메일을 사용하세요.',
     'That’s the development account. Use your own email.': '개발용 계정이에요. 내 이메일을 사용하세요.',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      '보내는 사람을 tuff@example.com 또는 CrewMind <tuff@example.com> 형식으로 입력하세요.',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      '보내는 사람을 crewmind@example.com 또는 CrewMind <crewmind@example.com> 형식으로 입력하세요.',
     'That isn’t a Resend API key.': 'Resend API 키가 아니에요.',
     'Write the server as smtp.example.com, without smtp:// or a port.': '서버를 smtp:// 와 포트 없이 smtp.example.com 형식으로 입력하세요.',
     'Use port 465, 587, 25 or 2525.': '포트 465, 587, 25 또는 2525를 사용하세요.',

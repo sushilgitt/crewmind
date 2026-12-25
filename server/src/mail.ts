@@ -315,7 +315,7 @@ export function senderAddress(raw: string, vendor: string | null, sends: boolean
   if (vendor) return vendor
   if (!sends) return ''
   throw new Error(
-    'MAIL_FROM is not set. With RESEND_API_KEY it says who letters are from, an address your Resend domain may send as: MAIL_FROM="CrewMind <tuff@example.com>" — see .env.example',
+    'MAIL_FROM is not set. With RESEND_API_KEY it says who letters are from, an address your Resend domain may send as: MAIL_FROM="CrewMind <crewmind@example.com>" — see .env.example',
   )
 }
 

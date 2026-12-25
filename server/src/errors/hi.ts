@@ -31,7 +31,7 @@ export const ERRORS_HI: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'यहां पासवर्ड का इस्तेमाल नहीं होता। अपने ईमेल पर भेजे गए कोड से साइन इन करें।',
-    'Open CrewMind at usetuff.com to change this.': 'इसे बदलने के लिए usetuff.com पर CrewMind खोलें।',
+    'Open CrewMind at crewmind.us to change this.': 'इसे बदलने के लिए crewmind.us पर CrewMind खोलें।',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'यह पेज मौजूद नहीं है।',
     'This page is paused. Try again later.': 'यह पेज अभी रोका गया है। बाद में फिर से कोशिश करें।',
@@ -51,7 +51,7 @@ export const ERRORS_HI: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': '3 से 40 छोटे अक्षर, अंक और डैश इस्तेमाल करें।',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': 'अपने ऑथेंटिकेटर ऐप से कोड डालें।',
-    'That didn’t send. Write to hello@usetuff.com.': 'यह भेजा नहीं जा सका। hello@usetuff.com पर लिखें।',
+    'That didn’t send. Write to hello@crewmind.us.': 'यह भेजा नहीं जा सका। hello@crewmind.us पर लिखें।',
     'Connected tools can’t import.': 'कनेक्ट किए गए टूल इंपोर्ट नहीं कर सकते।',
     'That doesn’t look like a Linear API key.': 'यह Linear की API कुंजी जैसी नहीं लगती।',
     'Linear didn’t accept that key.': 'Linear ने यह कुंजी स्वीकार नहीं की।',
@@ -569,8 +569,8 @@ export const ERRORS_HI: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'यह सर्वर किसी दूसरे ईमेल के लिए सेट अप है। OWNER_EMAIL वाला ईमेल इस्तेमाल करें।',
     'That’s the development account. Use your own email.': 'यह डेवलपमेंट खाता है। अपना ईमेल इस्तेमाल करें।',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      'भेजने वाले को tuff@example.com या CrewMind <tuff@example.com> के रूप में लिखें।',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      'भेजने वाले को crewmind@example.com या CrewMind <crewmind@example.com> के रूप में लिखें।',
     'That isn’t a Resend API key.': 'यह Resend की API कुंजी नहीं है।',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'सर्वर को smtp.example.com के रूप में लिखें, smtp:// या पोर्ट के बिना।',
     'Use port 465, 587, 25 or 2525.': 'पोर्ट 465, 587, 25 या 2525 इस्तेमाल करें।',

@@ -30,7 +30,7 @@ export const ERRORS_ZH_TW: ErrorWords = {
     'A schedule’s time is set by a person, in CrewMind.': '排程的時間由人在 CrewMind 中設定。',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.': '這裡不使用密碼。請用傳送到你電子郵件的驗證碼登入。',
-    'Open CrewMind at usetuff.com to change this.': '請在 usetuff.com 開啟 CrewMind 進行變更。',
+    'Open CrewMind at crewmind.us to change this.': '請在 crewmind.us 開啟 CrewMind 進行變更。',
     /* A project's feedback page. */
     'This page doesn’t exist.': '這個頁面不存在。',
     'This page is paused. Try again later.': '這個頁面已暫停。請稍後再試。',
@@ -50,7 +50,7 @@ export const ERRORS_ZH_TW: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': '請使用 3 到 40 個小寫字母、數字和連字號。',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': '請輸入驗證器應用程式中的驗證碼。',
-    'That didn’t send. Write to hello@usetuff.com.': '傳送失敗。請寫信至 hello@usetuff.com。',
+    'That didn’t send. Write to hello@crewmind.us.': '傳送失敗。請寫信至 hello@crewmind.us。',
     'Connected tools can’t import.': '已連結的工具無法匯入。',
     'That doesn’t look like a Linear API key.': '這看起來不像 Linear API 金鑰。',
     'Linear didn’t accept that key.': 'Linear 未接受這個金鑰。',
@@ -556,7 +556,7 @@ export const ERRORS_ZH_TW: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       '這部伺服器是為另一個電子郵件設定的。請使用 OWNER_EMAIL 中的電子郵件。',
     'That’s the development account. Use your own email.': '這是開發用帳號。請使用你自己的電子郵件。',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.': '寄件者請寫成 tuff@example.com 或 CrewMind <tuff@example.com>。',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.': '寄件者請寫成 crewmind@example.com 或 CrewMind <crewmind@example.com>。',
     'That isn’t a Resend API key.': '這不是 Resend API 金鑰。',
     'Write the server as smtp.example.com, without smtp:// or a port.': '伺服器請寫成 smtp.example.com，不要加上 smtp:// 或連接埠。',
     'Use port 465, 587, 25 or 2525.': '請使用連接埠 465、587、25 或 2525。',

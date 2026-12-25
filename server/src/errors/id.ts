@@ -33,7 +33,7 @@ export const ERRORS_ID: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Kata sandi tidak digunakan di sini. Masuk dengan kode yang dikirim ke email Anda.',
-    'Open CrewMind at usetuff.com to change this.': 'Buka CrewMind di usetuff.com untuk mengubah ini.',
+    'Open CrewMind at crewmind.us to change this.': 'Buka CrewMind di crewmind.us untuk mengubah ini.',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'Halaman ini tidak ada.',
     'This page is paused. Try again later.': 'Halaman ini dijeda. Coba lagi nanti.',
@@ -54,7 +54,7 @@ export const ERRORS_ID: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': 'Gunakan 3 sampai 40 huruf kecil, angka, dan tanda hubung.',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': 'Masukkan kode dari aplikasi autentikator Anda.',
-    'That didn’t send. Write to hello@usetuff.com.': 'Tidak terkirim. Kirim email ke hello@usetuff.com.',
+    'That didn’t send. Write to hello@crewmind.us.': 'Tidak terkirim. Kirim email ke hello@crewmind.us.',
     'Connected tools can’t import.': 'Alat yang terhubung tidak dapat mengimpor.',
     'That doesn’t look like a Linear API key.': 'Itu tidak tampak seperti kunci API Linear.',
     'Linear didn’t accept that key.': 'Linear tidak menerima kunci itu.',
@@ -602,8 +602,8 @@ export const ERRORS_ID: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Server ini disiapkan untuk email lain. Gunakan email di OWNER_EMAIL.',
     'That’s the development account. Use your own email.': 'Itu akun pengembangan. Gunakan email Anda sendiri.',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      'Tulis pengirim sebagai tuff@example.com atau CrewMind <tuff@example.com>.',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      'Tulis pengirim sebagai crewmind@example.com atau CrewMind <crewmind@example.com>.',
     'That isn’t a Resend API key.': 'Itu bukan kunci API Resend.',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'Tulis server sebagai smtp.example.com, tanpa smtp:// atau port.',
     'Use port 465, 587, 25 or 2525.': 'Gunakan port 465, 587, 25, atau 2525.',

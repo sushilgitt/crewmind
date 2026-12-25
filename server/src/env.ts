@@ -78,13 +78,13 @@ export function readSmtp(rawUrl: string | undefined, rawFrom: string | undefined
   }
   if (!rawFrom?.trim()) {
     throw new Error(
-      'MAIL_FROM is not set. With SMTP_URL it says who letters are from, an address your SMTP server may send as: MAIL_FROM="CrewMind <tuff@example.com>"',
+      'MAIL_FROM is not set. With SMTP_URL it says who letters are from, an address your SMTP server may send as: MAIL_FROM="CrewMind <crewmind@example.com>"',
     )
   }
   const from = readMailFrom(rawFrom)
   if (!from) {
     throw new Error(
-      'MAIL_FROM is not an address CrewMind can send from. Write it as tuff@example.com or "CrewMind <tuff@example.com>", one line, no quotes inside the name.',
+      'MAIL_FROM is not an address CrewMind can send from. Write it as crewmind@example.com or "CrewMind <crewmind@example.com>", one line, no quotes inside the name.',
     )
   }
   return { url, from }

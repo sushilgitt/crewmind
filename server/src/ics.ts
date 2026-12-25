@@ -117,7 +117,7 @@ export function calendar(c: IcsCalendar): string {
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Tuff//Calendar link//EN',
+    'PRODID:-//CrewMind//Calendar link//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${text(c.name)}`,

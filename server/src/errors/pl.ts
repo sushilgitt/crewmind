@@ -44,7 +44,7 @@ export const ERRORS_PL: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Hasła nie są tu używane. Zaloguj się kodem wysłanym na twój adres e-mail.',
-    'Open CrewMind at usetuff.com to change this.': 'Aby to zmienić, otwórz CrewMind na usetuff.com.',
+    'Open CrewMind at crewmind.us to change this.': 'Aby to zmienić, otwórz CrewMind na crewmind.us.',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'Ta strona nie istnieje.',
     'This page is paused. Try again later.': 'Ta strona jest wstrzymana. Spróbuj ponownie później.',
@@ -65,7 +65,7 @@ export const ERRORS_PL: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': 'Użyj od 3 do 40 małych liter, cyfr i łączników.',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': 'Wpisz kod z aplikacji uwierzytelniającej.',
-    'That didn’t send. Write to hello@usetuff.com.': 'Nie udało się wysłać. Napisz na hello@usetuff.com.',
+    'That didn’t send. Write to hello@crewmind.us.': 'Nie udało się wysłać. Napisz na hello@crewmind.us.',
     'Connected tools can’t import.': 'Podłączone narzędzia nie mogą importować.',
     'That doesn’t look like a Linear API key.': 'To nie wygląda na klucz API Linear.',
     'Linear didn’t accept that key.': 'Linear nie przyjmuje tego klucza.',
@@ -612,8 +612,8 @@ export const ERRORS_PL: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Ten serwer jest skonfigurowany dla innego adresu e-mail. Użyj adresu z OWNER_EMAIL.',
     'That’s the development account. Use your own email.': 'To konto deweloperskie. Użyj własnego adresu e-mail.',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      'Wpisz nadawcę w postaci tuff@example.com lub CrewMind <tuff@example.com>.',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      'Wpisz nadawcę w postaci crewmind@example.com lub CrewMind <crewmind@example.com>.',
     'That isn’t a Resend API key.': 'To nie jest klucz API Resend.',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'Wpisz serwer w postaci smtp.example.com, bez smtp:// i portu.',
     'Use port 465, 587, 25 or 2525.': 'Użyj portu 465, 587, 25 lub 2525.',

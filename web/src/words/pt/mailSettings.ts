@@ -18,7 +18,7 @@ export const MAIL_SETTINGS: Words<typeof en.MAIL_SETTINGS> = {
   keyPlaceholder: 're_…',
   saved: 'Salvo',
   sender: 'Remetente',
-  senderPlaceholder: 'CrewMind <tuff@exemplo.com>',
+  senderPlaceholder: 'CrewMind <crewmind@exemplo.com>',
   fromEnv: 'Definido pelo ambiente do servidor',
   fromEnvHint: 'Para alterar, edite SMTP_URL ou RESEND_API_KEY no .env e reinicie o CrewMind.',
   via: (how: string, sender: string) => `${how}, remetente ${sender}`,

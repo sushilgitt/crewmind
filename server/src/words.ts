@@ -214,7 +214,7 @@ export const ERRORS_FR: Record<string, string> = {
   /* A workspace's own domain, and a session made on it. */
   'Passwords aren’t used here. Sign in with a code sent to your email.':
     'Les mots de passe ne sont pas utilisés ici. Connectez-vous avec un code envoyé par e-mail.',
-  'Open CrewMind at usetuff.com to change this.': 'Ouvrez CrewMind sur usetuff.com pour modifier ceci.',
+  'Open CrewMind at crewmind.us to change this.': 'Ouvrez CrewMind sur crewmind.us pour modifier ceci.',
   /* A project's feedback page. */
   'This page doesn’t exist.': 'Cette page n’existe pas.',
   'This page is paused. Try again later.': 'Cette page est en pause. Réessayez plus tard.',
@@ -235,7 +235,7 @@ export const ERRORS_FR: Record<string, string> = {
   'Use 3 to 40 lowercase letters, numbers and dashes.': 'Utilisez de 3 à 40 lettres minuscules, chiffres et tirets.',
   /* Signing in, signing up and the links mail sends. */
   'Enter a code from your authenticator app.': 'Saisissez un code de votre application d’authentification.',
-  'That didn’t send. Write to hello@usetuff.com.': 'L’envoi a échoué. Écrivez à hello@usetuff.com.',
+  'That didn’t send. Write to hello@crewmind.us.': 'L’envoi a échoué. Écrivez à hello@crewmind.us.',
   'Connected tools can’t import.': 'Les outils connectés ne peuvent pas importer.',
   'That doesn’t look like a Linear API key.': 'Cela ne ressemble pas à une clé d’API Linear.',
   'Linear didn’t accept that key.': 'Linear n’a pas accepté cette clé.',
@@ -788,8 +788,8 @@ export const ERRORS_FR: Record<string, string> = {
   'This server is set up for another email. Use the one in OWNER_EMAIL.':
     'Ce serveur est configuré pour une autre adresse e-mail. Utilisez celle d’OWNER_EMAIL.',
   'That’s the development account. Use your own email.': 'C’est le compte de développement. Utilisez votre propre adresse e-mail.',
-  'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-    'Écrivez l’expéditeur sous la forme tuff@exemple.com ou CrewMind <tuff@exemple.com>.',
+  'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+    'Écrivez l’expéditeur sous la forme crewmind@exemple.com ou CrewMind <crewmind@exemple.com>.',
   'That isn’t a Resend API key.': 'Ce n’est pas une clé API Resend.',
   'Write the server as smtp.example.com, without smtp:// or a port.':
     'Écrivez le serveur sous la forme smtp.exemple.com, sans smtp:// ni port.',
@@ -843,7 +843,7 @@ export const ERRORS_PT: Record<string, string> = {
   /* A workspace's own domain, and a session made on it. */
   'Passwords aren’t used here. Sign in with a code sent to your email.':
     'Senhas não são usadas aqui. Entre com um código enviado para o seu e-mail.',
-  'Open CrewMind at usetuff.com to change this.': 'Abra o CrewMind em usetuff.com para mudar isso.',
+  'Open CrewMind at crewmind.us to change this.': 'Abra o CrewMind em crewmind.us para mudar isso.',
   /* A project's feedback page. */
   'This page doesn’t exist.': 'Esta página não existe.',
   'This page is paused. Try again later.': 'Esta página está pausada. Tente novamente mais tarde.',
@@ -864,7 +864,7 @@ export const ERRORS_PT: Record<string, string> = {
   'Use 3 to 40 lowercase letters, numbers and dashes.': 'Use de 3 a 40 letras minúsculas, números e hifens.',
   /* Signing in, signing up and the links mail sends. */
   'Enter a code from your authenticator app.': 'Digite um código do seu app autenticador.',
-  'That didn’t send. Write to hello@usetuff.com.': 'Não foi enviado. Escreva para hello@usetuff.com.',
+  'That didn’t send. Write to hello@crewmind.us.': 'Não foi enviado. Escreva para hello@crewmind.us.',
   'Connected tools can’t import.': 'Ferramentas conectadas não podem importar.',
   'That doesn’t look like a Linear API key.': 'Isso não parece uma chave de API do Linear.',
   'Linear didn’t accept that key.': 'O Linear não aceitou essa chave.',
@@ -1407,8 +1407,8 @@ export const ERRORS_PT: Record<string, string> = {
   'This server is set up for another email. Use the one in OWNER_EMAIL.':
     'Este servidor está configurado para outro e-mail. Use o que está em OWNER_EMAIL.',
   'That’s the development account. Use your own email.': 'Essa é a conta de desenvolvimento. Use o seu próprio e-mail.',
-  'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-    'Escreva o remetente como tuff@example.com ou CrewMind <tuff@example.com>.',
+  'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+    'Escreva o remetente como crewmind@example.com ou CrewMind <crewmind@example.com>.',
   'That isn’t a Resend API key.': 'Isso não é uma chave de API do Resend.',
   'Write the server as smtp.example.com, without smtp:// or a port.': 'Escreva o servidor como smtp.example.com, sem smtp:// nem porta.',
   'Use port 465, 587, 25 or 2525.': 'Use a porta 465, 587, 25 ou 2525.',

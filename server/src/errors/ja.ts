@@ -35,7 +35,7 @@ export const ERRORS_JA: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'ここではパスワードを使いません。メールで届いたコードでログインしてください。',
-    'Open CrewMind at usetuff.com to change this.': 'これを変更するには、usetuff.comでCrewMindを開いてください。',
+    'Open CrewMind at crewmind.us to change this.': 'これを変更するには、crewmind.usでCrewMindを開いてください。',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'このページは存在しません。',
     'This page is paused. Try again later.': 'このページは一時停止中です。あとでもう一度お試しください。',
@@ -57,7 +57,7 @@ export const ERRORS_JA: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': '英小文字、数字、ハイフンで3〜40文字にしてください。',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': '認証アプリのコードを入力してください。',
-    'That didn’t send. Write to hello@usetuff.com.': '送信できませんでした。hello@usetuff.comまでご連絡ください。',
+    'That didn’t send. Write to hello@crewmind.us.': '送信できませんでした。hello@crewmind.usまでご連絡ください。',
     'Connected tools can’t import.': '連携ツールはインポートできません。',
     'That doesn’t look like a Linear API key.': 'LinearのAPIキーではないようです。',
     'Linear didn’t accept that key.': 'Linearがこのキーを受け付けませんでした。',
@@ -605,8 +605,8 @@ export const ERRORS_JA: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'このサーバーは別のメールアドレスで設定されています。OWNER_EMAILのメールアドレスを使ってください。',
     'That’s the development account. Use your own email.': '開発用のアカウントです。ご自身のメールアドレスを使ってください。',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      '送信者はtuff@example.comかCrewMind <tuff@example.com>の形式で入力してください。',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      '送信者はcrewmind@example.comかCrewMind <crewmind@example.com>の形式で入力してください。',
     'That isn’t a Resend API key.': 'ResendのAPIキーではありません。',
     'Write the server as smtp.example.com, without smtp:// or a port.':
       'サーバーはsmtp://やポートを付けずに、smtp.example.comの形式で入力してください。',

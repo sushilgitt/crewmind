@@ -43,7 +43,7 @@ test('a copy of what CrewMind keeps is the person’s own, across their workspac
   })
   const r = await call('/api/me/export', token)
   assert.equal(r.status, 200)
-  assert.match(r.headers.get('content-disposition') ?? '', /attachment; filename="tuff-data-/)
+  assert.match(r.headers.get('content-disposition') ?? '', /attachment; filename="crewmind-data-/)
   const account = r.body.account as { email: string }
   assert.match(account.email, /@example\.com$/)
   const ws = (r.body.workspaces as { tasks: { title: string; description: string }[] }[])[0]!

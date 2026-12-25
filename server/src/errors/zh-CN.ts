@@ -28,7 +28,7 @@ export const ERRORS_ZH_CN: ErrorWords = {
     'A schedule’s time is set by a person, in CrewMind.': '定时的时间由人在 CrewMind 中设置。',
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.': '这里不使用密码。请用发送到你邮箱的验证码登录。',
-    'Open CrewMind at usetuff.com to change this.': '请在 usetuff.com 打开 CrewMind 进行更改。',
+    'Open CrewMind at crewmind.us to change this.': '请在 crewmind.us 打开 CrewMind 进行更改。',
     /* A project's feedback page. */
     'This page doesn’t exist.': '此页面不存在。',
     'This page is paused. Try again later.': '此页面已暂停。请稍后重试。',
@@ -48,7 +48,7 @@ export const ERRORS_ZH_CN: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': '请使用 3 到 40 个小写字母、数字和连字符。',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': '请输入验证器应用中的验证码。',
-    'That didn’t send. Write to hello@usetuff.com.': '发送失败。请写信至 hello@usetuff.com。',
+    'That didn’t send. Write to hello@crewmind.us.': '发送失败。请写信至 hello@crewmind.us。',
     'Connected tools can’t import.': '已连接的工具无法导入。',
     'That doesn’t look like a Linear API key.': '这看起来不像 Linear API 密钥。',
     'Linear didn’t accept that key.': 'Linear 未接受该密钥。',
@@ -550,7 +550,7 @@ export const ERRORS_ZH_CN: ErrorWords = {
     'Enter your name, your email and a password of at least 12 characters.': '请输入你的姓名、邮箱和至少 12 个字符的密码。',
     'This server is set up for another email. Use the one in OWNER_EMAIL.': '此服务器是为另一个邮箱设置的。请使用 OWNER_EMAIL 中的邮箱。',
     'That’s the development account. Use your own email.': '这是开发账号。请使用你自己的邮箱。',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.': '发件人请写成 tuff@example.com 或 CrewMind <tuff@example.com>。',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.': '发件人请写成 crewmind@example.com 或 CrewMind <crewmind@example.com>。',
     'That isn’t a Resend API key.': '这不是 Resend API 密钥。',
     'Write the server as smtp.example.com, without smtp:// or a port.': '服务器请写成 smtp.example.com，不带 smtp:// 或端口。',
     'Use port 465, 587, 25 or 2525.': '请使用端口 465、587、25 或 2525。',

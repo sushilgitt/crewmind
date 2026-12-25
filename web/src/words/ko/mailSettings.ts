@@ -18,7 +18,7 @@ export const MAIL_SETTINGS: Words<typeof en.MAIL_SETTINGS> = {
   keyPlaceholder: 're_…',
   saved: '저장됨',
   sender: '보내는 주소',
-  senderPlaceholder: 'CrewMind <tuff@example.com>',
+  senderPlaceholder: 'CrewMind <crewmind@example.com>',
   fromEnv: '서버 환경 변수로 설정됨',
   fromEnvHint: '변경하려면 .env의 SMTP_URL 또는 RESEND_API_KEY를 수정하고 CrewMind를 다시 시작하세요.',
   via: (how: string, sender: string) => `${how}, 보내는 주소 ${sender}`,

@@ -46,7 +46,7 @@ export const ERRORS_RU: ErrorWords = {
     /* A workspace's own domain, and a session made on it. */
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Здесь пароли не используются. Войдите с кодом, отправленным на вашу почту.',
-    'Open CrewMind at usetuff.com to change this.': 'Чтобы изменить это, откройте CrewMind на usetuff.com.',
+    'Open CrewMind at crewmind.us to change this.': 'Чтобы изменить это, откройте CrewMind на crewmind.us.',
     /* A project's feedback page. */
     'This page doesn’t exist.': 'Этой страницы не существует.',
     'This page is paused. Try again later.': 'Эта страница приостановлена. Попробуйте позже.',
@@ -67,7 +67,7 @@ export const ERRORS_RU: ErrorWords = {
     'Use 3 to 40 lowercase letters, numbers and dashes.': 'Используйте от 3 до 40 строчных букв, цифр и дефисов.',
     /* Signing in, signing up and the links mail sends. */
     'Enter a code from your authenticator app.': 'Введите код из приложения-аутентификатора.',
-    'That didn’t send. Write to hello@usetuff.com.': 'Не удалось отправить. Напишите на hello@usetuff.com.',
+    'That didn’t send. Write to hello@crewmind.us.': 'Не удалось отправить. Напишите на hello@crewmind.us.',
     'Connected tools can’t import.': 'Подключённые инструменты не могут импортировать.',
     'That doesn’t look like a Linear API key.': 'Это не похоже на API-ключ Linear.',
     'Linear didn’t accept that key.': 'Linear не принимает этот ключ.',
@@ -611,8 +611,8 @@ export const ERRORS_RU: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Этот сервер настроен на другой адрес почты. Используйте адрес из OWNER_EMAIL.',
     'That’s the development account. Use your own email.': 'Это аккаунт для разработки. Используйте свой адрес почты.',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      'Укажите отправителя в виде tuff@example.com или CrewMind <tuff@example.com>.',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      'Укажите отправителя в виде crewmind@example.com или CrewMind <crewmind@example.com>.',
     'That isn’t a Resend API key.': 'Это не API-ключ Resend.',
     'Write the server as smtp.example.com, without smtp:// or a port.': 'Укажите сервер в виде smtp.example.com, без smtp:// и порта.',
     'Use port 465, 587, 25 or 2525.': 'Используйте порт 465, 587, 25 или 2525.',

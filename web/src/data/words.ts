@@ -94,7 +94,7 @@ const FRONT = new RegExp(`^/(${SPELLED})/?$`)
 const SPELLED_PAGE = new RegExp(`^/(${SPELLED})/`)
 
 /** The public site's pages in English: the landing, Help, the comparisons, the legal pages, what changed, the download. */
-const SITE_PAGE = /^\/(welcome|pricing|about|download|compare|alternatives|for|help|privacy|terms|refunds|changelog|tools)(\/|$)/
+const SITE_PAGE = /^\/(welcome|pricing|about|download|compare|alternatives|for|help|privacy|terms|refunds|licenses|changelog|tools)(\/|$)/
 
 /**
  * The pages the site keeps in its first three languages only — what
@@ -103,7 +103,7 @@ const SITE_PAGE = /^\/(welcome|pricing|about|download|compare|alternatives|for|h
  * language's bar, with a line saying so, and they point search engines at
  * the English (`prerender.tsx`).
  */
-export const ENGLISH_ONLY = /^\/(changelog|privacy|terms|refunds)(\/|$)/
+export const ENGLISH_ONLY = /^\/(changelog|privacy|terms|refunds|licenses)(\/|$)/
 
 /** The languages the whole site is written in; the rest read `ENGLISH_ONLY`'s pages in English. */
 export const SITE_WHOLE: readonly Tongue[] = ['en', 'fr', 'pt']

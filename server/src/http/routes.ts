@@ -802,7 +802,7 @@ const FOREVER = /^\/api\/(projects\/[^/]+\/(forever|sample)|files\/[^/]+\/foreve
  */
 const inviteOnItsHost = (c: Context) => c.req.method === 'GET' && hostOf(c) !== null && /^\/api\/invite\/[^/]+$/.test(c.req.path)
 const NOT_ON_A_HOST = {
-  error: { code: 'not_on_a_host', message: 'Open CrewMind at usetuff.com to change this.' },
+  error: { code: 'not_on_a_host', message: 'Open CrewMind at crewmind.us to change this.' },
 } as const
 
 // After authentication, because who is asking is what the ceiling is per.

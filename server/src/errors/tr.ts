@@ -33,7 +33,7 @@ export const ERRORS_TR: ErrorWords = {
     'A schedule’s time is set by a person, in CrewMind.': 'Bir zamanlamanın saatini CrewMind’ta bir kişi belirler.',
     'Passwords aren’t used here. Sign in with a code sent to your email.':
       'Burada şifre kullanılmaz. E-postanıza gönderilen bir kodla giriş yapın.',
-    'Open CrewMind at usetuff.com to change this.': 'Bunu değiştirmek için CrewMind’ı usetuff.com adresinde açın.',
+    'Open CrewMind at crewmind.us to change this.': 'Bunu değiştirmek için CrewMind’ı crewmind.us adresinde açın.',
     'This page doesn’t exist.': 'Bu sayfa yok.',
     'This page is paused. Try again later.': 'Bu sayfa duraklatıldı. Daha sonra tekrar deneyin.',
     'Send your request from the page.': 'İsteğinizi sayfadan gönderin.',
@@ -51,7 +51,7 @@ export const ERRORS_TR: ErrorWords = {
       'Bu sayfanın önceki adresi 30 gün boyunca buraya yönlendirmeye devam eder. Ondan sonra yeniden değiştirebilirsiniz.',
     'Use 3 to 40 lowercase letters, numbers and dashes.': '3 ile 40 arasında küçük harf, rakam ve tire kullanın.',
     'Enter a code from your authenticator app.': 'Kimlik doğrulama uygulamanızdan bir kod girin.',
-    'That didn’t send. Write to hello@usetuff.com.': 'Gönderilemedi. hello@usetuff.com adresine yazın.',
+    'That didn’t send. Write to hello@crewmind.us.': 'Gönderilemedi. hello@crewmind.us adresine yazın.',
     'Connected tools can’t import.': 'Bağlı araçlar içe aktarma yapamaz.',
     'That doesn’t look like a Linear API key.': 'Bu bir Linear API anahtarına benzemiyor.',
     'Linear didn’t accept that key.': 'Linear bu anahtarı kabul etmedi.',
@@ -540,8 +540,8 @@ export const ERRORS_TR: ErrorWords = {
     'This server is set up for another email. Use the one in OWNER_EMAIL.':
       'Bu sunucu başka bir e-posta için ayarlanmış. OWNER_EMAIL’deki adresi kullanın.',
     'That’s the development account. Use your own email.': 'Bu geliştirme hesabı. Kendi e-postanızı kullanın.',
-    'Write the sender as tuff@example.com or CrewMind <tuff@example.com>.':
-      'Göndereni tuff@example.com veya CrewMind <tuff@example.com> biçiminde yazın.',
+    'Write the sender as crewmind@example.com or CrewMind <crewmind@example.com>.':
+      'Göndereni crewmind@example.com veya CrewMind <crewmind@example.com> biçiminde yazın.',
     'That isn’t a Resend API key.': 'Bu bir Resend API anahtarı değil.',
     'Write the server as smtp.example.com, without smtp:// or a port.':
       'Sunucuyu smtp:// ve bağlantı noktası olmadan smtp.example.com biçiminde yazın.',
