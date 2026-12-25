@@ -277,18 +277,6 @@ const REFUNDS: Part[] = [
   },
 ]
 
-/** What the software's license asks the site to say, and where its source is. */
-export function Licenses({ signedIn }: { signedIn: boolean }) {
-  return (
-    <Site title="Licenses" signedIn={signedIn}>
-      <p className="mx-auto max-w-[720px] text-md leading-[1.7] text-ink-2" data-testid="legal">
-        {D.product} is a modified version of free software, licensed under the{' '}
-        <To href={`${D.source}/blob/main/LICENSE`}>GNU AGPL, version 3</To>, with no warranty. You can get its source{' '}
-        <To href={D.source}>here</To>.
-      </p>
-    </Site>
-  )
-}
 
 export function Refunds({ signedIn }: { signedIn: boolean }) {
   return (
