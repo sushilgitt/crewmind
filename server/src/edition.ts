@@ -10,6 +10,7 @@ import { sayDatabaseRights } from './db/rights.js'
 import { ceilings } from './crewmind/ceilings.js'
 import { billing, billingMode } from './crewmind/billing.js'
 import { mountPolar, polarIsSandbox, stopPaying } from './crewmind/polar.js'
+import { listPublicPages } from './crewmind/publicPages.js'
 import { ERRORS_FR, ERRORS_FR_LIKE, ERRORS_PT, ERRORS_PT_LIKE } from './crewmind/words.js'
 
 /* How the machine names an owner — `instanceOwner.ts`. The image has no
@@ -154,7 +155,10 @@ export const edition: Edition = {
     mountPolar(app)
   },
   sockets() {},
-  site() {},
+  /* Pricing and the policies may be listed; the app's screens may not. */
+  site: ({ app }) => {
+    app.use('*', listPublicPages)
+  },
   starting() {},
   watchErrors() {},
   /* After migrating, and again before serving on every start — a schema

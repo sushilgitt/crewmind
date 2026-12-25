@@ -1,3 +1,7 @@
-# A team's own CrewMind: nothing here is for search engines.
+# The public pages are for anybody to read. The app's own screens say
+# noindex themselves, so they are left readable for a crawler to be told.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /hooks/
