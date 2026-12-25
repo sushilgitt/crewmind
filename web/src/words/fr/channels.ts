@@ -81,5 +81,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'Dans GitHub, ouvrez Settings → Webhooks → Add webhook du dépôt. Collez l’URL dans Payload URL, choisissez application/json, collez le secret ci-dessus, sélectionnez Workflow runs parmi les événements, puis ajoutez-le.',
   stepsOther:
-    'Envoyez un POST avec du JSON : title et, si vous le souhaitez, text, url, log, fingerprint et id. Les envois avec le même fingerprint s’ajoutent à une seule tâche au lieu d’en créer de nouvelles, et un envoi avec un id déjà reçu est ignoré. Pour signer les envois, ajoutez un secret de signature et envoyez X-Tuff-Signature: sha256= suivi du HMAC-SHA256 du corps en hexadécimal. Une fois le secret ajouté, les envois non signés sont refusés.',
+    'Envoyez un POST avec du JSON : title et, si vous le souhaitez, text, url, log, fingerprint et id. Les envois avec le même fingerprint s’ajoutent à une seule tâche au lieu d’en créer de nouvelles, et un envoi avec un id déjà reçu est ignoré. Pour signer les envois, ajoutez un secret de signature et envoyez X-CrewMind-Signature: sha256= suivi du HMAC-SHA256 du corps en hexadécimal. Une fois le secret ajouté, les envois non signés sont refusés.',
 }

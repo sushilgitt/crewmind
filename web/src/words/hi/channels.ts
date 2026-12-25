@@ -80,5 +80,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'GitHub में रिपॉज़िटरी की Settings → Webhooks → Add webhook पर जाएं। URL को Payload URL के तौर पर पेस्ट करें, application/json चुनें, ऊपर वाला सीक्रेट पेस्ट करें, individual events में Workflow runs चुनें और उसे जोड़ें।',
   stepsOther:
-    'JSON के साथ एक POST भेजें: title, और चाहें तो text, url, log, fingerprint और id। एक ही fingerprint वाली पोस्ट नए टास्क बनाने के बजाय एक ही टास्क में जुड़ती हैं, और पहले भेजे जा चुके id वाली पोस्ट को अनदेखा किया जाता है। पोस्ट साइन करने के लिए साइनिंग सीक्रेट जोड़ें और X-Tuff-Signature: sha256= के बाद body का HMAC-SHA256 hex में भेजें। सीक्रेट जोड़ने के बाद बिना साइन की पोस्ट मना कर दी जाती हैं।',
+    'JSON के साथ एक POST भेजें: title, और चाहें तो text, url, log, fingerprint और id। एक ही fingerprint वाली पोस्ट नए टास्क बनाने के बजाय एक ही टास्क में जुड़ती हैं, और पहले भेजे जा चुके id वाली पोस्ट को अनदेखा किया जाता है। पोस्ट साइन करने के लिए साइनिंग सीक्रेट जोड़ें और X-CrewMind-Signature: sha256= के बाद body का HMAC-SHA256 hex में भेजें। सीक्रेट जोड़ने के बाद बिना साइन की पोस्ट मना कर दी जाती हैं।',
 }

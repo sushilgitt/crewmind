@@ -83,5 +83,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'GitHub’da deponun Settings → Webhooks → Add webhook bölümüne gidin. URL’yi Payload URL olarak yapıştırın, application/json’u seçin, yukarıdaki gizli anahtarı yapıştırın, tek tek olaylar altında Workflow runs’ı seçin ve ekleyin.',
   stepsOther:
-    'JSON ile bir POST gönderin: title ve isterseniz text, url, log, fingerprint ve id. Aynı fingerprint’e sahip gönderiler yeni görev oluşturmak yerine tek bir göreve eklenir; daha önce gönderilmiş bir id’ye sahip gönderi yok sayılır. Gönderileri imzalamak için bir imzalama anahtarı ekleyin ve X-Tuff-Signature: sha256= ardından gövdenin hex biçimindeki HMAC-SHA256 değerini gönderin. Bir anahtar eklendikten sonra imzasız gönderiler reddedilir.',
+    'JSON ile bir POST gönderin: title ve isterseniz text, url, log, fingerprint ve id. Aynı fingerprint’e sahip gönderiler yeni görev oluşturmak yerine tek bir göreve eklenir; daha önce gönderilmiş bir id’ye sahip gönderi yok sayılır. Gönderileri imzalamak için bir imzalama anahtarı ekleyin ve X-CrewMind-Signature: sha256= ardından gövdenin hex biçimindeki HMAC-SHA256 değerini gönderin. Bir anahtar eklendikten sonra imzasız gönderiler reddedilir.',
 }

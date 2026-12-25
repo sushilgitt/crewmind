@@ -33,7 +33,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: 'すでに使われたか、取り消されたか、1日以上経っています。「アカウント」で新しいリンクを請求してください。',
   saidGone: 'すでに使われたか、1日以上経っています。同じメールアドレスでもう一度登録すると、新しいリンクが届きます。',
   saidFailed: 'CrewMindに接続できませんでした。接続を確認して、もう一度リンクを開いてください。',
-  openTuff: 'CrewMindを開く',
+  openCrewMind: 'CrewMindを開く',
   signIn: 'ログイン',
   askConfirm: '新しいメールアドレスを確認してください。',
   saidAskConfirm: (email: string, name: string, now: string) =>

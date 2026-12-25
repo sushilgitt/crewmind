@@ -26,7 +26,7 @@ export const WORKSPACE_EXPORT = say('workspaceMove', 'WORKSPACE_EXPORT', {
 })
 
 /** Importing another CrewMind's export, Settings › Import › CrewMind — `ui/import/Tuff.tsx`. */
-export const IMPORT_TUFF = say('workspaceMove', 'IMPORT_TUFF', {
+export const IMPORT_CREWMIND = say('workspaceMove', 'IMPORT_CREWMIND', {
   title: 'CrewMind export',
   where: 'Choose the .zip file CrewMind made when the workspace was exported. Nothing is imported until you press Import.',
   hint: 'Each project comes with its tasks, documents, files, events, announcements and chat, at the same addresses and numbers.',

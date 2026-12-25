@@ -247,8 +247,8 @@ test('it is offered only with the issuer, the client and its secret, and the pag
   const providers = async () => (await (await app.request('/auth/providers')).json()) as { oidc: boolean; oidc_name: string | null }
   assert.deepEqual(await providers().then((p) => [p.oidc, p.oidc_name]), [true, 'SSO'])
   assert.ok(offeredProviders().includes('oidc'))
-  assert.match(providersMeta(offeredProviders()), /<meta name="tuff-providers" content="[^"]*\boidc\b[^"]*" \/>/)
-  assert.match(providersMeta(offeredProviders()), /<meta name="tuff-oidc-name" content="SSO" \/>/)
+  assert.match(providersMeta(offeredProviders()), /<meta name="crewmind-providers" content="[^"]*\boidc\b[^"]*" \/>/)
+  assert.match(providersMeta(offeredProviders()), /<meta name="crewmind-oidc-name" content="SSO" \/>/)
 
   /* Its name, as text in an attribute and never as markup. */
   process.env.OIDC_NAME = 'Acme "SSO" <b>&'

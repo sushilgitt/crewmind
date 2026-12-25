@@ -295,7 +295,7 @@ test('the worker builds it, and only the owner gets a link to it', async () => {
   )
   const got = await app.request(url, { headers: { authorization: `Bearer ${a.token}` } })
   assert.equal(got.status, 200)
-  assert.match(got.headers.get('content-disposition') ?? '', /attachment; filename="tuff-.*\.zip"/)
+  assert.match(got.headers.get('content-disposition') ?? '', /attachment; filename="crewmind-.*\.zip"/)
   archivePath = join(dir, 'a.zip')
   await writeFile(archivePath, new Uint8Array(await got.arrayBuffer()))
   const [seen] = await db<{ n: number }[]>`

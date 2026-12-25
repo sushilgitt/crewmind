@@ -25,9 +25,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * Open until said otherwise, which on the service it never is.
  */
 function closedInPage(): boolean | null {
-  if (document.querySelector('meta[name="tuff-sign-up"]')?.getAttribute('content') === 'closed') return true
+  if (document.querySelector('meta[name="crewmind-sign-up"]')?.getAttribute('content') === 'closed') return true
   /* A page the server wrote says it when closed, so its silence is open. */
-  return document.querySelector('meta[name="tuff-providers"]') ? false : null
+  return document.querySelector('meta[name="crewmind-providers"]') ? false : null
 }
 
 export function SignUp() {

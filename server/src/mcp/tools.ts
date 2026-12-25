@@ -228,7 +228,7 @@ export function tuffServer(
      itself — its status, its spend. */
   { readOnly = false, trial = false }: { readOnly?: boolean; trial?: boolean } = {},
 ): McpServer {
-  const server = new McpServer({ name: 'tuff', version: VERSION }, { instructions: readOnly ? READ_ONLY_INSTRUCTIONS : INSTRUCTIONS })
+  const server = new McpServer({ name: 'crewmind', version: VERSION }, { instructions: readOnly ? READ_ONLY_INSTRUCTIONS : INSTRUCTIONS })
   const call: Call = (path, init = {}) => {
     const at = calling.getStore()
     if (!at || at.said) return given(path, init)

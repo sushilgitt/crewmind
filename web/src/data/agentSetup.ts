@@ -17,22 +17,22 @@ export const CLIENTS: { client: AgentClient; name: string }[] = [
 export function mcpSetup(origin: string, client: AgentClient, token = '<token>'): string {
   const url = `${origin}/mcp`
   if (client === 'claude') {
-    return `claude mcp add --transport http tuff-agent ${url} --header "Authorization: Bearer ${token}"`
+    return `claude mcp add --transport http crewmind-agent ${url} --header "Authorization: Bearer ${token}"`
   }
   if (client === 'codex') {
     return `# ~/.codex/config.toml
-[mcp_servers.tuff-agent]
+[mcp_servers.crewmind-agent]
 url = "${url}"
-bearer_token_env_var = "TUFF_AGENT_TOKEN"
+bearer_token_env_var = "CREWMIND_AGENT_TOKEN"
 
 # and in your shell
-export TUFF_AGENT_TOKEN="${token}"`
+export CREWMIND_AGENT_TOKEN="${token}"`
   }
   if (client === 'cursor') {
     return `// ~/.cursor/mcp.json
 {
   "mcpServers": {
-    "tuff-agent": {
+    "crewmind-agent": {
       "url": "${url}",
       "headers": { "Authorization": "Bearer ${token}" }
     }

@@ -95,38 +95,38 @@ test('a CrewMind archive chosen in Import shows what it adds, and starts only on
     await openSettings(page, 'import')
     const section = page.getByTestId('import-from')
     await section.getByTestId('import-tuff').click()
-    const panel = section.getByTestId('import-tuff-panel')
+    const panel = section.getByTestId('import-crewmind-panel')
     /* A retry lets go of what the first attempt left waiting or running. */
-    const choose = panel.getByTestId('import-tuff-choose')
-    const leftOver = panel.getByTestId('import-tuff-cancel').or(panel.getByTestId('import-stop'))
+    const choose = panel.getByTestId('import-crewmind-choose')
+    const leftOver = panel.getByTestId('import-crewmind-cancel').or(panel.getByTestId('import-stop'))
     await expect(choose.or(leftOver).first()).toBeVisible()
     if (await leftOver.count()) await leftOver.first().click()
     await expect(choose).toBeVisible({ timeout: 15_000 })
     await panel
-      .getByTestId('import-tuff-file')
+      .getByTestId('import-crewmind-file')
       .setInputFiles({ name: 'tuff.zip', mimeType: 'application/zip', buffer: await readFile(path) })
     /* Uploaded, then read by the worker — run here, as `pnpm check` runs none. */
-    await expect(panel.getByTestId('import-tuff-reading')).toContainText('Reading the file…', { timeout: 15_000 })
+    await expect(panel.getByTestId('import-crewmind-reading')).toContainText('Reading the file…', { timeout: 15_000 })
     const prepared = spawnSync('pnpm', ['--filter', '@tracker/server', 'exec', 'tsx', './scripts/prepare.ts'], { encoding: 'utf8' })
     expect(prepared.status, prepared.stderr).toBe(0)
     /* Read, not started: what it adds, to whom, and what stays behind — and only the press starts it. */
-    const preview = panel.getByTestId('import-tuff-preview')
+    const preview = panel.getByTestId('import-crewmind-preview')
     await expect(preview).toContainText('From Elsewhere', { timeout: 15_000 })
-    await expect(preview.getByTestId('import-tuff-address')).toHaveText(
+    await expect(preview.getByTestId('import-crewmind-address')).toHaveText(
       'Links to /elsewhere/… will open here only if this workspace’s address is elsewhere.',
     )
-    await expect(preview.getByTestId(`import-tuff-project-${ref}`)).toContainText(name)
-    await expect(preview.getByTestId(`import-tuff-project-${ref}`)).toContainText('Nobody here is added to it.')
-    await expect(preview.getByTestId('import-tuff-behind')).toHaveText(
+    await expect(preview.getByTestId(`import-crewmind-project-${ref}`)).toContainText(name)
+    await expect(preview.getByTestId(`import-crewmind-project-${ref}`)).toContainText('Nobody here is added to it.')
+    await expect(preview.getByTestId('import-crewmind-behind')).toHaveText(
       'Not brought: 2 agents and 1 webhook. Set them up again in Settings.',
     )
-    await expect(panel.getByTestId('import-tuff-running')).toHaveCount(0)
-    await preview.getByTestId('import-tuff-start').click()
-    await expect(panel.getByTestId('import-tuff-running')).toContainText('Importing…', { timeout: 15_000 })
+    await expect(panel.getByTestId('import-crewmind-running')).toHaveCount(0)
+    await preview.getByTestId('import-crewmind-start').click()
+    await expect(panel.getByTestId('import-crewmind-running')).toContainText('Importing…', { timeout: 15_000 })
     /* Stopped, so nothing is left running in the studio; with nothing brought there is nothing to report. */
     await panel.getByTestId('import-stop').click()
-    await expect(panel.getByTestId('import-tuff-running')).toHaveCount(0, { timeout: 15_000 })
-    await expect(panel.getByTestId('import-tuff-choose')).toBeVisible()
+    await expect(panel.getByTestId('import-crewmind-running')).toHaveCount(0, { timeout: 15_000 })
+    await expect(panel.getByTestId('import-crewmind-choose')).toBeVisible()
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
@@ -138,7 +138,7 @@ test('a file that is not a CrewMind archive is refused in words', async ({ page 
   const section = page.getByTestId('import-from')
   await section.getByTestId('import-tuff').click()
   await section
-    .getByTestId('import-tuff-file')
+    .getByTestId('import-crewmind-file')
     .setInputFiles({ name: 'notes.zip', mimeType: 'application/zip', buffer: Buffer.from('just words') })
   await expect(section.getByText('Couldn’t read that file. Choose the .zip CrewMind made.')).toBeVisible({ timeout: 15_000 })
 })

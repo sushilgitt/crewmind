@@ -92,5 +92,5 @@ export const CHANNELS = say('channels', 'CHANNELS', {
   stepsGithub:
     'In GitHub, go to the repository’s Settings → Webhooks → Add webhook. Paste the URL as the Payload URL, choose application/json, paste the secret above, select Workflow runs under individual events, and add it.',
   stepsOther:
-    'Send a POST with JSON: title, and if you like text, url, log, fingerprint and id. Posts with the same fingerprint add to one task instead of creating new ones, and a post with an id already sent is ignored. To sign posts, add a signing secret and send X-Tuff-Signature: sha256= followed by the HMAC-SHA256 of the body in hex. Once a secret is added, unsigned posts are refused.',
+    'Send a POST with JSON: title, and if you like text, url, log, fingerprint and id. Posts with the same fingerprint add to one task instead of creating new ones, and a post with an id already sent is ignored. To sign posts, add a signing secret and send X-CrewMind-Signature: sha256= followed by the HMAC-SHA256 of the body in hex. Once a secret is added, unsigned posts are refused.',
 })

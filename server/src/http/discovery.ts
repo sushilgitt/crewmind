@@ -86,7 +86,7 @@ export function skill(at: string): string {
     .join('\n')
   const paid = edition.plans ? ' Agents connect to a workspace on a paid plan; one on the free plan is refused.' : ''
   return `---
-name: tuff
+name: crewmind
 description: Work in a CrewMind workspace through its MCP server at ${at}/mcp — read and move tasks, write documents, post announcements and send messages. Use when asked about work, tasks, docs or chat kept in CrewMind.
 ---
 
@@ -98,7 +98,7 @@ CrewMind is a project manager for teams and their AI agents: projects hold tasks
 
 The MCP server is \`${at}/mcp\`: Streamable HTTP, signed in with OAuth. A client finds who signs it in at \`${at}/.well-known/oauth-protected-resource\`, sends the person to CrewMind to allow it, and gets a token. Nothing to copy or install.
 
-- Claude Code: \`claude mcp add --transport http tuff ${at}/mcp\`, then Authenticate in \`/mcp\`.
+- Claude Code: \`claude mcp add --transport http crewmind ${at}/mcp\`, then Authenticate in \`/mcp\`.
 - Claude, ChatGPT and other clients: add \`${at}/mcp\` as a custom connector.
 
 The agent works as the person who connected it, with that person's rights, and the activity feed says so. It can never delete anything.${paid}
@@ -126,7 +126,7 @@ export function skillsIndex(at: string): object {
     $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
     skills: [
       {
-        name: 'tuff',
+        name: 'crewmind',
         type: 'skill-md',
         description: `Connect to CrewMind's MCP server at ${at}/mcp and work in a CrewMind workspace: tasks, documents, announcements and chat.`,
         url: SKILL,
@@ -166,7 +166,7 @@ export function ardManifest(at: string): object {
         displayName: 'CrewMind MCP server',
         type: 'application/mcp-server-card+json',
         data: {
-          name: 'tuff',
+          name: 'crewmind',
           url: `${at}/mcp`,
           transport: 'streamable-http',
           authorization: `${at}/.well-known/oauth-protected-resource/mcp`,
@@ -182,7 +182,7 @@ export function ardManifest(at: string): object {
         ],
       },
       {
-        identifier: `urn:air:${host}:skill:tuff`,
+        identifier: `urn:air:${host}:skill:crewmind`,
         displayName: 'CrewMind skill',
         type: 'application/agent-skills+json',
         url: `${at}${SKILLS}`,

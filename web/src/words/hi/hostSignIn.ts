@@ -15,11 +15,11 @@ export const HOST_SIGN_IN: Words<typeof en.HOST_SIGN_IN> = {
   wrongCode: 'यह कोड काम नहीं किया। इसे जांचें या नया कोड मांगें।',
   tooMany: 'बहुत ज़्यादा कोशिशें हुईं। कुछ मिनट बाद फिर से कोशिश करें।',
   couldNotSend: 'कोड नहीं भेजा जा सका। फिर से कोशिश करें।',
-  tuffAccount: 'अपना CrewMind खाता इस्तेमाल करें',
+  crewmindAccount: 'अपना CrewMind खाता इस्तेमाल करें',
   notIn: (name: string) => `यह खाता ${name} में नहीं है।`,
   providerFailed: 'इस तरीके से यहां साइन इन नहीं हो सका। इसके बजाय अपने ईमेल पर आया कोड इस्तेमाल करें।',
   expired: 'आपका साइन-इन खत्म हो गया है। फिर से साइन इन करें।',
   security: 'साइन-इन और सुरक्षा',
   securityHint: 'आपका पासवर्ड, दो-चरणीय सत्यापन, डिवाइस और कनेक्ट किए गए ऐप CrewMind पर बदले जाते हैं।',
-  openTuff: 'खोलें',
+  openCrewMind: 'खोलें',
 }

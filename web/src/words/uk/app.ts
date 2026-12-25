@@ -18,7 +18,7 @@ export const APP: Words<typeof en.APP> = {
   checkEmail: 'Перевірте електронну пошту.',
   backToSignIn: 'Назад до входу',
   oneMoreStep: 'Ще один крок.',
-  signInToTuff: 'Увійдіть у CrewMind.',
+  signInToCrewMind: 'Увійдіть у CrewMind.',
   email: 'Електронна пошта',
   codeOrRecovery: 'Код із застосунку або резервний код',
   forgot: 'Забули пароль?',

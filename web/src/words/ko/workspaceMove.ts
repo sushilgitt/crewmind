@@ -23,7 +23,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: '파일을 다운로드할 수 없어요. 다시 시도하세요.',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'CrewMind 내보내기 파일',
   where: '워크스페이스를 내보낼 때 CrewMind가 만든 .zip 파일을 선택하세요. 가져오기를 누르기 전에는 아무것도 가져오지 않아요.',
   hint: '각 프로젝트가 업무, 문서, 파일, 일정, 공지, 채팅과 함께 같은 주소와 같은 번호로 옮겨져요.',

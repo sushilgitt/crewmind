@@ -35,7 +35,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: 'Այն արդեն օգտագործվել է կամ չեղարկվել, կամ մեկ օրից ավելի հին է։ Խնդրեք նորը «Հաշիվ» բաժնում։',
   saidGone: 'Այն արդեն օգտագործվել է կամ մեկ օրից ավելի հին է։ Գրանցվեք նորից նույն էլ. հասցեով՝ նորը ստանալու համար։',
   saidFailed: 'Չհաջողվեց կապվել CrewMind-ի հետ։ Ստուգեք Ձեր կապը և նորից բացեք հղումը։',
-  openTuff: 'Բացել CrewMind-ը',
+  openCrewMind: 'Բացել CrewMind-ը',
   signIn: 'Մուտք գործել',
   askConfirm: 'Հաստատեք Ձեր նոր էլ. հասցեն։',
   saidAskConfirm: (email: string, name: string, now: string) =>

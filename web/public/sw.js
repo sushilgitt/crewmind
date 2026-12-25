@@ -129,7 +129,7 @@ async function page(request) {
     /* Nor a public page written out as HTML: it is
        the app's page with a page of words in it, and opened offline as
        the app it would show those words first. */
-    if (res.ok && (res.headers.get('content-type') ?? '').startsWith('text/html') && !res.headers.get('x-tuff-written')) {
+    if (res.ok && (res.headers.get('content-type') ?? '').startsWith('text/html') && !res.headers.get('x-crewmind-written')) {
       const copy = res.clone()
       keepShell(copy).catch(() => {})
     }

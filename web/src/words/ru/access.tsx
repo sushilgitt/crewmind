@@ -34,7 +34,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: 'Её уже использовали или отменили, либо ей больше суток. Запросите новую в настройках аккаунта.',
   saidGone: 'Её уже использовали, либо ей больше суток. Зарегистрируйтесь снова с тем же адресом, чтобы получить новую.',
   saidFailed: 'Не удалось связаться с CrewMind. Проверьте подключение и откройте ссылку ещё раз.',
-  openTuff: 'Открыть CrewMind',
+  openCrewMind: 'Открыть CrewMind',
   signIn: 'Войти',
   askConfirm: 'Подтвердите новый адрес эл. почты.',
   saidAskConfirm: (email: string, name: string, now: string) =>

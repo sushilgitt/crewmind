@@ -35,7 +35,7 @@ export const ACCESS = say('access', 'ACCESS', {
   saidGoneMoving: 'It was already used or cancelled, or it’s more than a day old. Ask for a new one in Account.',
   saidGone: 'It was already used, or it’s more than a day old. Sign up again with the same email to get a new one.',
   saidFailed: 'Couldn’t reach CrewMind. Check your connection and open the link again.',
-  openTuff: 'Open CrewMind',
+  openCrewMind: 'Open CrewMind',
   signIn: 'Sign in',
 
   /* A change of address's link, before and after the press, */

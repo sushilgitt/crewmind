@@ -24,7 +24,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: 'Չհաջողվեց ներբեռնել ֆայլը։ Նորից փորձեք։',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'CrewMind-ի արտահանում',
   where: 'Ընտրեք .zip ֆայլը, որը CrewMind-ը ստեղծել է աշխատանքային տարածքն արտահանելիս։ Ոչինչ չի ներմուծվի, քանի դեռ չեք սեղմել «Ներմուծել»։',
   hint: 'Յուրաքանչյուր նախագիծ գալիս է իր առաջադրանքներով, փաստաթղթերով, ֆայլերով, միջոցառումներով, հայտարարություններով և զրույցով՝ նույն հասցեներով և համարներով։',

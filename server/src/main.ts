@@ -515,7 +515,7 @@ if (existsSync(join(client, 'index.html'))) {
     if (bare.test(c.req.path)) return
     const headers = hostOf(c)
       ? hostGuarded
-      : c.res.headers.get('x-tuff-written')
+      : c.res.headers.get('x-crewmind-written')
         ? counted
         : c.req.path.startsWith('/f/')
           ? asking
@@ -589,15 +589,15 @@ if (existsSync(join(client, 'index.html'))) {
        and no owner. Nothing on the service. */
     if (edition.instance) {
       const said: string[] = []
-      if (!(await mailOn().catch(() => true))) said.push('<meta name="tuff-mail" content="off" />')
-      if (env.setupToken && !(await serverClaimed().catch(() => true))) said.push('<meta name="tuff-setup" content="open" />')
+      if (!(await mailOn().catch(() => true))) said.push('<meta name="crewmind-mail" content="off" />')
+      if (env.setupToken && !(await serverClaimed().catch(() => true))) said.push('<meta name="crewmind-setup" content="open" />')
       if (said.length) page = page.replace('</head>', () => `${said.join('')}</head>`)
     }
     /* Your own server with sign-up closed says so in the page, so the
        sign-up screen opens on the sentence rather than on a form it would
        refuse. Nothing on the service. */
     if (edition.instance && !(await signUpOpen().catch(() => true))) {
-      return c.html(page.replace('</head>', '<meta name="tuff-sign-up" content="closed" /></head>'))
+      return c.html(page.replace('</head>', '<meta name="crewmind-sign-up" content="closed" /></head>'))
     }
     return c.html(page)
   })

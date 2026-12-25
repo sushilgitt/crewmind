@@ -698,7 +698,7 @@ test('a token never manages task hooks', async () => {
 
 /* ------------------------------------------- what the review found */
 
-const otherSigned = (key: string, body: string) => ({ 'x-tuff-signature': `sha256=${hmac('sha256', key, body)}` })
+const otherSigned = (key: string, body: string) => ({ 'x-crewmind-signature': `sha256=${hmac('sha256', key, body)}` })
 const OTHER_SECRET = 'our-own-signing-secret-0123'
 
 type Result = { content: { type: string; text?: string }[]; isError?: boolean }
@@ -757,7 +757,7 @@ test('the same delivery twice is taken once — Vercel’s id, Other’s id — 
   assert.equal(kept!.n, 1, 'the day-old rows go as the next is kept')
 })
 
-test('Other signs once it has a secret of sixteen characters or more, in X-Tuff-Signature, and refuses unsigned posts after', async () => {
+test('Other signs once it has a secret of sixteen characters or more, in X-CrewMind-Signature, and refuses unsigned posts after', async () => {
   const { boss, room, bugs } = await world()
   const hook = await taskHook(boss.token, room, bugs, 'generic')
   const body = JSON.stringify({ title: 'Queue stuck', fingerprint: 'queue' })
@@ -770,11 +770,16 @@ test('Other signs once it has a secret of sixteen characters or more, in X-Tuff-
   assert.equal(row.signed, true)
   assert.deepEqual(await deliver(hook.url, body), { status: 401, said: 'invalid_signature' })
   assert.deepEqual(await deliver(hook.url, body, otherSigned('another-secret-0123456', body)), { status: 401, said: 'invalid_signature' })
-  assert.deepEqual(await deliver(hook.url, body, { 'x-tuff-signature': hmac('sha256', OTHER_SECRET, body) }), {
+  assert.deepEqual(await deliver(hook.url, body, { 'x-crewmind-signature': hmac('sha256', OTHER_SECRET, body) }), {
     status: 401,
     said: 'invalid_signature',
   })
   assert.deepEqual(await deliver(hook.url, body, otherSigned(OTHER_SECRET, body)), { status: 200, said: 'ok' })
+  /* Under the header's earlier name as well, for whoever set it up then. */
+  assert.deepEqual(await deliver(hook.url, body, { 'x-tuff-signature': `sha256=${hmac('sha256', OTHER_SECRET, body)}` }), {
+    status: 200,
+    said: 'ok',
+  })
   /* Made with one: signed from the first post. */
   assert.equal(
     (

@@ -37,7 +37,7 @@ test('the API catalog lists the REST API and the MCP server, as RFC 9727 says', 
   assert.equal((api.status as Link[])[0]!.href, `${at}/health`)
   const mcp = linkset.find((l) => l.anchor === `${at}/mcp`)!
   assert.ok(
-    (mcp['service-doc'] as Link[]).some((l) => l.href === `${at}/.well-known/agent-skills/tuff/SKILL.md` && l.type === 'text/markdown'),
+    (mcp['service-doc'] as Link[]).some((l) => l.href === `${at}/.well-known/agent-skills/crewmind/SKILL.md` && l.type === 'text/markdown'),
   )
   assert.equal((mcp['service-meta'] as Link[])[0]!.href, `${at}/.well-known/oauth-protected-resource/mcp`)
 })
@@ -60,9 +60,9 @@ test('the skills index names one skill, whose digest is of the bytes it answers'
   assert.equal(index.$schema, 'https://schemas.agentskills.io/discovery/0.2.0/schema.json')
   assert.equal(index.skills.length, 1)
   const [skill] = index.skills
-  assert.equal(skill!.name, 'tuff')
+  assert.equal(skill!.name, 'crewmind')
   assert.equal(skill!.type, 'skill-md')
-  assert.equal(skill!.url, '/.well-known/agent-skills/tuff/SKILL.md')
+  assert.equal(skill!.url, '/.well-known/agent-skills/crewmind/SKILL.md')
   assert.ok(skill!.description.length > 0 && skill!.description.length <= 1024)
 
   const file = await app.request(skill!.url)
@@ -73,15 +73,15 @@ test('the skills index names one skill, whose digest is of the bytes it answers'
 })
 
 test('the skill says how to connect, and lists exactly the tools the server has', async () => {
-  const text = await (await app.request('/.well-known/agent-skills/tuff/SKILL.md')).text()
+  const text = await (await app.request('/.well-known/agent-skills/crewmind/SKILL.md')).text()
   /* The front matter a skill is read by: a lowercase name, a description. */
   const front = /^---\nname: ([a-z0-9-]+)\ndescription: (.+)\n---\n/.exec(text)
   assert.ok(front, 'front matter')
-  assert.equal(front[1], 'tuff')
+  assert.equal(front[1], 'crewmind')
   assert.ok(front[2]!.length <= 1024)
   const at = /This server is at (\S+)\.$/m.exec(text)?.[1]
   assert.ok(at)
-  assert.ok(text.includes(`claude mcp add --transport http tuff ${at}/mcp`))
+  assert.ok(text.includes(`claude mcp add --transport http crewmind ${at}/mcp`))
   const listed = [...text.matchAll(/^- `([a-z_]+)` — /gm)].map((m) => m[1])
   assert.deepEqual(listed, Object.keys(ABOUT))
   /* What the server tells an agent when it connects, said here too. */
@@ -102,7 +102,7 @@ test('in production every address said is APP_URL, whatever Host the request nam
     for (const path of [
       '/.well-known/api-catalog',
       '/.well-known/agent-skills/index.json',
-      '/.well-known/agent-skills/tuff/SKILL.md',
+      '/.well-known/agent-skills/crewmind/SKILL.md',
       '/.well-known/ard.json',
       '/.well-known/ai-catalog.json',
     ]) {

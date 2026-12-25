@@ -459,7 +459,7 @@ function ChangeOfAddress({ token }: { token: string }) {
           </button>
         ) : (
           <a href={signedIn ? '/' : '/signin'} className={button} style={primaryLook}>
-            {signedIn ? W.openTuff : W.signIn}
+            {signedIn ? W.openCrewMind : W.signIn}
           </a>
         )}
         {(state === 'ask' || state === 'sign-in' || state === 'other') && (
@@ -544,14 +544,14 @@ function Confirmation({ token }: { token: string }) {
 
 /**
  * Whether this is your own server with no mail set up.
- * Said in the page by the server (`tuff-mail`), so a screen opens on the
+ * Said in the page by the server (`crewmind-mail`), so a screen opens on the
  * right sentence; asked only where nothing wrote the page (the dev server).
  * Never on the service, whose server never says it: there a screen that
  * waits for a letter stays as it was, Resend key or not.
  */
 function noMailInPage(): boolean | null {
-  if (document.querySelector('meta[name="tuff-mail"]')?.getAttribute('content') === 'off') return true
-  return document.querySelector('meta[name="tuff-providers"]') ? false : null
+  if (document.querySelector('meta[name="crewmind-mail"]')?.getAttribute('content') === 'off') return true
+  return document.querySelector('meta[name="crewmind-providers"]') ? false : null
 }
 let noMailAsked: Promise<boolean> | null = null
 export function useNoMail(): boolean {
@@ -574,7 +574,7 @@ let asked: Promise<Offered> | null = null
     into the page — there before anything is drawn. A server's own
     provider's name is beside them. */
 function written(): Offered | null {
-  const said = document.querySelector('meta[name="tuff-providers"]')?.getAttribute('content')
+  const said = document.querySelector('meta[name="crewmind-providers"]')?.getAttribute('content')
   if (said == null) return null
   const ways = said.split(' ')
   const oidc = ways.includes('oidc')
@@ -583,7 +583,7 @@ function written(): Offered | null {
     apple: ways.includes('apple'),
     github: ways.includes('github'),
     oidc,
-    oidc_name: oidc ? (document.querySelector('meta[name="tuff-oidc-name"]')?.getAttribute('content') ?? null) : null,
+    oidc_name: oidc ? (document.querySelector('meta[name="crewmind-oidc-name"]')?.getAttribute('content') ?? null) : null,
   }
 }
 /* What the dev server's answer said the provider is called, once asked. */

@@ -25,7 +25,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: 'Não foi possível baixar o arquivo. Tente de novo.',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'Exportação do CrewMind',
   where: 'Escolha o arquivo .zip que o CrewMind criou quando o espaço de trabalho foi exportado. Nada é importado até você clicar em Importar.',
   hint: 'Cada projeto vem com suas tarefas, documentos, arquivos, eventos, anúncios e conversas, nos mesmos endereços e com os mesmos números.',

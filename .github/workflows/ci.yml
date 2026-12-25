@@ -111,7 +111,7 @@ jobs:
         run: |
           port=$(sed -n 's/^TRY_PORT=//p' .env.try)
           token=$(sed -n 's/^SETUP_TOKEN=//p' .env.try)
-          curl -fsS "http://localhost:$port/setup?token=$token" | grep -q 'name="tuff-setup" content="open"'
+          curl -fsS "http://localhost:$port/setup?token=$token" | grep -q 'name="crewmind-setup" content="open"'
           curl -fsS -H "x-setup-token: $token" "http://localhost:$port/auth/setup"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: tuff.example.com' "http://127.0.0.1:$port/health")" = 421
       - name: Run again, with the same install

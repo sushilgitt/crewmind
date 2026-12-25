@@ -33,7 +33,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: 'Tautan ini sudah dipakai atau dibatalkan, atau sudah lebih dari sehari. Minta tautan baru di Akun.',
   saidGone: 'Tautan ini sudah dipakai, atau sudah lebih dari sehari. Daftar lagi dengan email yang sama untuk mendapat tautan baru.',
   saidFailed: 'Tidak dapat terhubung ke CrewMind. Periksa koneksi Anda lalu buka tautan itu lagi.',
-  openTuff: 'Buka CrewMind',
+  openCrewMind: 'Buka CrewMind',
   signIn: 'Masuk',
   askConfirm: 'Konfirmasi email baru Anda.',
   saidAskConfirm: (email: string, name: string, now: string) =>

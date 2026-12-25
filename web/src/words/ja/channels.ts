@@ -80,5 +80,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'GitHubでリポジトリの「Settings」→「Webhooks」→「Add webhook」を開きます。URLを「Payload URL」に貼り付け、「application/json」を選び、上のシークレットを貼り付け、個別のイベントで「Workflow runs」を選んで追加します。',
   stepsOther:
-    'JSONでPOSTを送信します：title、必要に応じてtext、url、log、fingerprint、id。同じfingerprintの投稿は新しいタスクを作らず1つのタスクにまとめられ、すでに送信済みのidの投稿は無視されます。投稿に署名するには、署名シークレットを追加し、X-Tuff-Signature: sha256= に続けて本文のHMAC-SHA256を16進数で送ります。シークレットを追加すると、署名のない投稿は拒否されます。',
+    'JSONでPOSTを送信します：title、必要に応じてtext、url、log、fingerprint、id。同じfingerprintの投稿は新しいタスクを作らず1つのタスクにまとめられ、すでに送信済みのidの投稿は無視されます。投稿に署名するには、署名シークレットを追加し、X-CrewMind-Signature: sha256= に続けて本文のHMAC-SHA256を16進数で送ります。シークレットを追加すると、署名のない投稿は拒否されます。',
 }

@@ -14069,7 +14069,7 @@ test('an agent is connected from the plus in Members, opened beside the list, of
   await viaMcp.getByTestId('agent-connect-go').click()
   const shown = page.getByTestId('agent-made')
   const token = (await shown.getByTestId('agent-token').innerText()).trim()
-  await expect(shown.getByTestId('agent-mcp-setup')).toContainText(`claude mcp add --transport http tuff-agent`)
+  await expect(shown.getByTestId('agent-mcp-setup')).toContainText(`claude mcp add --transport http crewmind-agent`)
   await expect(shown.getByTestId('agent-mcp-setup')).toContainText(token)
   // And CrewMind's plugin, the other way in for Claude Code, with its token and the steps' own switch.
   await expect(shown.getByTestId('agent-plugin-setup')).toContainText('claude plugin install tuff@tuff')

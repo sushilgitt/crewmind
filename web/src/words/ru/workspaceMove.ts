@@ -25,7 +25,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: 'Не удалось скачать файл. Повторите попытку.',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'Экспорт CrewMind',
   where:
     'Выберите файл .zip, который CrewMind создал при экспорте рабочего пространства. Ничего не импортируется, пока вы не нажмёте «Импортировать».',

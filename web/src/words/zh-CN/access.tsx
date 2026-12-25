@@ -33,7 +33,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: '它已被使用、已被取消，或已超过一天。请在“账号”中重新获取。',
   saidGone: '它已被使用或已超过一天。请用同一个邮箱重新注册，以获取新的链接。',
   saidFailed: '无法连接到 CrewMind。请检查网络连接后重新打开链接。',
-  openTuff: '打开 CrewMind',
+  openCrewMind: '打开 CrewMind',
   signIn: '登录',
   askConfirm: '确认你的新邮箱。',
   saidAskConfirm: (email: string, name: string, now: string) =>

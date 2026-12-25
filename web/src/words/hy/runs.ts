@@ -40,7 +40,7 @@ export const RUNS: Words<typeof en.RUNS> = {
   nowRunner: 'Այժմ runner-ի միջոցով է',
   disconnected: 'Անջատվել է',
   tooOld: 'Դրա CLI-ն չափազանց հին է գործարկվելու համար',
-  yourTuffServer: 'Դրա CLI-ն ունի CrewMind-ի հետ այլ կապ, որը գործարկումը չկարողացավ բացառել',
+  yourCrewMindServer: 'Դրա CLI-ն ունի CrewMind-ի հետ այլ կապ, որը գործարկումը չկարողացավ բացառել',
   unaskedTool: 'Դրա CLI-ն օգտագործեց գործիք առանց հարցնելու, ուստի գործարկումը կանգնեցվեց',
   otherMcp: 'Դրա CLI-ն միացրեց այլ MCP սերվեր, ուստի գործարկումը կանգնեցվեց',
   needsTrusted:

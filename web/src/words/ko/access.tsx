@@ -34,7 +34,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: '이미 사용되었거나 취소되었거나, 하루가 지났어요. 계정에서 새 링크를 요청하세요.',
   saidGone: '이미 사용되었거나 하루가 지났어요. 같은 이메일로 다시 가입하면 새 링크를 받을 수 있어요.',
   saidFailed: 'CrewMind에 연결하지 못했어요. 연결 상태를 확인하고 링크를 다시 열어 주세요.',
-  openTuff: 'CrewMind 열기',
+  openCrewMind: 'CrewMind 열기',
   signIn: '로그인',
   askConfirm: '새 이메일을 확인하세요.',
   saidAskConfirm: (email: string, name: string, now: string) =>

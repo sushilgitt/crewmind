@@ -43,7 +43,7 @@ export const RUNS: Words<typeof en.RUNS> = {
   nowRunner: 'Teraz działa przez runnera',
   disconnected: 'Został odłączony',
   tooOld: 'Jego CLI jest za stare, by działać',
-  yourTuffServer: 'Jego CLI ma inne połączenie z CrewMind, którego uruchomienie nie mogło wyłączyć',
+  yourCrewMindServer: 'Jego CLI ma inne połączenie z CrewMind, którego uruchomienie nie mogło wyłączyć',
   unaskedTool: 'Jego CLI użyło narzędzia bez pytania, więc uruchomienie zatrzymano',
   otherMcp: 'Jego CLI połączyło się z innym serwerem MCP, więc uruchomienie zatrzymano',
   needsTrusted:

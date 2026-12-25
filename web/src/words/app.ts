@@ -9,7 +9,7 @@ export const APP = say('app', 'APP', {
   checkEmail: 'Check your email.',
   backToSignIn: 'Back to sign in',
   oneMoreStep: 'One more step.',
-  signInToTuff: 'Sign in to CrewMind.',
+  signInToCrewMind: 'Sign in to CrewMind.',
   email: 'Email',
   codeOrRecovery: 'Code from your app, or a recovery code',
   forgot: 'Forgot your password?',

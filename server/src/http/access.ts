@@ -196,13 +196,13 @@ export async function providersNow(): Promise<Provider[]> {
 const attr = (s: string) => s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!)
 
 /**
- * The providers to draw, said in the page — `tuff-providers` — and, when a
+ * The providers to draw, said in the page — `crewmind-providers` — and, when a
  * server's own provider is one of them, what its button calls it
- * (`tuff-oidc-name`), so the buttons draw with the page.
+ * (`crewmind-oidc-name`), so the buttons draw with the page.
  */
 export function providersMeta(on: readonly string[]): string {
-  const ways = `<meta name="tuff-providers" content="${attr(on.join(' '))}" />`
-  return on.includes('oidc') ? `${ways}<meta name="tuff-oidc-name" content="${attr(oidcName())}" />` : ways
+  const ways = `<meta name="crewmind-providers" content="${attr(on.join(' '))}" />`
+  return on.includes('oidc') ? `${ways}<meta name="crewmind-oidc-name" content="${attr(oidcName())}" />` : ways
 }
 
 /* And whether somebody without an invitation may sign up — false only on

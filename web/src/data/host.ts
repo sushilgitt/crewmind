@@ -1,8 +1,8 @@
 /**
  * Whether this window is a workspace's own domain.
  *
- * The server says so in the page it writes there (`tuff-host`, the
- * workspace's slug; `tuff-host-name`, its name; `tuff-home`, usetuff.com),
+ * The server says so in the page it writes there (`crewmind-host`, the
+ * workspace's slug; `crewmind-host-name`, its name; `crewmind-home`, usetuff.com),
  * so the router knows before anything is fetched. Nothing writes it on
  * usetuff.com or on your own server, and then this is null.
  */
@@ -13,8 +13,8 @@ let read: OnHost | null | undefined
 export function onHost(): OnHost | null {
   if (read !== undefined) return read
   const meta = (n: string) => document.querySelector(`meta[name="${n}"]`)?.getAttribute('content') ?? ''
-  const slug = typeof document === 'undefined' ? '' : meta('tuff-host')
-  read = slug ? { slug, name: meta('tuff-host-name') || slug, home: meta('tuff-home') } : null
+  const slug = typeof document === 'undefined' ? '' : meta('crewmind-host')
+  read = slug ? { slug, name: meta('crewmind-host-name') || slug, home: meta('crewmind-home') } : null
   return read
 }
 

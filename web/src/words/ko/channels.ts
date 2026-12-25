@@ -81,5 +81,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'GitHub에서 저장소의 Settings → Webhooks → Add webhook으로 가세요. URL을 Payload URL에 붙여 넣고, application/json을 선택하고, 위의 시크릿을 붙여 넣은 다음, 개별 이벤트에서 Workflow runs를 선택하고 추가하세요.',
   stepsOther:
-    'JSON으로 POST를 보내세요. title과, 원하면 text, url, log, fingerprint, id를 넣을 수 있어요. fingerprint가 같은 요청은 새 작업을 만들지 않고 한 작업에 더해지고, 이미 보낸 id의 요청은 무시돼요. 요청에 서명하려면 서명 시크릿을 추가하고 X-Tuff-Signature: sha256= 뒤에 본문의 HMAC-SHA256을 16진수로 붙여 보내세요. 시크릿을 추가하면 서명이 없는 요청은 거부돼요.',
+    'JSON으로 POST를 보내세요. title과, 원하면 text, url, log, fingerprint, id를 넣을 수 있어요. fingerprint가 같은 요청은 새 작업을 만들지 않고 한 작업에 더해지고, 이미 보낸 id의 요청은 무시돼요. 요청에 서명하려면 서명 시크릿을 추가하고 X-CrewMind-Signature: sha256= 뒤에 본문의 HMAC-SHA256을 16진수로 붙여 보내세요. 시크릿을 추가하면 서명이 없는 요청은 거부돼요.',
 }

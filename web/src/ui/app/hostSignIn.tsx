@@ -182,7 +182,7 @@ export function HostSignIn({ host, onDone }: { host: OnHost; onDone: () => void 
           </p>
         )}
         {!handoff && step === 'code' && <p className="text-sm leading-[1.4] text-ink-3">{W.noCode}</p>}
-        <p className="mt-2 text-center text-sm text-ink-3">{W.tuffAccount}</p>
+        <p className="mt-2 text-center text-sm text-ink-3">{W.crewmindAccount}</p>
       </div>
     </AuthShell>
   )
@@ -207,7 +207,7 @@ export function HostSecurity({ host }: { host: OnHost }) {
             rel="noreferrer"
             className="text-sm font-medium text-accent"
           >
-            {W.openTuff}
+            {W.openCrewMind}
           </a>
         </div>
       </Panel>

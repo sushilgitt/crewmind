@@ -81,5 +81,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'Di GitHub, buka Settings → Webhooks → Add webhook di repositori. Tempel URL sebagai Payload URL, pilih application/json, tempel secret di atas, pilih Workflow runs di bawah individual events, lalu tambahkan.',
   stepsOther:
-    'Kirim POST dengan JSON: title, dan jika perlu text, url, log, fingerprint, dan id. Posting dengan fingerprint yang sama ditambahkan ke satu tugas alih-alih membuat tugas baru, dan posting dengan id yang sudah dikirim diabaikan. Untuk menandatangani posting, tambahkan signing secret dan kirim X-Tuff-Signature: sha256= diikuti HMAC-SHA256 dari body dalam hex. Setelah secret ditambahkan, posting tanpa tanda tangan ditolak.',
+    'Kirim POST dengan JSON: title, dan jika perlu text, url, log, fingerprint, dan id. Posting dengan fingerprint yang sama ditambahkan ke satu tugas alih-alih membuat tugas baru, dan posting dengan id yang sudah dikirim diabaikan. Untuk menandatangani posting, tambahkan signing secret dan kirim X-CrewMind-Signature: sha256= diikuti HMAC-SHA256 dari body dalam hex. Setelah secret ditambahkan, posting tanpa tanda tangan ditolak.',
 }

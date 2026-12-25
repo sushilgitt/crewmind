@@ -23,7 +23,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: '無法下載檔案。請再試一次。',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'CrewMind 匯出檔案',
   where: '選擇匯出工作區時 CrewMind 產生的 .zip 檔案。在你按下「匯入」之前，不會匯入任何內容。',
   hint: '每個專案連同其任務、文件、檔案、行程、公告和聊天一起搬移，網址和編號保持不變。',

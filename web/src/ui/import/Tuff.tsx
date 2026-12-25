@@ -3,7 +3,7 @@ import { api, Refused } from '../../data/api.js'
 import { ahead, known } from '../../data/ahead.js'
 import { RIGHTS } from '../../data/rights.js'
 import { IMPORT_FROM as F } from '../../words/importFrom.js'
-import { IMPORT_TUFF as W } from '../../words/workspaceMove.js'
+import { IMPORT_CREWMIND as W } from '../../words/workspaceMove.js'
 import { Button, Hairline } from '../kit.jsx'
 import type { PanelProps } from './KeyImport.jsx'
 
@@ -200,7 +200,7 @@ export function CrewMind({ onStarted }: PanelProps) {
   const toInvite = ended?.state === 'done' && ended.invited === 0 && invited === null ? (ended.preview?.absent.length ?? 0) : 0
 
   return (
-    <div data-testid="import-tuff-panel">
+    <div data-testid="import-crewmind-panel">
       <div className="flex flex-col gap-1 px-4 py-3">
         <span className="text-base text-ink">{W.title}</span>
         <span className="text-sm" style={{ color: trouble ? 'var(--danger)' : 'var(--ink-3)' }}>
@@ -214,7 +214,7 @@ export function CrewMind({ onStarted }: PanelProps) {
             ref={input}
             type="file"
             accept=".zip,application/zip"
-            data-testid="import-tuff-file"
+            data-testid="import-crewmind-file"
             className="sr-only"
             tabIndex={-1}
             onChange={(e) => {
@@ -222,18 +222,18 @@ export function CrewMind({ onStarted }: PanelProps) {
               if (f) void picked(f)
             }}
           />
-          <Button data-testid="import-tuff-choose" disabled={busy !== null} onClick={() => input.current?.click()}>
+          <Button data-testid="import-crewmind-choose" disabled={busy !== null} onClick={() => input.current?.click()}>
             {busy === 'uploading' ? W.uploading : W.choose}
           </Button>
         </div>
       )}
 
       {reading && last && (
-        <div data-testid="import-tuff-reading">
+        <div data-testid="import-crewmind-reading">
           <Hairline inset={16} />
           <div className="flex min-h-[44px] items-center gap-3 px-4 py-2">
             <span className="min-w-px flex-1 text-sm text-ink-3">{W.reading}</span>
-            <Button data-testid="import-tuff-cancel" onClick={() => void stop(last.id)}>
+            <Button data-testid="import-crewmind-cancel" onClick={() => void stop(last.id)}>
               {W.cancel}
             </Button>
           </div>
@@ -241,18 +241,18 @@ export function CrewMind({ onStarted }: PanelProps) {
       )}
 
       {preview && last && (
-        <div data-testid="import-tuff-preview">
+        <div data-testid="import-crewmind-preview">
           <Hairline inset={16} />
           <div className="flex flex-col gap-1 px-4 py-3">
             <span className="text-base text-ink">{W.from(preview.from)}</span>
             {preview.from_slug && (
-              <span data-testid="import-tuff-address" className="text-sm text-ink-3">
+              <span data-testid="import-crewmind-address" className="text-sm text-ink-3">
                 {preview.from_slug === here ? W.sameAddress(preview.from_slug) : W.otherAddress(preview.from_slug)}
               </span>
             )}
           </div>
           {preview.projects.map((p) => (
-            <div key={p.ref} data-testid={`import-tuff-project-${p.ref}`} className="flex flex-col gap-1 px-4 pb-3">
+            <div key={p.ref} data-testid={`import-crewmind-project-${p.ref}`} className="flex flex-col gap-1 px-4 pb-3">
               <span className="flex flex-wrap items-baseline gap-x-2 text-base text-ink">
                 <span>{p.name}</span>
                 <span className="text-sm text-ink-3">/{p.slug || W.newAddress}</span>
@@ -273,7 +273,7 @@ export function CrewMind({ onStarted }: PanelProps) {
           {(preview.absent.length > 0 || preview.partial || behindSaid(preview.left_behind)) && (
             <div className="flex flex-col gap-1 px-4 pb-3 text-sm text-ink-3">
               {preview.absent.length > 0 && (
-                <span data-testid="import-tuff-absent">
+                <span data-testid="import-crewmind-absent">
                   {W.notHere(
                     Math.max(preview.unmatched, preview.absent.length),
                     preview.absent
@@ -284,15 +284,15 @@ export function CrewMind({ onStarted }: PanelProps) {
                 </span>
               )}
               {preview.partial && <span>{W.partial}</span>}
-              {behindSaid(preview.left_behind) && <span data-testid="import-tuff-behind">{behindSaid(preview.left_behind)}</span>}
+              {behindSaid(preview.left_behind) && <span data-testid="import-crewmind-behind">{behindSaid(preview.left_behind)}</span>}
             </div>
           )}
           <Hairline inset={16} />
           <div className="flex justify-end gap-2 px-4 py-3">
-            <Button data-testid="import-tuff-cancel" disabled={busy !== null} onClick={() => void stop(last.id)}>
+            <Button data-testid="import-crewmind-cancel" disabled={busy !== null} onClick={() => void stop(last.id)}>
               {W.cancel}
             </Button>
-            <Button tone="primary" data-testid="import-tuff-start" disabled={busy !== null} onClick={() => void start(last.id)}>
+            <Button tone="primary" data-testid="import-crewmind-start" disabled={busy !== null} onClick={() => void start(last.id)}>
               {W.import}
             </Button>
           </div>
@@ -300,7 +300,7 @@ export function CrewMind({ onStarted }: PanelProps) {
       )}
 
       {running && last && (
-        <div data-testid="import-tuff-running">
+        <div data-testid="import-crewmind-running">
           <Hairline inset={16} />
           <div className="flex min-h-[44px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2">
             <span className="min-w-px flex-1 text-sm tabular-nums text-ink-3">{W.importing(last.done, last.of)}</span>
@@ -324,7 +324,7 @@ export function CrewMind({ onStarted }: PanelProps) {
       )}
 
       {ended && report && (
-        <div data-testid={`import-tuff-report-${ended.id}`} data-state={ended.state}>
+        <div data-testid={`import-crewmind-report-${ended.id}`} data-state={ended.state}>
           <Hairline inset={16} />
           <div className="flex flex-col gap-1 px-4 py-3 text-sm text-ink-3">
             <span style={{ color: ended.state === 'failed' ? 'var(--danger)' : undefined }}>
@@ -338,14 +338,14 @@ export function CrewMind({ onStarted }: PanelProps) {
             )}
             {ended.preview && behindSaid(ended.preview.left_behind) && <span>{behindSaid(ended.preview.left_behind)}</span>}
             {((invited !== null && (invited > 0 || notSent === 0)) || ended.invited > 0) && (
-              <span data-testid="import-tuff-invited">{W.invited(invited ?? ended.invited)}</span>
+              <span data-testid="import-crewmind-invited">{W.invited(invited ?? ended.invited)}</span>
             )}
-            {notSent > 0 && <span data-testid="import-tuff-not-sent">{W.notSent(notSent)}</span>}
+            {notSent > 0 && <span data-testid="import-crewmind-not-sent">{W.notSent(notSent)}</span>}
           </div>
           {toInvite > 0 && (
             <div className="flex flex-wrap items-center gap-3 px-4 pb-3">
               <span className="min-w-px flex-1 text-sm text-ink-3">{W.inviteWho}</span>
-              <Button data-testid="import-tuff-invite" disabled={busy !== null} onClick={() => void invite(ended.id)}>
+              <Button data-testid="import-crewmind-invite" disabled={busy !== null} onClick={() => void invite(ended.id)}>
                 {busy === 'inviting' ? W.inviting : W.invite(toInvite)}
               </Button>
             </div>

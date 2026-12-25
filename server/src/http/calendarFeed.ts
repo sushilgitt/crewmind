@@ -172,7 +172,7 @@ calendarFeedPublic.get('/calendar/:file', async (c) => {
   c.header('cache-control', 'private, max-age=0, must-revalidate')
   if ((c.req.header('if-none-match') ?? '').split(',').some((t) => t.trim().replace(/^W\//, '') === etag)) return c.body(null, 304)
   c.header('content-type', 'text/calendar; charset=utf-8')
-  c.header('content-disposition', 'inline; filename="tuff.ics"')
+  c.header('content-disposition', 'inline; filename="crewmind.ics"')
   return c.body(read.ics)
 })
 

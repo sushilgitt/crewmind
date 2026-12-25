@@ -8,7 +8,7 @@
  */
 
 /** The open-source edition's repository. */
-export const REPO = 'https://github.com/usetuff/tuff'
+export const REPO = 'https://github.com/sushilgitt/crewmind'
 
 /** When this browser first drew the app for this server. */
 const SEEN = 'star-seen'

@@ -80,5 +80,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     '在 GitHub 中前往存放庫的 Settings → Webhooks → Add webhook。將網址貼到 Payload URL，選擇 application/json，貼上上方的密鑰，在個別事件中選取 Workflow runs，然後新增。',
   stepsOther:
-    '以 POST 傳送 JSON：title，並可選擇加上 text、url、log、fingerprint 和 id。fingerprint 相同的請求會加到同一個任務，而不會建立新任務；已傳送過的 id 會被忽略。如要簽署請求，請新增簽署密鑰，並傳送 X-Tuff-Signature: sha256= 加上請求本文的十六進位 HMAC-SHA256。新增密鑰後，未簽署的請求會被拒絕。',
+    '以 POST 傳送 JSON：title，並可選擇加上 text、url、log、fingerprint 和 id。fingerprint 相同的請求會加到同一個任務，而不會建立新任務；已傳送過的 id 會被忽略。如要簽署請求，請新增簽署密鑰，並傳送 X-CrewMind-Signature: sha256= 加上請求本文的十六進位 HMAC-SHA256。新增密鑰後，未簽署的請求會被拒絕。',
 }

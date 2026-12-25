@@ -228,7 +228,7 @@ workspaceExport.get('/workspace/exports/:id/file', async (c) => {
     values (${uuidv7()}, ${ws}, ${actor}, 'workspace.export.download', ${meta.ip}, ${meta.userAgent},
             ${tx.json({ export_id: id } as never)})`,
   )
-  const name = `tuff-${(row.slug ?? 'workspace').replace(/[^a-z0-9-]/gi, '')}-${new Date().toISOString().slice(0, 10)}.zip`
+  const name = `crewmind-${(row.slug ?? 'workspace').replace(/[^a-z0-9-]/gi, '')}-${new Date().toISOString().slice(0, 10)}.zip`
   return new Response(opened.body, {
     headers: {
       'content-type': 'application/zip',

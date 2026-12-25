@@ -23,7 +23,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: 'ファイルをダウンロードできませんでした。もう一度お試しください。',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'CrewMindのエクスポート',
   where:
     'ワークスペースをエクスポートしたときにCrewMindが作成した.zipファイルを選んでください。「インポート」を押すまで何もインポートされません。',

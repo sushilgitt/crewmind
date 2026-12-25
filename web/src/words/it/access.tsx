@@ -34,7 +34,7 @@ export const ACCESS: Words<typeof en.ACCESS> = {
   saidGoneMoving: 'È già stato usato o annullato, oppure ha più di un giorno. Richiedine uno nuovo in Account.',
   saidGone: 'È già stato usato oppure ha più di un giorno. Registrati di nuovo con la stessa email per riceverne uno nuovo.',
   saidFailed: 'Impossibile raggiungere CrewMind. Controlla la connessione e apri di nuovo il link.',
-  openTuff: 'Apri CrewMind',
+  openCrewMind: 'Apri CrewMind',
   signIn: 'Accedi',
   askConfirm: 'Conferma la tua nuova email.',
   saidAskConfirm: (email: string, name: string, now: string) =>

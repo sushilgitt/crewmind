@@ -15,11 +15,11 @@ export const HOST_SIGN_IN: Words<typeof en.HOST_SIGN_IN> = {
   wrongCode: 'Ten kod nie zadziałał. Sprawdź go lub poproś o nowy.',
   tooMany: 'Zbyt wiele prób. Spróbuj ponownie za kilka minut.',
   couldNotSend: 'Nie udało się wysłać kodu. Spróbuj ponownie.',
-  tuffAccount: 'Użyj konta CrewMind',
+  crewmindAccount: 'Użyj konta CrewMind',
   notIn: (name: string) => `Tego konta nie ma w „${name}”.`,
   providerFailed: 'Ten sposób logowania tu nie zadziałał. Użyj kodu z e-maila.',
   expired: 'Sesja wygasła. Zaloguj się ponownie.',
   security: 'Logowanie i bezpieczeństwo',
   securityHint: 'Hasło, uwierzytelnianie dwuskładnikowe, urządzenia i połączone aplikacje zmienisz w CrewMind.',
-  openTuff: 'Otwórz',
+  openCrewMind: 'Otwórz',
 }

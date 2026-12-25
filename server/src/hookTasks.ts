@@ -809,7 +809,9 @@ export const FROM_HOOK_SAID =
 export const SIGNS: Record<TaskSource, 'must' | 'may'> = { sentry: 'must', vercel: 'must', github: 'must', generic: 'may' }
 
 /** The header Other's signature is sent in: `sha256=` and the HMAC-SHA256 of the body, hex. */
-export const GENERIC_SIGNATURE = 'x-tuff-signature'
+export const GENERIC_SIGNATURE = 'x-crewmind-signature'
+/** The name that header had before, still taken from whoever set it up then. */
+const GENERIC_SIGNATURE_BEFORE = 'x-tuff-signature'
 
 /** Equal in constant time, as hex of the same length. */
 function sameHex(said: string | undefined, want: string): boolean {
@@ -822,7 +824,7 @@ function sameHex(said: string | undefined, want: string): boolean {
  * arrived — Sentry's `Sentry-Hook-Signature` (HMAC-SHA256, hex), Vercel's
  * `x-vercel-signature` (HMAC-SHA1, hex), GitHub's `X-Hub-Signature-256`
  * (`sha256=` and HMAC-SHA256, hex); and Other's, once it has a secret,
- * `X-Tuff-Signature` in GitHub's shape. False for anything else.
+ * `X-CrewMind-Signature` in GitHub's shape. False for anything else.
  */
 export function signedRight(source: TaskSource, raw: Uint8Array, header: (name: string) => string | undefined, secret: string): boolean {
   const mac = (alg: 'sha256' | 'sha1') => createHmac(alg, secret).update(raw).digest('hex')
@@ -833,7 +835,9 @@ export function signedRight(source: TaskSource, raw: Uint8Array, header: (name: 
       return sameHex(header('x-vercel-signature')?.trim(), mac('sha1'))
     case 'github':
     case 'generic': {
-      const said = header(source === 'github' ? 'x-hub-signature-256' : GENERIC_SIGNATURE)?.trim()
+      const said = (
+        source === 'github' ? header('x-hub-signature-256') : (header(GENERIC_SIGNATURE) ?? header(GENERIC_SIGNATURE_BEFORE))
+      )?.trim()
       return said?.startsWith('sha256=') === true && sameHex(said.slice(7), mac('sha256'))
     }
     default:

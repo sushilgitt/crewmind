@@ -81,8 +81,8 @@ const confirming = /^\/verify\/([^/?#]+)/.exec(location.pathname)?.[1]
 const Setup = lazy(() => import('./ui/Setup.jsx').then((m) => ({ default: m.Setup })))
 const settingUp =
   here === '/setup' &&
-  (document.querySelector('meta[name="tuff-setup"]')?.getAttribute('content') === 'open' ||
-    (!document.querySelector('meta[name="tuff-providers"]') && new URLSearchParams(location.search).has('token')))
+  (document.querySelector('meta[name="crewmind-setup"]')?.getAttribute('content') === 'open' ||
+    (!document.querySelector('meta[name="crewmind-providers"]') && new URLSearchParams(location.search).has('token')))
 import './theme.css'
 
 /* An invitation is answered before the app: whoever follows one may have no

@@ -23,7 +23,7 @@ export const WORKSPACE_EXPORT: Words<typeof en.WORKSPACE_EXPORT> = {
   couldNotDownload: 'Tidak dapat mengunduh file. Coba lagi.',
 }
 
-export const IMPORT_TUFF: Words<typeof en.IMPORT_TUFF> = {
+export const IMPORT_CREWMIND: Words<typeof en.IMPORT_CREWMIND> = {
   title: 'Ekspor CrewMind',
   where: 'Pilih file .zip yang dibuat CrewMind saat ruang kerja diekspor. Tidak ada yang diimpor sampai Anda menekan Impor.',
   hint: 'Setiap proyek datang dengan tugas, dokumen, file, acara, pengumuman, dan obrolannya, di alamat dan nomor yang sama.',

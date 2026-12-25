@@ -82,5 +82,5 @@ export const CHANNELS: Words<typeof en.CHANNELS> = {
   stepsGithub:
     'В GitHub откройте Settings → Webhooks → Add webhook репозитория. Вставьте URL в поле Payload URL, выберите application/json, вставьте секрет выше, отметьте Workflow runs среди отдельных событий и добавьте вебхук.',
   stepsOther:
-    'Отправьте POST с JSON: title и, по желанию, text, url, log, fingerprint и id. Запросы с одинаковым fingerprint добавляются к одной задаче, а не создают новые, а запрос с уже отправленным id игнорируется. Чтобы подписывать запросы, добавьте секрет подписи и отправляйте X-Tuff-Signature: sha256= и HMAC-SHA256 тела в hex. После добавления секрета неподписанные запросы отклоняются.',
+    'Отправьте POST с JSON: title и, по желанию, text, url, log, fingerprint и id. Запросы с одинаковым fingerprint добавляются к одной задаче, а не создают новые, а запрос с уже отправленным id игнорируется. Чтобы подписывать запросы, добавьте секрет подписи и отправляйте X-CrewMind-Signature: sha256= и HMAC-SHA256 тела в hex. После добавления секрета неподписанные запросы отклоняются.',
 }

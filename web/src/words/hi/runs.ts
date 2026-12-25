@@ -40,7 +40,7 @@ export const RUNS: Words<typeof en.RUNS> = {
   nowRunner: 'अब यह रनर से चलता है',
   disconnected: 'इसे डिसकनेक्ट कर दिया गया',
   tooOld: 'इसका CLI चलने के लिए बहुत पुराना है',
-  yourTuffServer: 'इसके CLI में एक और CrewMind कनेक्शन है, जिसे रन बाहर नहीं रख सका',
+  yourCrewMindServer: 'इसके CLI में एक और CrewMind कनेक्शन है, जिसे रन बाहर नहीं रख सका',
   unaskedTool: 'इसके CLI ने बिना पूछे एक टूल इस्तेमाल किया, इसलिए रन रोक दिया गया',
   otherMcp: 'इसके CLI ने एक और MCP सर्वर कनेक्ट किया, इसलिए रन रोक दिया गया',
   needsTrusted: 'Grok Build सिर्फ़ “Run commands without asking” चालू होने पर चलता है। जिस कंप्यूटर पर यह एजेंट चलता है, वहां इसके लिए इसे चालू करें।',
