@@ -2,6 +2,12 @@ import type { ReactNode } from 'react'
 import { Site } from './Site.jsx'
 import { DETAILS as D } from './details.js'
 
+const PADDLE = {
+  terms: 'https://www.paddle.com/legal/buyer-terms',
+  refunds: 'https://www.paddle.com/legal/refund-policy',
+  privacy: 'https://www.paddle.com/legal/privacy',
+  help: 'https://paddle.net',
+}
 
 type Part = { head: string; body: (ReactNode | string[])[] }
 
@@ -75,16 +81,20 @@ const TERMS: Part[] = [
     head: 'Plans, payment and changes',
     body: [
       `${D.product} has a free plan and paid plans, described on the pricing page. Each plan holds a workspace to a number of people and an amount of storage, and the free plan does not include AI agents, API tokens or a feedback page.`,
-      'Paid plans are sold by an online reseller, which is the merchant of record for your order. It is named at checkout and on your receipt; these terms call it the seller. It takes the payment, collects any sales tax or VAT, sends the invoice and issues refunds. Its own buyer terms apply to the payment as well as these terms, and its name may appear on your card statement.',
+      <>
+        Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle
+        takes the payment, collects any sales tax or VAT, sends the invoice and issues refunds. Its <To href={PADDLE.terms}>Buyer Terms</To>{' '}
+        apply to the payment as well as these terms, and its name may appear on your card statement.
+      </>,
       'A paid plan is charged in advance for each month or year, in US dollars, and renews for the same period until it is cancelled. Prices do not include taxes, which are added at checkout where they apply.',
       'Moving to a higher plan takes effect at once, and you are charged the difference for the rest of the period. Moving to a lower plan, or cancelling, takes effect at the end of the period you have paid for.',
       'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a lower paid plan that holds fewer people than it has, but the owner can always cancel. A workspace that is over a plan’s limits after that keeps its people and files, and can add no more until it is under them.',
-      'If a renewal payment fails, the seller may try the card again over the following days or weeks and will tell the owner by email. The plan stays on while it is tried; if no payment succeeds, the paid plan ends and the workspace moves to the free plan.',
+      'If a renewal payment fails, Paddle may try the card again over the following days or weeks and will tell the owner by email. The plan stays on while it is tried; if no payment succeeds, the paid plan ends and the workspace moves to the free plan.',
       <>
-        If you ask within 7 days of your first payment, we will approve a full refund and ask the seller to issue it. The seller makes the
-        final decision under its own refund policy. Later payments are not refunded for a period that has already begun, unless the law
-        requires it or the seller decides to. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>. If you see a charge you do
-        not recognize, contact {D.email} and we will look into it.
+        If you ask within 14 days of your first payment, you get a full refund, whatever the reason. We approve it and Paddle issues it.
+        Later payments are not refunded for a period that has already begun, unless the law requires it or Paddle grants a refund under its
+        own policy. See our <To href="/refunds">Refund &amp; Cancellation Policy</To>. If you see a charge you do not recognize, contact{' '}
+        {D.email} and we will look into it.
       </>,
       'We may change prices or what a plan includes. We will tell the owner by email at least 30 days before a change that affects a plan they pay for, and it takes effect at the next renewal.',
     ],
@@ -169,7 +179,7 @@ const PRIVACY: Part[] = [
         'What you put in: tasks, comments, messages, documents and files, and who they are shared with.',
         'How you sign in: the browsers and devices you are signed in on, with their IP address and when they were last used, so you can see and end them and so we can warn you about a new sign-in.',
         'Workspace records: who is in a workspace, what they may do, and a log of administrative changes for its owner.',
-        'Billing: which plan a workspace is on and its payment status. Card details are given to the reseller that sells our paid plans, and never reach our servers.',
+        'Billing: which plan a workspace is on and its payment status. Card details are given to Paddle, which sells our paid plans, and never reach our servers.',
         'Notifications: your notification settings and, if you turn on push notifications, the address your browser gives us to send them to.',
       ],
     ],
@@ -182,6 +192,13 @@ const PRIVACY: Part[] = [
         'To keep it secure: confirming it is you, preventing abuse, and investigating problems.',
         'To bill for paid plans and keep the records the law requires.',
         'To tell you about changes to the service or to these documents.',
+      ],
+      'Where the law asks for a legal basis, ours are these:',
+      [
+        'Our contract with you: running the service, your account and your paid plan.',
+        'Our legitimate interests: keeping the service secure, preventing abuse and fixing problems.',
+        'Our legal obligations: tax and accounting records, and lawful requests from authorities.',
+        'Your consent: push notifications, which you can turn off at any time.',
       ],
       'We do not sell personal data, show advertising, or use your content to train AI models.',
     ],
@@ -200,6 +217,11 @@ const PRIVACY: Part[] = [
         'a hosting provider, for the servers, the database and file storage;',
         'an email provider, to send account and notification emails.',
       ],
+      <>
+        Paid plans are sold by Paddle.com, our reseller and Merchant of Record. When an owner goes to pay, Paddle receives their name and
+        email address, their payment and billing details, their IP address, and which plan and workspace the payment is for. It tells us
+        whether the plan is paid for. Paddle handles this data in its own right, under its <To href={PADDLE.privacy}>privacy policy</To>.
+      </>,
       'If you turn on push notifications, they are delivered through the push service of your browser or device.',
       'If you connect an AI agent or another tool to a workspace, the content you give it access to is sent to it. That is your choice and is governed by that provider’s own terms.',
       'We disclose personal data to authorities only when the law requires it.',
@@ -245,7 +267,7 @@ const REFUNDS: Part[] = [
   {
     head: 'Renewal',
     body: [
-      'A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, which is named at checkout and on your receipt. It is the merchant of record, and its name may appear on your card statement.',
+      'A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, Paddle.com, which is the Merchant of Record for all our orders. Its name may appear on your card statement.',
     ],
   },
   {
@@ -259,9 +281,11 @@ const REFUNDS: Part[] = [
   {
     head: 'Refunds',
     body: [
-      'If you ask within 7 days of your first payment, we will approve a full refund and ask the reseller to issue it.',
-      'The reseller is the seller of your plan, so it makes the final decision under its own terms.',
-      'Later payments are not refunded for a period that has already begun, unless the law requires it or the reseller decides to. Nothing here limits a right to a refund that the law where you live gives you.',
+      'If you ask within 14 days of your first payment, you get a full refund, whatever the reason. We approve it and Paddle issues it.',
+      <>
+        Later payments are not refunded for a period that has already begun, unless the law requires it or Paddle grants a refund under its
+        own <To href={PADDLE.refunds}>refund policy</To>. Nothing here limits a right to a refund that the law where you live gives you.
+      </>,
       'A refund may end your paid plan at once, and the workspace then moves to the free plan. If you do not want the plan to renew, cancel it as well.',
     ],
   },
@@ -270,13 +294,12 @@ const REFUNDS: Part[] = [
     body: [
       <>
         For a refund or a billing problem, email <To href={`mailto:${D.email}`}>{D.email}</To> with the email address you paid with. We
-        reply within 2 business days. You can also ask the reseller directly, using the contact details on your receipt. Approved refunds go
-        back to the original payment method, usually within 14 days of approval.
+        reply within 2 business days. You can also ask Paddle directly at <To href={PADDLE.help}>paddle.net</To>. Approved refunds go back
+        to the original payment method, usually within 14 days of approval.
       </>,
     ],
   },
 ]
-
 
 export function Refunds({ signedIn }: { signedIn: boolean }) {
   return (
