@@ -76,9 +76,6 @@ export function Tokens({ agents = true, onSettings }: { agents?: boolean; onSett
         <div data-testid="fresh-token" className="mt-3 flex flex-col gap-2 p-3 text-sm bg-sunken" style={{ borderRadius: 'var(--r-row)' }}>
           <div className="text-ink-3">{SAYS.copyItNow}</div>
           <code className="block break-all select-all text-ink">{fresh}</code>
-          <code className="text-ink-3">
-            TUFF_TOKEN={fresh.slice(0, 8)}… TUFF_URL={location.origin}
-          </code>
         </div>
       )}
 

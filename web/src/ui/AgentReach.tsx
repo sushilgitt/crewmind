@@ -15,8 +15,9 @@ import type { RunnerPresence } from '@tracker/shared-schema'
  * choice with the same picker, so it looks the same in both.
  */
 export type Reach = 'mcp' | 'webhook' | 'routine' | 'runner'
-/* The runner last, so the three there before keep their places. */
-export const REACHES: readonly Reach[] = ['mcp', 'webhook', 'routine', 'runner']
+/* The runner is not offered on CrewMind; an agent already reached by one keeps it, last. */
+export const REACHES: readonly Reach[] = ['mcp', 'webhook', 'routine']
+const offered = (value: Reach): readonly Reach[] => (value === 'runner' ? [...REACHES, 'runner'] : REACHES)
 
 /** Its own glyph each: a prompt for MCP, the bolt for a webhook, a spark for Claude, a loop for a runner. */
 const GLYPH = { mcp: 'prompt', webhook: 'bolt', routine: 'spark', runner: 'cycle' } as const
@@ -84,13 +85,14 @@ function Face({ r, on, row = false }: { r: Reach; on: boolean; row?: boolean }) 
 }
 
 /**
- * The four two by two, each its glyph on the left of its name and one
+ * The ways two by two, each its glyph on the left of its name and one
  * short line — one height, so choosing one moves nothing. A radio group:
  * the arrows move the choice, at once, with no motion; the press scales a
  * hair, as a button does.
  */
 export function ReachPicker({ value, onChange, row = false }: { value: Reach; onChange: (r: Reach) => void; row?: boolean }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const reaches = offered(value)
   return (
     <div
       role="radiogroup"
@@ -98,7 +100,7 @@ export function ReachPicker({ value, onChange, row = false }: { value: Reach; on
       data-agent-reach-picker
       className={row ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-2 gap-2 max-sm:grid-cols-1'}
     >
-      {REACHES.map((r, i) => {
+      {reaches.map((r, i) => {
         const on = value === r
         return (
           <button
@@ -118,8 +120,8 @@ export function ReachPicker({ value, onChange, row = false }: { value: Reach; on
               const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
               if (!step) return
               e.preventDefault()
-              const next = (i + step + REACHES.length) % REACHES.length
-              onChange(REACHES[next]!)
+              const next = (i + step + reaches.length) % reaches.length
+              onChange(reaches[next]!)
               refs.current[next]?.focus()
             }}
             className="flex min-w-px flex-col rounded-[var(--r-card)] bg-sunken px-3 py-3 text-left transition-[box-shadow,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.98] mouse:hover:bg-[var(--hover)]"

@@ -6,7 +6,7 @@ import { api, Refused, stored } from '../data/api.js'
 import { ahead, known } from '../data/ahead.js'
 import { recall, remember } from '../data/memory.js'
 import { pictureFor } from '../data/picture.js'
-import { AGENT_PROMPT, CLIENTS, mcpSetup, pluginSetup, STEPS_ON, type AgentClient } from '../data/agentSetup.js'
+import { AGENT_PROMPT, CLIENTS, mcpSetup, type AgentClient } from '../data/agentSetup.js'
 import {
   AgentDoingOf,
   AgentFaceMark,
@@ -193,7 +193,6 @@ function Copyable({ label, text, testId }: { label: string; text: string; testId
  */
 export function McpSteps({ token }: { token?: string }) {
   const [client, setClient] = useState<AgentClient>('claude')
-  const plugin = pluginSetup(location.origin, client, token)
   return (
     <div data-agent-mcp-steps className="flex flex-col gap-3 text-sm">
       <div className="flex flex-wrap gap-2">
@@ -218,26 +217,6 @@ export function McpSteps({ token }: { token?: string }) {
       </ol>
       <Copyable label={W.serverLabel} text={mcpSetup(location.origin, client, token)} testId="agent-mcp-setup" />
       <Copyable label={W.promptLabel} text={AGENT_PROMPT} testId="agent-prompt" />
-      {plugin && (
-        <>
-          <div className="flex flex-col gap-2">
-            <Copyable label={W.pluginLabel} text={plugin} testId="agent-plugin-setup" />
-            <p className="leading-5 text-ink-2">{W.pluginLine}</p>
-            <p data-testid="agent-plugin-alone" className="leading-5 text-ink-2">
-              {W.pluginAlone}
-            </p>
-            {client === 'codex' && (
-              <p data-testid="agent-plugin-env" className="leading-5 text-ink-2">
-                {W.codexEnvLine}
-              </p>
-            )}
-          </div>
-          <div className="flex flex-col gap-2">
-            <Copyable label={W.stepsLabel} text={STEPS_ON} testId="agent-steps-on" />
-            <p className="leading-5 text-ink-2">{W.stepsLine}</p>
-          </div>
-        </>
-      )}
     </div>
   )
 }
