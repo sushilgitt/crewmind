@@ -1,4 +1,4 @@
-# Running Tuff on your own server
+# Running CrewMind on your own server
 
 The README has the short version. This is everything else: each setting,
 versions and updates, building from source, checking the image's
@@ -11,7 +11,7 @@ line, push notifications, and signing in with other accounts.
 scripts/setup.sh --try
 ```
 
-This is Tuff for one computer, to see what it is before you set up a
+This is CrewMind for one computer, to see what it is before you set up a
 server. It needs Docker, `openssl` and `curl`, and:
 
 1. finds a free port from 8080 up — one where nothing answers on
@@ -46,7 +46,7 @@ unless `APP_URL` is `http://localhost:<port>` or `http://127.0.0.1:<port>`,
 and answers only requests addressed to `localhost` or `127.0.0.1` that no
 proxy or tunnel says it forwarded. Mail can
 be set up on the setup screen as on a server; signing in with Google, Apple
-or GitHub needs a server's address and HTTPS. To run Tuff for a team, set
+or GitHub needs a server's address and HTTPS. To run CrewMind for a team, set
 up a server as below.
 
 ## On Railway
@@ -63,7 +63,7 @@ from this repository, which takes about three minutes.
    find `Nobody owns this server yet. Open this link …`. That link is your
    setup link, and works once (see [The first opening](#the-first-opening)).
 2. Set up email there, or skip it and do it later in Server settings.
-3. Turn on backups for the **Postgres** service in Railway. Tuff takes no
+3. Turn on backups for the **Postgres** service in Railway. CrewMind takes no
    dumps of its own there (see [Backups](#backups)).
 
 A domain of your own goes on the **tuff** service (Settings → Networking).
@@ -140,8 +140,8 @@ in it reaches the app and the worker. After a change, run
 | -------- | ------- |
 | `COMPOSE_FILE` | `docker-compose.prod.yml`, so that a plain `docker compose` uses it. Add `:docker-compose.build.yml` to build from source (below). |
 | `TUFF_VERSION` | The release that runs, like `1.0.0`. `setup.sh` writes this checkout's version; `scripts/update.sh` changes it. |
-| `DOMAIN` | The name Caddy serves and gets a certificate for, like `tuff.example.com`. `localhost` gets a certificate of Caddy's own; to try Tuff on your computer, [`setup.sh --try`](#try-it-on-your-computer) is simpler. |
-| `APP_URL` | **Required.** The address people open, like `https://tuff.example.com`; the server refuses to start without it. Links in emails — a password reset among them — are made from it and never from the request's `Host`, which whoever sends the request writes. Links in emails and the sign-in providers' redirects use it, and so do what has no request to read an address from: Slack's messages (Slack stays off without it) and the link previewer, which tells the sites it reads `TuffBot/1.0 (+APP_URL)`. Include the port if it is not 443. |
+| `DOMAIN` | The name Caddy serves and gets a certificate for, like `tuff.example.com`. `localhost` gets a certificate of Caddy's own; to try CrewMind on your computer, [`setup.sh --try`](#try-it-on-your-computer) is simpler. |
+| `APP_URL` | **Required.** The address people open, like `https://tuff.example.com`; the server refuses to start without it. Links in emails — a password reset among them — are made from it and never from the request's `Host`, which whoever sends the request writes. Links in emails and the sign-in providers' redirects use it, and so do what has no request to read an address from: Slack's messages (Slack stays off without it) and the link previewer, which tells the sites it reads `CrewMindBot/1.0 (+APP_URL)`. Include the port if it is not 443. |
 | `POSTGRES_PASSWORD` | Password of `tracker`, the database owner. |
 | `APP_DB_PASSWORD` | Password of `tracker_app`. |
 | `WORKER_DB_PASSWORD` | Password of `tracker_worker`. |
@@ -173,7 +173,7 @@ ports are Traefik's, and these four name its side:
 | `TRAEFIK_NETWORK` | `traefik` | The external Docker network Traefik is on. The app joins it. |
 | `TRAEFIK_ENTRYPOINT` | `websecure` | Traefik's HTTPS entrypoint. |
 | `TRAEFIK_CERTRESOLVER` | `letsencrypt` | The certificate resolver that gets the certificate for `DOMAIN`. |
-| `TRAEFIK_ROUTER` | `tuff` | The name of Tuff's router, middlewares and service in Traefik. Another one for a second Tuff on the same Traefik. |
+| `TRAEFIK_ROUTER` | `tuff` | The name of CrewMind's router, middlewares and service in Traefik. Another one for a second CrewMind on the same Traefik. |
 
 ### Mail
 
@@ -185,7 +185,7 @@ again: the screen says only that one is saved, and keeps it while the
 server and user stay the same. The app and the worker both send with what
 is saved, the worker within thirty seconds of a change.
 
-A mail server saved there must be at a **public address**. Tuff looks the
+A mail server saved there must be at a **public address**. CrewMind looks the
 name up when it is saved and again for every email, refuses it if any of
 its addresses is private, loopback, link-local, carrier-grade NAT
 (100.64.0.0/10) or an IPv6 unique local address, and connects to the
@@ -203,7 +203,7 @@ change them.
 | Variable | Default | Meaning |
 | -------- | ------- | ------- |
 | `SMTP_URL` | none | Your SMTP server: `smtps://user:password@host:465` for TLS, or `smtp://user:password@host:587` for STARTTLS, which is then required. Percent-encode `@`, `:` and `/` in the user and password. Nothing after the port. |
-| `MAIL_FROM` | none | Who emails are from: `tuff@example.com` or `Tuff <tuff@example.com>`. Required whenever mail is set up, with `SMTP_URL` or `RESEND_API_KEY`: without it the app and the worker refuse to start. There is no default sender. |
+| `MAIL_FROM` | none | Who emails are from: `tuff@example.com` or `CrewMind <tuff@example.com>`. Required whenever mail is set up, with `SMTP_URL` or `RESEND_API_KEY`: without it the app and the worker refuse to start. There is no default sender. |
 | `RESEND_API_KEY` | none | Send through [Resend](https://resend.com) instead. Used only when `SMTP_URL` is not set. |
 | `SMTP_ALLOW_PRIVATE` | off | `1` lets a mail server saved in Server settings be at a private address — a relay of your own, like a `postfix` container. Never link-local or a cloud's metadata address. |
 | `CODE_HOSTS_ALLOW_PRIVATE` | off | `1` lets a project connect to a GitLab or Gitea of your own at a private address, over https or plain http. Never link-local or a cloud's metadata address, and never plain http to a public one. |
@@ -313,7 +313,7 @@ sign-up on.
 
 ### Signing in with your own provider
 
-Tuff can sign people in through the identity provider your company runs —
+CrewMind can sign people in through the identity provider your company runs —
 Keycloak, Pocket-ID, Authentik, Zitadel, Okta, Entra ID or any other that
 speaks OpenID Connect. One provider for the whole server. It is on when the
 first three values are set.
@@ -324,10 +324,10 @@ first three values are set.
 | `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | A confidential client made in the provider. Redirect URI: `APP_URL/auth/oauth/oidc/callback`. |
 | `OIDC_NAME` | What the button says: `Keycloak` makes it *Continue with Keycloak*. Plain text on one line, at most 40 characters. Without it, *Continue with SSO*. |
 
-Tuff reads `OIDC_ISSUER/.well-known/openid-configuration` and keeps it for
+CrewMind reads `OIDC_ISSUER/.well-known/openid-configuration` and keeps it for
 an hour. The `issuer` in it must be `OIDC_ISSUER` exactly (a trailing slash
 aside), and the issuer and every address in it must be https. Plain http
-works only when `APP_URL` is `http://localhost`, for trying Tuff next to a
+works only when `APP_URL` is `http://localhost`, for trying CrewMind next to a
 local provider. The client has to allow the scopes `openid email profile`
 and PKCE.
 
@@ -353,8 +353,8 @@ their email, or turn on "Verify email" so a changed email is unverified
 until its owner confirms it.
 
 A provider account with no email can't sign in. Changing your
-email in Tuff unlinks the provider. Signing out of Tuff doesn't sign out of
-the provider, and Tuff doesn't read groups or roles from it.
+email in CrewMind unlinks the provider. Signing out of CrewMind doesn't sign out of
+the provider, and CrewMind doesn't read groups or roles from it.
 
 ### GitHub and Slack in projects
 
@@ -381,7 +381,7 @@ make yourself. Without them, Settings says they are not set up here.
 | `ORIGIN_SECRET` | none | Only if Cloudflare is in front: see the proxy notes below. |
 | `PROXY_HOPS` | `2` | How many entries at the end of `X-Forwarded-For` your own proxies write. `1` behind a single proxy that appends (nginx with `$proxy_add_x_forwarded_for`, an AWS load balancer). See [Behind a proxy of your own](#behind-a-proxy-of-your-own). |
 | `TUFF_IMAGE` | `ghcr.io/usetuff/tuff` | Where the image is pulled from, for a registry of your own that mirrors it. |
-| `TRY_LOCALHOST` | off | Only for [trying Tuff on your computer](#try-it-on-your-computer), which sets it. Never on a server: with any `APP_URL` but `http://localhost` or `http://127.0.0.1` the app refuses to start. |
+| `TRY_LOCALHOST` | off | Only for [trying CrewMind on your computer](#try-it-on-your-computer), which sets it. Never on a server: with any `APP_URL` but `http://localhost` or `http://127.0.0.1` the app refuses to start. |
 | `UPDATE_CHECK` | on | `off` stops the daily request for the latest release — see [Hearing of a new version](#hearing-of-a-new-version). |
 | `BACKUP_RETENTION_DAYS` | `30` | How long the backups taken before migrating are kept. At least 1; empty or not a number is the default. See [Backups](#backups). |
 | `SKIP_PRE_MIGRATION_BACKUP` | off | `1` migrates without backing up first. Only if you have backups of your own. |
@@ -404,7 +404,7 @@ Everything else goes out only once you set it up:
 
 | Where | When | What goes there |
 | ----- | ---- | --------------- |
-| `api.resend.com` | `RESEND_API_KEY` is set | The emails Tuff sends. With `SMTP_URL`, they go to your SMTP server instead. |
+| `api.resend.com` | `RESEND_API_KEY` is set | The emails CrewMind sends. With `SMTP_URL`, they go to your SMTP server instead. |
 | `api.polar.sh`, `sandbox-api.polar.sh` | `BILLING_MODE=polar` | Selling paid plans: the paying owner's name, email address, network address and ids, their workspace's id, and the plan. Cards are typed on Polar's own page. |
 | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Google sign-in is set up | Signing in, and fetching Google's keys to check it. |
 | `appleid.apple.com` | Apple sign-in is set up | Signing in, and fetching Apple's keys to check it. |
@@ -420,7 +420,7 @@ Everything else goes out only once you set it up:
 
 And to addresses that people on your server give it:
 
-- links posted in chat, read for a preview, as `TuffBot/1.0 (+APP_URL)`;
+- links posted in chat, read for a preview, as `CrewMindBot/1.0 (+APP_URL)`;
 - the GitLab or Gitea a project is linked to — gitlab.com or your own —
   with the token pasted there, to read the repository and add or remove
   its webhook (`CODE_HOSTS_ALLOW_PRIVATE=1` lets it be on your network);
@@ -441,7 +441,7 @@ outside address appears in the code and is not named here.
 ## Behind Traefik
 
 If the machine already runs Traefik on ports 80 and 443 and it gets the
-certificates for your other services, Tuff can stand behind it instead of
+certificates for your other services, CrewMind can stand behind it instead of
 Caddy. Caddy stays the default; `docker-compose.traefik.yml` is added on
 top of `docker-compose.prod.yml`, leaves Caddy out, and labels the app
 for Traefik's Docker provider.
@@ -475,7 +475,7 @@ What Traefik needs on its side:
   ```
 
   and attach Traefik's container to it. The database and the worker stay
-  on Tuff's own network, unreachable from Traefik.
+  on CrewMind's own network, unreachable from Traefik.
 - **An HTTPS entrypoint** (`TRAEFIK_ENTRYPOINT`) on 443, and a redirect
   from plain HTTP on your HTTP entrypoint, if Traefik does not already
   redirect everything.
@@ -485,7 +485,7 @@ What Traefik needs on its side:
 - **Its forwarded headers left as they are**: no `forwardedHeaders.insecure`,
   and nothing the internet can reach in `forwardedHeaders.trustedIPs`. Then
   Traefik writes the address that connected to it as `X-Forwarded-For`,
-  and Tuff's limits count people rather than whatever a client wrote
+  and CrewMind's limits count people rather than whatever a client wrote
   (below). With Cloudflare in front of Traefik and its ranges in
   `trustedIPs`, keep `PROXY_HOPS` at its default.
 
@@ -517,15 +517,15 @@ Caddy:
 
 Never publish port 8787 to the internet without a proxy.
 
-**How Tuff finds a person's IP.** Sign-in attempts, sign-ups and the API
-are limited per IP. Tuff reads the IP from `X-Forwarded-For`: the entry
+**How CrewMind finds a person's IP.** Sign-in attempts, sign-ups and the API
+are limited per IP. CrewMind reads the IP from `X-Forwarded-For`: the entry
 `PROXY_HOPS` places from the end — **the second-to-last** by default — or
 the only entry when there are fewer. The default is right when the one
-proxy in front of Tuff **replaces** the header with the address that
+proxy in front of CrewMind **replaces** the header with the address that
 connected to it, and on Railway, whose proxy writes two entries. It is
 wrong when a proxy **appends** to whatever the request already carried:
 then a client that sends its own `X-Forwarded-For: anything` chooses the
-address Tuff sees, and gets a fresh allowance on every request. Either make
+address CrewMind sees, and gets a fresh allowance on every request. Either make
 the proxy replace the header, or set `PROXY_HOPS` to the number of entries
 your proxies add.
 
@@ -544,13 +544,13 @@ your proxies add.
 - **An AWS Application Load Balancer** appends by default: `PROXY_HOPS=1`
   with it alone in front.
 - **Two proxies** (a load balancer, then nginx): the inner one should append
-  exactly once, so the header reaches Tuff as `…, client, load-balancer`;
+  exactly once, so the header reaches CrewMind as `…, client, load-balancer`;
   the outer one may replace or append. That is the default, `2`. Each
   further proxy that appends adds one.
 - **No `X-Forwarded-For` at all**, as when port 8787 is open directly: every
   request looks like one person, and the limits are shared by everybody.
 
-**Cloudflare in front.** Tuff takes the person's IP from `CF-Connecting-IP`
+**Cloudflare in front.** CrewMind takes the person's IP from `CF-Connecting-IP`
 in two cases:
 
 - the address it read from `X-Forwarded-For` (as above) is in Cloudflare's
@@ -637,7 +637,7 @@ When no mail is set up, nobody owns the server yet and there is no
 
 ## Versions and updates
 
-Tuff has numbered releases, `X.Y.Z`, following
+CrewMind has numbered releases, `X.Y.Z`, following
 [semantic versioning](https://semver.org): a patch fixes things, a minor
 version adds features, and a major version may need you to do something,
 which [`CHANGELOG.md`](../CHANGELOG.md) and the release notes say. Every
@@ -720,7 +720,7 @@ To know, the worker makes **one request a day**:
 
 ```
 GET https://api.github.com/repos/usetuff/tuff/releases/latest
-User-Agent: Tuff/1.2.0
+User-Agent: CrewMind/1.2.0
 Accept: application/vnd.github+json
 ```
 

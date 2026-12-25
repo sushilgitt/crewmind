@@ -1,6 +1,6 @@
 # Languages
 
-Tuff speaks English, French and Brazilian Portuguese. This adds nine, in the web app and the desktop app:
+CrewMind speaks English, French and Brazilian Portuguese. This adds nine, in the web app and the desktop app:
 Spanish, Italian, Russian, Ukrainian, Turkish, Indonesian, Korean and
 Chinese, simplified and traditional; and Armenian (`hy`), a thirteenth,
 added after them; and Polish (`pl`), Hindi (`hi`) and Japanese (`ja`),

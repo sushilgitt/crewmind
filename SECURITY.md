@@ -3,34 +3,16 @@
 ## Reporting a vulnerability
 
 Please report a vulnerability privately, not in a public issue:
-
-- **On GitHub:** open [Report a vulnerability](https://github.com/usetuff/tuff/security/advisories/new)
-  (the **Security** tab of this repository → **Report a vulnerability**). Only the
-  maintainers can see it.
-- **By email:** hello@usetuff.com.
+write to hello@crewmind.us.
 
 Tell us what you found, how to reproduce it, and what someone could do with it.
 You'll hear back within a week, and we'll keep you posted until it's fixed. If
 you'd like credit in the advisory, say how you'd like to be named.
 
-## How a fix comes out
-
-The same code runs [usetuff.com](https://usetuff.com), so a fix goes live there
-first and then comes here, in a new release. Its commit and its changelog entry
-say what was fixed, not how to exploit it. Once the release is out, we publish a
-GitHub security advisory for it.
-
 ## Supported versions
 
-Only the latest release gets fixes. Releases follow semantic versioning, so
-moving to the latest within your major version never needs anything by hand:
-
-```bash
-scripts/update.sh
-```
-
-It backs up the database first. Watch this repository's releases (**Watch →
-Custom → Releases**) to hear about new ones.
+Only the version running at [crewmind.us](https://crewmind.us), the latest on
+`main`, gets fixes.
 
 ## In scope
 

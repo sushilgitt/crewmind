@@ -2,14 +2,7 @@ import type { ReactNode } from 'react'
 import { Site } from './Site.jsx'
 import { DETAILS as D } from './details.js'
 
-/*
- * The terms of service, the privacy policy, the refund policy and the
- * licenses — `/terms`, `/privacy`, `/refunds` and `/licenses`, read by anybody.
- *
- * A DRAFT, not legal advice: standard terms for software sold as a
- * service, written to match what CrewMind does, with the company's own
- * details read from `details.ts`. Have them reviewed before launch.
- */
+
 type Part = { head: string; body: (ReactNode | string[])[] }
 
 function To({ href, children }: { href: string; children: ReactNode }) {
@@ -284,36 +277,16 @@ const REFUNDS: Part[] = [
   },
 ]
 
-const LICENSES: Part[] = [
-  {
-    head: 'License',
-    body: [
-      <>
-        {D.product} is a modified version of free software, licensed under the{' '}
-        <To href={`${D.source}/blob/main/LICENSE`}>GNU Affero General Public License, version 3</To>. It comes with no warranty, to the
-        extent the law allows.
-      </>,
-    ],
-  },
-  {
-    head: 'Getting the source',
-    body: [
-      <>
-        Anybody using {D.product} can get the source code of the version we run, at no charge, <To href={D.source}>here</To>. You may use,
-        change and share it under the terms of that license.
-      </>,
-    ],
-  },
-]
-
+/** What the software's license asks the site to say, and where its source is. */
 export function Licenses({ signedIn }: { signedIn: boolean }) {
   return (
-    <Document
-      title="Licenses"
-      signedIn={signedIn}
-      intro={`The license of the software ${D.product} runs on, and where to get its source.`}
-      parts={LICENSES}
-    />
+    <Site title="Licenses" signedIn={signedIn}>
+      <p className="mx-auto max-w-[720px] text-md leading-[1.7] text-ink-2" data-testid="legal">
+        {D.product} is a modified version of free software, licensed under the{' '}
+        <To href={`${D.source}/blob/main/LICENSE`}>GNU AGPL, version 3</To>, with no warranty. You can get its source{' '}
+        <To href={D.source}>here</To>.
+      </p>
+    </Site>
   )
 }
 

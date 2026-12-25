@@ -191,7 +191,7 @@ Best effort:
 ## What it says, and from what
 
 The device is said in fixed words only: a browser out of a short list
-(Chrome, Safari, Firefox, Edge, Opera, Samsung Internet, the Tuff app) on a
+(Chrome, Safari, Firefox, Edge, Opera, Samsung Internet, the CrewMind app) on a
 system out of a short list (Mac, Windows, Linux, iPhone, iPad, Android,
 ChromeOS), or *Unknown device*. Nothing the browser wrote reaches a note,
 a push or a mail, so a user agent cannot put words, links or a length on

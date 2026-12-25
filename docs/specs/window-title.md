@@ -24,7 +24,7 @@ would overwrite the task's the moment both changed together.
 The icon beside the title is the place's mark, as the sidebar draws it:
 the open project's (its glyph in its colour on a wash of that colour, or
 its picture) inside a project. Anywhere else it is what the brand says: a
-branded workspace's mark, or Tuff's, since the
+branded workspace's mark, or CrewMind's, since the
 workspace's own mark on the tab is the Company plan's. A tab whose icon is
 the project's is found by colour before it is read. The Mac app's strip draws
 the same icon before each tab's name.
@@ -40,4 +40,4 @@ One place decides it, beside the title (`TabMark`, `ui/app/shell.tsx`,
 `data/tabMark.ts`), and the link is set only when the mark is a different
 one: the same mark is the same address, so moving between a project's tools
 changes nothing and nothing flickers. Signed out, or on a public page, it
-is a branded workspace's mark or Tuff's, as before.
+is a branded workspace's mark or CrewMind's, as before.
