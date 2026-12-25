@@ -24,7 +24,7 @@ export const DETAILS = {
   /** The US state whose law the terms are read under: the one the LLC is registered in. Empty until it is known: the terms then name none. */
   state: '',
   /** Where the source of the version we run is. Its license (LICENSE, section 13) has us offer it to whoever uses the site: the licenses page links it, and the foot of the site links that page. */
-  source: 'https://github.com/sushilgitt/crewmind',
+  source: '',
   /** The day these documents last changed. */
   updated: '24 December 2026',
 }

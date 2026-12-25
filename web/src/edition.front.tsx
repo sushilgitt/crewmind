@@ -14,7 +14,6 @@ const Landing = lazy(() => import('./crewmind/Landing.jsx').then((m) => ({ defau
 const Pricing = lazy(() => import('./crewmind/Pricing.jsx').then((m) => ({ default: m.Pricing })))
 const Terms = lazy(() => import('./crewmind/Legal.jsx').then((m) => ({ default: m.Terms })))
 const Refunds = lazy(() => import('./crewmind/Legal.jsx').then((m) => ({ default: m.Refunds })))
-const Licenses = lazy(() => import('./crewmind/Legal.jsx').then((m) => ({ default: m.Licenses })))
 const Privacy = lazy(() => import('./crewmind/Legal.jsx').then((m) => ({ default: m.Privacy })))
 
 export const front: WebFront = {
