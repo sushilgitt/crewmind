@@ -26,5 +26,5 @@ export const DETAILS = {
   /** Where the source of the version we run is. Its license (LICENSE, section 13) has us offer it to whoever uses the site: the licenses page links it, and the foot of the site links that page. */
   source: '',
   /** The day these documents last changed. */
-  updated: '25 December 2026',
+  updated: '26 December 2026',
 }

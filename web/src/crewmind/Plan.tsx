@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, Refused } from '../data/api.js'
 import { Hairline, Panel, SectionHead, quietLook } from '../ui/kit.jsx'
 import { Line } from '../ui/WorkspaceSettings.jsx'
-import { PLANS, planNamed, priceOf, rankOf, type Period, type PlanKey } from './plans.js'
+import { PLANS, TRIAL_DAYS, planNamed, priceOf, rankOf, type Period, type PlanKey } from './plans.js'
 
 /*
  * The workspace's plan, in its settings — its owner's.
@@ -17,14 +17,14 @@ import { PLANS, planNamed, priceOf, rankOf, type Period, type PlanKey } from './
  * the server's owners the screen also lists every request on the server,
  * with the two answers.
  *
- * Where plans are paid for (`mode: 'polar'`), the first press up goes to
- * Polar's checkout and comes back here with `?paid=1`; after that a press
+ * Where plans are paid for (`mode: 'paddle'`), the first press up goes to
+ * Paddle's checkout and comes back here with `?paid=1`; after that a press
  * moves the subscription. Dearer is charged for at once, cheaper and Free
  * wait for the end of what was paid for, and can be taken back until then.
  */
 type Billing = {
   plan: string
-  mode: 'polar' | 'test' | 'approval' | 'off'
+  mode: 'paddle' | 'test' | 'approval' | 'off'
   sandbox: boolean
   request: { plan: string; period: Period; asked_at: string } | null
   requests:
@@ -138,7 +138,7 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
     }
   }, [load, cameBack])
 
-  /* Something of the subscription's, with one press: keeping it, or Polar's page for the card. */
+  /* Something of the subscription's, with one press: keeping it, or Paddle's page for the card. */
   async function press(which: 'keep' | 'portal') {
     setAnswering(which)
     setSaid(null)
@@ -224,7 +224,8 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
   const sub = billing.subscription
   const off = billing.mode === 'off'
   const asks = billing.mode === 'approval'
-  const pays = billing.mode === 'polar'
+  const pays = billing.mode === 'paddle'
+  const trying = pays && sub?.status === 'trialing'
   const ending = pays && !!sub?.cancel_at_period_end
   const next = pays && !ending ? (sub?.next ?? null) : null
   const waiting = billing.request
@@ -252,7 +253,7 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
             label={<span className="font-medium">{current?.name ?? billing.plan}</span>}
             hint={
               sub
-                ? `${priceOf(current ?? PLANS[0]!, sub.period)} a ${sub.period}${renews ? (ending ? ` · cancelled, ends ${renews}` : ` · renews ${renews}`) : ''}`
+                ? `${trying ? 'Free trial, then ' : ''}${priceOf(current ?? PLANS[0]!, sub.period)} a ${sub.period}${renews ? (ending ? ` · cancelled, ends ${renews}` : trying ? ` from ${renews}` : ` · renews ${renews}`) : ''}`
                 : (current?.month ?? 0) === 0
                   ? 'No charge.'
                   : 'No charge: this workspace was given this plan.'
@@ -415,9 +416,12 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
           </p>
         )}
         {pays && (
-          <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-polar">
+          <p className="text-sm leading-[1.5] text-ink-3" data-testid="plan-paddle">
             {billing.sandbox && <strong className="font-medium text-ink-2">Test payments: no real money moves. </strong>}
-            Payments are taken by our online reseller, and any sales tax is added at checkout. A higher plan starts at once and only the
+            {!sub && `Your first paid plan starts with ${TRIAL_DAYS} days free. `}
+            {trying && 'Until your trial ends, changing plan takes effect at once and charges nothing. '}
+            Payments are taken by our online reseller, which charges a local price in the UK, Ireland and Australia. The checkout shows the
+            total with any sales tax before you pay. A higher plan starts at once and only the
             difference is charged. A lower plan, or cancelling, takes effect when the period you paid for ends.
           </p>
         )}
@@ -474,7 +478,7 @@ export function Plan({ onChanged }: { onChanged?: () => Promise<void> | void }) 
                   ) : asking === p.key ? (
                     <>
                       <span className="text-sm text-ink-2">
-                        {pays && sub?.renews_at
+                        {pays && sub?.renews_at && (p.key === 'solo' || !trying)
                           ? p.key === 'solo'
                             ? `Cancel? ${current?.name ?? 'Your plan'} stays until ${renews}.`
                             : `Move to ${p.name} on ${renews}?`

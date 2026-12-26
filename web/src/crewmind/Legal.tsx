@@ -87,8 +87,9 @@ const TERMS: Part[] = [
         takes the payment, collects any sales tax or VAT, sends the invoice and issues refunds. Its <To href={PADDLE.terms}>Buyer Terms</To>{' '}
         apply to the payment as well as these terms, and its name may appear on your card statement.
       </>,
-      'A paid plan is charged in advance for each month or year, in US dollars, and renews for the same period until it is cancelled. Prices do not include taxes, which are added at checkout where they apply.',
-      'Moving to a higher plan takes effect at once, and you are charged the difference for the rest of the period. Moving to a lower plan, or cancelling, takes effect at the end of the period you have paid for.',
+      'Your first paid plan starts with a 7-day free trial. You give a card to start it, and nothing is charged if you cancel before it ends; otherwise the plan is charged for when the trial ends. There is one free trial for each person.',
+      'After any trial, a paid plan is charged in advance for each month or year, in US dollars, or at our local price in pounds, euros or Australian dollars in the UK, Ireland and Australia, and renews for the same period until it is cancelled. Depending on where you are, sales tax or VAT is either included in the price or added to it; the checkout shows which, and the total, before you pay.',
+      'Moving to a higher plan takes effect at once, and you are charged the difference for the rest of the period. Moving to a lower plan, or cancelling, takes effect at the end of the period you have paid for. A change that also shortens or lengthens the billing period and lowers the price is made by cancelling and choosing the new plan when the old one ends. During a free trial a change of plan takes effect at once.',
       'The owner can move the workspace to a higher or a lower plan, or back to the free plan, at any time in Settings → Plan. A workspace cannot move to a lower paid plan that holds fewer people than it has, but the owner can always cancel. A workspace that is over a plan’s limits after that keeps its people and files, and can add no more until it is under them.',
       'If a renewal payment fails, Paddle may try the card again over the following days or weeks and will tell the owner by email. The plan stays on while it is tried; if no payment succeeds, the paid plan ends and the workspace moves to the free plan.',
       <>
@@ -273,7 +274,8 @@ const REFUNDS: Part[] = [
   {
     head: 'Renewal',
     body: [
-      'A paid plan is charged in advance, in US dollars, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, Paddle.com, which is the Merchant of Record for all our orders. Its name may appear on your card statement.',
+      'Your first paid plan starts with a 7-day free trial. Cancel before it ends and nothing is charged.',
+      'After any trial, a paid plan is charged in advance, in US dollars, or at our local price in pounds, euros or Australian dollars in the UK, Ireland and Australia, and renews automatically every month or every year until you cancel it. Payments are taken by our online reseller, Paddle.com, which is the Merchant of Record for all our orders. Its name may appear on your card statement.',
     ],
   },
   {

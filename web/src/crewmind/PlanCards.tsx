@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PLANS, priceOf, type Period } from './plans.js'
+import { PLANS, TRIAL_DAYS, priceOf, type Period } from './plans.js'
 import { DETAILS } from './details.js'
 
 /*
@@ -51,6 +51,7 @@ export function PlanCards({ signedIn }: { signedIn: boolean }) {
                 </span>
                 {p.month > 0 && <span className="text-sm text-ink-3">{period === 'year' ? 'a year' : 'a month'}</span>}
               </p>
+              <p className="-mt-2 text-sm text-ink-3">{p.month > 0 ? `${TRIAL_DAYS} days free on your first paid plan` : 'Free for as long as you like'}</p>
               <a
                 href={signedIn ? '/' : '/signup'}
                 className="inline-flex h-10 items-center justify-center rounded-full text-base font-medium"

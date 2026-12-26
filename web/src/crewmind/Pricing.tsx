@@ -1,5 +1,6 @@
 import { Site } from './Site.jsx'
 import { PlanCards } from './PlanCards.jsx'
+import { TRIAL_DAYS } from './plans.js'
 
 /*
  * What CrewMind costs — `/pricing`, read by anybody.
@@ -27,7 +28,9 @@ export function Pricing({ signedIn }: { signedIn: boolean }) {
       </div>
 
       <p className="mx-auto mt-10 max-w-[640px] text-center text-sm leading-[1.6] text-ink-3">
-        Prices are in US dollars, for a whole workspace rather than for each person. Every account starts on Free; a workspace’s owner
+        Prices are in US dollars, for a whole workspace rather than for each person. In the UK, Ireland and Australia the checkout shows and
+        charges a local price in pounds, euros or Australian dollars. Your first paid plan starts with {TRIAL_DAYS} days free: a card is
+        needed, and it is charged when they end unless you cancel before then. Every account starts on Free; a workspace’s owner
         changes its plan in Settings → Plan. Paid plans renew automatically every month or year until cancelled. See the{' '}
         <a href="/terms" className="underline underline-offset-4">
           terms

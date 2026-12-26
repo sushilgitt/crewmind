@@ -9,7 +9,7 @@ import { workerBeat } from './instanceHealth.js'
 import { sayDatabaseRights } from './db/rights.js'
 import { ceilings } from './crewmind/ceilings.js'
 import { billing, billingMode } from './crewmind/billing.js'
-import { mountPolar, polarIsSandbox, stopPaying } from './crewmind/polar.js'
+import { mountPaddle, paddleIsSandbox, stopPaying } from './crewmind/paddle.js'
 import { listPublicPages } from './crewmind/publicPages.js'
 import { ERRORS_FR, ERRORS_FR_LIKE, ERRORS_PT, ERRORS_PT_LIKE } from './crewmind/words.js'
 
@@ -102,10 +102,10 @@ async function sayHowToClaim(sql: postgres.Sql): Promise<void> {
  *
  * Everything a server of one's own has stays — an owner, Server settings,
  * its own mail — and what `crewmind/` holds is added: a workspace is on a
- * plan (Free, Team, Company, Unlimited), the plan holds it to people, bytes
+ * plan (Free, Starter, Pro, Advanced), the plan holds it to people, bytes
  * and agents (`crewmind/ceilings.ts`), and its owner moves it up or down
  * (`crewmind/billing.ts`). A new workspace starts on the free plan; one made
- * before there were plans stays on Unlimited until its owner changes it.
+ * before there were plans stays on Advanced until its owner changes it.
  */
 export const edition: Edition = {
   plans: true,
@@ -140,9 +140,9 @@ export const edition: Edition = {
   vendor: null,
 
   headers() {},
-  /* What Polar sends is small, and read whole before its signature is. */
+  /* What Paddle sends is small, and read whole before its signature is. */
   early(app) {
-    app.use('/hooks/polar', bodyLimit({ maxSize: 1024 * 1024 }))
+    app.use('/hooks/paddle', bodyLimit({ maxSize: 1024 * 1024 }))
   },
   open() {},
   openApi: () => false,
@@ -150,9 +150,9 @@ export const edition: Edition = {
   api(app) {
     app.route('/api', billing)
   },
-  /* Polar saying what became of a paid plan — `crewmind/polar.ts`. */
+  /* Paddle saying what became of a paid plan — `crewmind/paddle.ts`. */
   outside(app) {
-    mountPolar(app)
+    mountPaddle(app)
   },
   sockets() {},
   /* Pricing and the policies may be listed; the app's screens may not. */
@@ -184,9 +184,9 @@ export const edition: Edition = {
       console.log(
         '[billing] Upgrades are asked for: a workspace’s owner requests a plan and the server’s owner approves it in Settings → Plan.',
       )
-    } else if (billingMode() === 'polar') {
+    } else if (billingMode() === 'paddle') {
       console.log(
-        `[billing] Plans are paid for through Polar${polarIsSandbox() ? '’s sandbox: test cards only, and no money moves' : ''}.${process.env.POLAR_WEBHOOK_SECRET ? '' : ' POLAR_WEBHOOK_SECRET is not set, so renewals and cancellations are only heard of when an owner opens Settings → Plan.'}`,
+        `[billing] Plans are paid for through Paddle${paddleIsSandbox() ? '’s sandbox: test cards only, and no money moves' : ''}.${process.env.PADDLE_WEBHOOK_SECRET ? '' : ' PADDLE_WEBHOOK_SECRET is not set, so renewals and cancellations are only heard of when an owner opens Settings → Plan.'}`,
       )
     } else {
       console.log('[billing] Plans cannot be changed (BILLING_MODE=off), except by the server’s owner.')
@@ -196,7 +196,7 @@ export const edition: Edition = {
      their own database. */
   used() {},
   usedFlush: async () => {},
-  /* A plan being paid for is stopped at Polar before what it is for is deleted. */
+  /* A plan being paid for is stopped at Paddle before what it is for is deleted. */
   cancelSubscriptions: stopPaying,
   operatorRefusal: null,
   planMail: null,

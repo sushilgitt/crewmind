@@ -21,6 +21,8 @@ export const ERRORS_FR: Record<string, string> = {
     'Le paiement n’a pas abouti, le forfait reste donc inchangé. Vérifiez votre carte dans la gestion de la facturation.',
   'The payment service didn’t answer as expected. Nothing was changed. Try again in a minute.':
     'Le service de paiement n’a pas répondu comme prévu. Rien n’a été modifié. Réessayez dans une minute.',
+  'That change can only start once the period you paid for ends. Cancel this plan, then choose the new one when it ends.':
+    'Ce changement ne peut commencer qu’à la fin de la période déjà payée. Annulez ce forfait, puis choisissez le nouveau à son terme.',
   'There’s no paid plan to keep.': 'Il n’y a pas de forfait payant à conserver.',
   'The paid plan couldn’t be stopped, so nothing was deleted. Try again, or write to us.':
     'Le forfait payant n’a pas pu être arrêté, rien n’a donc été supprimé. Réessayez ou écrivez-nous.',
@@ -58,6 +60,8 @@ export const ERRORS_PT: Record<string, string> = {
     'O pagamento não foi concluído, então o plano continua como estava. Verifique seu cartão na gestão da cobrança.',
   'The payment service didn’t answer as expected. Nothing was changed. Try again in a minute.':
     'O serviço de pagamento não respondeu como esperado. Nada foi alterado. Tente de novo em um minuto.',
+  'That change can only start once the period you paid for ends. Cancel this plan, then choose the new one when it ends.':
+    'Essa mudança só pode começar quando o período já pago terminar. Cancele este plano e escolha o novo quando ele acabar.',
   'There’s no paid plan to keep.': 'Não há plano pago para manter.',
   'The paid plan couldn’t be stopped, so nothing was deleted. Try again, or write to us.':
     'O plano pago não pôde ser interrompido, então nada foi excluído. Tente de novo ou escreva para nós.',

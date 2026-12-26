@@ -9,6 +9,8 @@ import { HEARD, TONGUE_CODES, written, type Tongue } from './src/data/tongues.js
 // Proxy to the server so that there is no CORS and cookies and headers behave
 // the same as they do in production behind one domain.
 const proxy = {
+  /* The checkout's page, which the server writes. */
+  '/pricing/pay': 'http://localhost:8787',
   '/api': 'http://localhost:8787',
   '/ws': { target: 'ws://localhost:8787', ws: true },
   '/auth': 'http://localhost:8787',

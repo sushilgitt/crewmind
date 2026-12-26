@@ -3,8 +3,8 @@
  *
  * The keys and the ceilings are the database's (`plan_people`, `plan_bytes`
  * — migrations 067, 122 and 506) and the server's (`crewmind/ceilings.ts`);
- * what is written here must say the same numbers. The prices are only here:
- * change them in this file and the pricing page and the plan screen follow.
+ * what is written here must say the same numbers. The prices are Paddle's
+ * too (`server/src/crewmind/paddle.ts`), and a test holds the two together.
  */
 export type PlanKey = 'solo' | 'team' | 'company' | 'unlimited'
 export type Period = 'month' | 'year'
@@ -25,6 +25,9 @@ export type Plan = {
 
 export const CURRENCY = '$'
 
+/** Days free on somebody's first paid plan: `paddleSetup.ts` writes the same on each price. */
+export const TRIAL_DAYS = 7
+
 /* A year costs ten months. */
 export const PLANS: readonly Plan[] = [
   {
@@ -39,33 +42,33 @@ export const PLANS: readonly Plan[] = [
   },
   {
     key: 'team',
-    name: 'Team',
+    name: 'Starter',
     about: 'For a team that works with AI agents.',
-    month: 25,
-    year: 250,
+    month: 10,
+    year: 100,
     people: 'Up to 25 people',
     storage: '25 GB of files',
     points: ['Everything in Free', 'AI agents, API tokens and connections', 'A public feedback page for each project'],
   },
   {
     key: 'company',
-    name: 'Company',
+    name: 'Pro',
     about: 'For several teams in one workspace.',
-    month: 99,
-    year: 990,
+    month: 40,
+    year: 400,
     people: 'Up to 100 people',
     storage: '100 GB of files',
-    points: ['Everything in Team', 'Room for a hundred people'],
+    points: ['Everything in Starter', 'Room for a hundred people'],
   },
   {
     key: 'unlimited',
-    name: 'Unlimited',
+    name: 'Advanced',
     about: 'For a whole organization.',
-    month: 249,
-    year: 2490,
+    month: 120,
+    year: 1200,
     people: 'As many people as you like',
     storage: '1 TB of files',
-    points: ['Everything in Company', 'No ceiling on people'],
+    points: ['Everything in Pro', 'No ceiling on people'],
   },
 ]
 
@@ -74,5 +77,5 @@ export const rankOf = (key: string): number => PLANS.findIndex((p) => p.key === 
 
 export const planNamed = (key: string): Plan | undefined => PLANS.find((p) => p.key === key)
 
-/** A price as it is written: "$25", and "$0" for the free plan. */
+/** A price as it is written: "$10", and "$0" for the free plan. */
 export const priceOf = (p: Plan, period: Period): string => `${CURRENCY}${period === 'year' ? p.year : p.month}`

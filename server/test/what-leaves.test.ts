@@ -23,8 +23,9 @@ const SENT: Record<string, string> = {
   'api.github.com': 'the daily release check; GitHub sign-in, the GitHub App and importing issues',
   'github.com': 'GitHub sign-in and the GitHub App trade their codes here; also links to the repository',
   'api.resend.com': 'mail, with RESEND_API_KEY',
-  'api.polar.sh': 'plans paid for by card, with BILLING_MODE=polar',
-  'sandbox-api.polar.sh': 'the same with test cards, unless POLAR_SERVER=production',
+  'api.paddle.com': 'plans paid for by card, with BILLING_MODE=paddle',
+  'sandbox-api.paddle.com': "the same with test cards, with a sandbox's key",
+  'cdn.paddle.com': "the checkout page's script, with BILLING_MODE=paddle",
   'accounts.google.com': 'Google sign-in',
   'oauth2.googleapis.com': 'Google sign-in, and the token Android pushes are sent with',
   'www.googleapis.com': "Google's keys, to check a Google sign-in",
@@ -46,6 +47,9 @@ const SENT: Record<string, string> = {
 
 /** Written in the code and asked for nothing. */
 const NAMED: Record<string, string> = {
+  'buy.paddle.com': "Paddle's checkout frame, which the checkout page lets ask for Apple Pay and Google Pay",
+  'www.paddle.com': "links to Paddle's terms, refund policy and privacy policy, in ours",
+  'paddle.net': "a link to Paddle's help for whoever paid, in our terms",
   'raw.githubusercontent.com': "a link to the API's schema, in what the server says about itself",
   'schemas.agentskills.io': 'the schema a discovery document names',
   'www.rfc-editor.org': 'a link to the standard a discovery document follows',
